@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24782750.svg)](https://doi.org/10.5281/zenodo.24782750)
+
 # Modèle radial et dilatation universelle de la matière
 
 **Document de travail scientifique — version 1.0 du 1er décembre 2026.**
