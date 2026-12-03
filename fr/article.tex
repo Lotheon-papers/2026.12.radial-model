@@ -1,0 +1,2013 @@
+% Scientific working paper. The French and English versions share data and Lean proofs.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[french]{babel}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,fvextra,hyperref,tabularx,booktabs}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,
+ pdftitle={Modèle radial et dilatation universelle de la matière},pdfauthor={Frederic Loth},pdfsubject={Document de travail scientifique, version 1.0}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\usepackage[none]{hyphenat}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{5em}
+\newcommand{\aE}{a_{\mathrm E}}
+\newcommand{\aJ}{a_{\mathrm J}}
+\newcommand{\HE}{H_{\mathrm E}}
+\newcommand{\HJ}{H_{\mathrm J}}
+\sloppy
+\title{Modèle radial et dilatation universelle de la matière\\\large Conditions de cohérence, obstacles et constructions effectives covariantes}
+\author{Frederic Loth\\\small Chercheur indépendant}
+\date{Document de travail — version 1.0\\1er décembre 2026}
+\begin{document}
+\maketitle
+\section*{RÉSUMÉ}
+\addcontentsline{toc}{section}{RÉSUMÉ}
+Une représentation radiale exacte de la géométrie FLRW plate permet une récession supérieure à \(c\) sans propagation locale superluminale. Nous précisons les conditions sous lesquelles un flot poussière sphérique isotrope se réduit à FLRW, puis formulons une dilatation universelle relativement aux étalons matériels et à la géométrie gravitationnelle. Une métrique exclusivement conforme à Minkowski échoue au test de déviation lumineuse. Deux actions effectives scalaires-tensorielles servent de bancs distincts : un contrôle des treize mesures BAO DESI DR2 de 2025 avec covariance complète est compatible avec des couplages faibles, sans les distinguer de leur limite relativiste générale, un couplage plus élevé qui passe les BAO est exclu par Cassini.
+
+Nous calculons les perturbations linéaires d'une troncature poussière–rayonnement parfait et l'atténuation d'anisotropies homogènes Bianchi I. La compacité de sphères comobiles diminue pendant les phases décélérées : elle ne réalise pas un puits continuellement plus profond. Une extension primordiale postulée produit un rebond fermé local ou un sommet ouvert régulier, une inflation et un transfert conservateur vers le rayonnement. Les modes quantiques couplés de sa portion inflationnaire donnent \(n_{s}\) proche de 0.9650 pour la branche testée, leur comparaison marginale de référence demeure en tension avec la combinaison ACT citée, sans constituer une vraisemblance propre à cette action.
+
+Un spectre lourd dégénéré donne un coefficient d'Einstein induit positif à une boucle. Une phase chirale de masse supplémentaire engendre une cinétique locale positive. À deux dérivées, avec échelle de masse variable et coupure de temps propre fixe, les coefficients radiaux et angulaires sont égaux dans les groupes choisis, sans terme mixte, leur dépendance à l'échelle et leur renormalisation empêchent un raccordement immédiat au banc cosmologique à coefficients constants. Les dérivations, quatorze programmes de contrôle et douze preuves algébriques Lean sont fournis avec leurs hypothèses. L'émergence complète de la gravité, la sélection de l'origine et une confrontation observationnelle commune à toute l'histoire restent ouvertes.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section*{1. QUESTION PHYSIQUE ET PÉRIMÈTRE}
+\addcontentsline{toc}{section}{1. QUESTION PHYSIQUE ET PÉRIMÈTRE}
+Nous examinons le programme physique suivant :
+
+P1. L'origine pourrait être une fontaine blanche ou un rebond.
+
+P2. L'espace-temps se déploierait radialement depuis une origine située également dans le passé.
+
+P3. Le déploiement pourrait dépasser la vitesse de la lumière.
+
+P4. La matière suivrait des géodésiques radiales, à l'origine de l'expansion observée.
+
+P5. Une frontière extérieure asymptotique pourrait intervenir dans l'accélération, son existence et son rôle attracteur ne sont pas obligatoires.
+
+P6. Un puits gravitationnel global évoluerait avec le trajet radial et le temps et pourrait expliquer l'isotropie.
+
+P7. La matière se dilaterait universellement, la gravité émergerait de cette dilatation et de sa relation à la temporalité et à la masse.
+
+P7 désigne ici une dilatation universelle dont seuls les rapports avec la géométrie gravitationnelle sont observables. Une augmentation mesurable des objets par rapport aux étalons atomiques locaux n'est donc pas imposée.
+
+La construction physique complète demanderait : des postulats opérationnels, une dynamique fermée et conservatrice, un régime local compatible avec les tests, des perturbations stables dans le domaine revendiqué, une confrontation observationnelle explicitement délimitée, une discussion de l'origine et des frontières, et un document unique contenant les preuves et moyens de reproduction pertinents. Une concordance BAO seule ou une réécriture de GR ne satisfait pas toutes ces exigences.
+
+\section*{2. CONVENTIONS ET NIVEAUX DE PREUVE}
+\addcontentsline{toc}{section}{2. CONVENTIONS ET NIVEAUX DE PREUVE}
+La signature est \((-,+,+,+)\). Nous utilisons \(c=\hbar=1\) dans les équations d'action, \(c\) est rétabli pour les vitesses. Les points et les primes désignent les dérivées précisées dans chaque section. \(M\) désigne la masse de Planck réduite du cadre d'Einstein, \(G_{*}=1/(8 \pi M^{2})\). Le coefficient d'accélération cosmologique est noté \(A_{\mathrm{cos}}= \ddot{a}/a\), il ne désigne jamais une aire.
+
+Une construction cinématique, une équation postulée, une déduction conditionnelle, un contrôle numérique et une validation par observations sont distingués. Les preuves Lean de l'annexe ne formalisent pas la variation de l'action, une géométrie lorentzienne complète ou une vraisemblance observationnelle. Le registre suivant est extrait des noms présents dans le fichier effectivement vérifié .
+
+Registre exact des douze énoncés Lean :
+
+1. \texttt{radial\_flow\_norm} : Identité de norme, \(c=1\), sans géométrie complète formalisée.
+
+2. \texttt{relative\_hubble\_velocity} : Invariance de la vitesse relative sous changement d’origine, pas une équation de mouvement.
+
+3. \texttt{acceleration\_and\_decreasing\_H} : Équivalence d’inégalités sous l’identité \(\dot H=A-H^{2}\) fournie.
+
+4. \texttt{common\_dilation\_ratio} : Rapport de deux quantités multipliées par un facteur commun non nul.
+
+5. \texttt{spectroscopic\_redshift} : Factorisation algébrique de rapports, sans dérivation optique.
+
+6. \texttt{conformal\_lensing\_potential} : Annulation algébrique \(\phi+(-\phi)\), sans calcul complet de trajectoire lumineuse.
+
+7. \texttt{scalar\_tensor\_gamma\_identity} : Identité rationnelle PPN dans la convention donnée.
+
+8. \texttt{scalar\_force\_bound} : Borne sur \(2 \beta^{2}\) déduite d’une inégalité PPN fournie, sans dériver la loi de force.
+
+9. \texttt{no\_flat\_NEC\_bounce} : Pas de \(\dot H\) positif sous NEC et équation d’Einstein plate fournies, pas la borne Jordan (B1).
+
+10. \texttt{raychaudhuri\_interface} : Conséquence \(R_{\mu\nu}u^{\mu} u^{\nu}\) de deux équations algébriques fournies, sans lien avec les modes (P11).
+
+11. \texttt{induced\_kinetic\_determinant} : Déterminant des coefficients cinétiques fournis, sans dérivation microscopique.
+
+12. \texttt{induced\_scalar\_ppn\_obstruction} : Inégalité sur une expression rationnelle fournie pour \(f>0\) et \(\zeta_{s}>0\).
+
+La géodésicité complète, la réduction LTB à FLRW, l'évolution Bianchi I, l'identité de compacité, la propagation de \(C_{00}\) et le courant du mode spectateur ne sont pas formalisés par ces énoncés Lean. Leurs dérivations et contrôles symboliques ou numériques ont une portée distincte. Le registre intégré à cette révision comporte aussi les types exacts des théorèmes et leurs hypothèses, extraits du fichier compilé. Un nom correct ne suffit pas à justifier une interprétation physique plus large de sa proposition.
+
+Les réalisations numériques doivent être distinguées par leur action et leurs données initiales. Le banc (14) postule Einstein et un couplage constant. La fermeture (35) étudie un coefficient induit jouet et un couplage variable, avec ses propres conditions tardives. L'extension (P1)–(P3) ajoute un inflaton et une création phénoménologique de rayonnement, elle calcule deux branches primordiales. Les modes de 11.8 sont ensuite calculés dans la limite spatiale plate d'une de ces branches, après dilution de la courbure et avant activation du transfert. Les contrôles d'une réalisation ne sont pas déclarés automatiquement valables pour une autre. Le document ne fournit pas encore une vraisemblance commune à toute l'histoire d'un même Univers.
+
+Une hypersurface de rebond de taille non nulle est admise comme origine de la branche expansive étudiée. Une convergence de toutes les géodésiques en un événement unique n'est donc pas exigée. Ce choix autorise la branche fermée, elle ne fournit pas ses données initiales, leur sélection physique ou une histoire contractante complète. La distinction avec le sommet ouvert reste pertinente.
+
+La cinématique seule ne fixe ni le redshift, ni la topologie, ni une métrique de de Sitter ou une loi d'accélération. Ces éléments exigent une dynamique et des observateurs explicites.
+
+\section*{3. DÉPLOIEMENT RADIAL SANS CENTRE SPATIAL PRIVILÉGIÉ}
+\addcontentsline{toc}{section}{3. DÉPLOIEMENT RADIAL SANS CENTRE SPATIAL PRIVILÉGIÉ}
+\subsection*{3.1 Construction exacte}
+\addcontentsline{toc}{subsection}{3.1 Construction exacte}
+Partons, à titre de réalisation du fond, de la métrique FLRW spatialement plate :
+
+
+% display-0
+\begin{align*}
+ds^2=-c^2\,dt^2+a(t)^2\bigl(d\chi^2+\chi^2\,d\Omega^2\bigr). \tag{1}
+\end{align*}
+
+Les observateurs comobiles \(\chi=\mathrm{const}\) sont géodésiques. Posons \(R=a(t)\chi\) et \(H=\dot{a}/a\). Le changement de coordonnées exact donne :
+
+
+% display-1
+\begin{align*}
+ds^2=-\bigl(c^2-H^2R^2\bigr)dt^2-2HR\,dt\,dR+dR^2+R^2\,d\Omega^2. \tag{2}
+\end{align*}
+
+Le flot est \(u^{\mu}=(1,HR,0,0)\) et sa norme vaut \(-c^{2}\) pour tout \(R\), même lorsque \(HR>c\). Un calcul direct des symboles de Christoffel dans le secteur \((t,R)\) donne \(u^\nu\nabla_\nu u^\mu=0\) pour toute fonction \(H(t)\) suffisamment régulière. Ce calcul est reproduit par SymPy en annexe, la norme est aussi vérifiée dans Lean.
+
+La quantité \(dR/dt=HR\) est une vitesse de coordonnée/récession, pas une vitesse locale à travers le cône lumineux d'un observateur. Dans la même carte, les rayons lumineux radiaux vérifient \(dR/dt=HR\pm c\). La position \(R=c/H\) n'est pas une singularité de courbure : le déterminant du bloc \((t,R)\) vaut \(-c^{2}\). Cette construction précise P3, mais ne permet pas de déduire une vitesse superluminale du seul fait que l'origine est passée. Voir Davis et Lineweaver [1].
+
+\subsection*{3.2 Interprétation et limite}
+\addcontentsline{toc}{subsection}{3.2 Interprétation et limite}
+La représentation est radiale autour de chaque observateur comobile choisi comme origine. Les vitesses relatives \(\Delta_{v}=H \Delta_{x}\) ne détectent pas un centre spatial. Elle ne démontre pas l'existence d'un unique événement passé dont toutes les trajectoires proviendraient.
+
+Un bord initial FLRW \(a=0\), lorsqu'il existe, est généralement une limite singulière de nature spatiale, et non un événement régulier identifié à un point de la variété. Un rebond \(a_{\mathrm{min}}>0\) est une hypersurface de transition, ce n'est pas une contraction littérale de tout l'espace en un seul point. Une origine en événement physique unique demanderait une construction différente, elle n'est pas exigée dans le programme retenu.
+
+\section*{4. ISOTROPIE : CONDITION COVARIANTE DANS LE RÉGIME POUSSIÈRE}
+\addcontentsline{toc}{section}{4. ISOTROPIE : CONDITION COVARIANTE DANS LE RÉGIME POUSSIÈRE}
+Une représentation sphérique ne suffit pas à garantir l'isotropie locale du flot pour tous les observateurs. Dans le régime Lemaître–Tolman–Bondi poussière\(+\Lambda\), écrivons :
+
+
+% display-2
+\begin{align*}
+ds^2=-dt^2+\frac{R'(t,\chi)^2}{1+2E(\chi)}\,d\chi^2+R(t,\chi)^2\,d\Omega^2. \tag{3}
+\end{align*}
+
+La prime désigne ici \(\partial_{\chi}\). Sur un domaine régulier, sans croisement de coquilles et avec \(R,R'\) non nuls :
+
+
+% display-3
+\begin{align*}
+H_\parallel&=\frac{\dot R'}{R'}, & H_\perp&=\frac{\dot R}{R},\\
+\partial_\chi H_\perp&=\frac{R'}{R}\bigl(H_\parallel-H_\perp\bigr). \tag{4}
+\end{align*}
+
+L'isotropie à tous les rayons et tous les instants impose donc \(H_{\perp}=H(t)\), puis \(R=a(t)f(\chi)\). Pour une branche non statique, l'équation LTB
+
+
+% display-4
+\begin{align*}
+\dot R^2=\frac{2\mathcal M(\chi)}{R}+2E(\chi)+\frac{\Lambda R^2}{3}. \tag{5}
+\end{align*}
+
+entraîne \(\mathcal M/f^3=\mathrm{const}\) et \(E/f^2=\mathrm{const}\). On le voit en comparant \((5)/f^{2}\) à deux instants ayant des valeurs différentes de a. Après changement de coordonnée \(f(\chi)\), le fond est FLRW. Le centre de la représentation ne devient pas un centre matériel observable.
+
+Ce résultat est conditionnel au régime poussière, aux équations (3)-(5), à l'absence de croisement et à l'isotropie exigée partout. Il ne prouve pas qu'une observation isotrope depuis un seul point suffit à imposer FLRW. Il ne traite pas la stabilité des perturbations, ni la phase de rayonnement avec pression. Le mécanisme physique qui sélectionnerait ces conditions initiales reste manquant : P6 n'explique pas encore l'isotropie.
+
+\section*{5. COURBURE, POTENTIEL ET PROFONDEUR DU « PUITS »}
+\addcontentsline{toc}{section}{5. COURBURE, POTENTIEL ET PROFONDEUR DU « PUITS »}
+Une différence d'accélération de géodésiques n'est pas une force propre subie par chacune. Dans une base comobile orthonormale et \(c=1\), le fond isotrope vérifie :
+
+
+% display-5
+\begin{align*}
+R_{i0j0}&=-A_{\mathrm{cos}}\delta_{ij}, &\ddot\xi&=A_{\mathrm{cos}}\xi,\\
+A_{\mathrm{cos}}&=\dot H+H^2, &q_{\mathrm{dec}}&=-\frac{A_{\mathrm{cos}}}{H^2}. \tag{6}
+\end{align*}
+
+Ces relations n'imposent pas le signe de \(A_{\mathrm{cos}}\). Avec \(H>0\), une expansion accélérée et un \(H\) décroissant sont compatibles si \(0<A_{\mathrm{cos}}<H^{2}\).
+
+Dans une approximation locale de Fermi et sur des distances petites devant les échelles de courbure, le potentiel de marée associé peut s'écrire :
+
+
+% display-6
+\begin{align*}
+\Phi_F(t,X)=-\frac{A_{\mathrm{cos}}(t)}{2}\lvert X\rvert^2. \tag{7}
+\end{align*}
+
+Il faut distinguer (7) d'un potentiel newtonien global absolu. Dans la carte (2), le terme \(g_{tt}\) contient \(H^{2}\), pas \(A_{\mathrm{cos}}\), et le terme croisé \(g_{tR}\) est indispensable. On ne peut pas lire un ralentissement des horloges comobiles directement dans \(g_{tt}\) de cette carte.
+
+Par exemple, dans le fond GR poussière+rayonnement\(+\Lambda\) plat :
+
+
+% display-7
+\begin{align*}
+A_{\mathrm{cos}}&=H_0^2\left(\Omega_\Lambda-\frac{\Omega_m}{2a^3}-\frac{\Omega_r}{a^4}\right),\\
+R_{\mathrm{scalar}}&=\frac{3H_0^2\Omega_m}{a^3}+12H_0^2\Omega_\Lambda. \tag{8}
+\end{align*}
+
+Le scalaire de Ricci décroît alors avec le temps, tandis que, pendant l'accélération, la magnitude de (7) évaluée à une séparation comobile croissante peut augmenter. « Courbure croissante », « potentiel plus profond » et « distance croissante » ne sont pas des propositions équivalentes. L'extrapolation de (7) à des distances arbitrairement grandes serait injustifiée.
+
+P6 doit donc spécifier une grandeur invariante ou une mesure opérationnelle. La seule description verbale ne ferme pas une dynamique et n'entraîne pas (4).
+
+\subsection*{5.1 Une définition géométrique testable du puits}
+\addcontentsline{toc}{subsection}{5.1 Une définition géométrique testable du puits}
+En symétrie sphérique, le rayon aréolaire \(R\) est défini par l'aire \(4\pi R^2\). La quantité
+
+
+% display-8
+\begin{align*}
+U=1-g^{ab}(\partial_aR)(\partial_bR). \tag{G1}
+\end{align*}
+
+est un scalaire associé à une sphère donnée. Dans la relativité générale d'Einstein à \(G\) constant, elle correspond à la compacité de Misner–Sharp \(U=2G M_{\mathrm{MS}}/(c^{2} R)\) [22]. Nous utiliserons \(U\) comme grandeur géométrique, dans le cadre matériel scalaire-tenseur, son identification à une masse intégrale demanderait une convention supplémentaire. \(U\) n'est pas un potentiel newtonien absolu. La symétrie sphérique est requise et nous ne l'importons pas telle quelle dans une géométrie Bianchi anisotrope.
+
+Pour une sphère comobile du fond FLRW plat matériel, \(R=a_{\mathrm J} \chi\), on trouve exactement :
+
+
+% display-9
+\begin{align*}
+U&=\left(\frac{\HJ R}{c}\right)^2=\left(\frac{\chi\dot\aJ}{c}\right)^2,\\
+\frac{d\ln U}{d\ln\aJ}&=-2q_{\mathrm{dec}},\qquad\HJ>0. \tag{G2}
+\end{align*}
+
+Ainsi \(U\) diminue pendant toute phase décélérée et augmente pendant une phase accélérée. La normalisation de \(\chi\) ne change pas cette conclusion. Une augmentation continue de \(U\) sur toute une histoire comprenant une décélération est impossible : cette interprétation précise de P6 est donc écartée pour nos fonds calculés. Cela n'est pas un théorème interdisant toute autre définition opérationnelle du puits.
+
+
+% table-10
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize $q_{g,i}=0.01$.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$z_{\mathrm J}$ & $q_{\mathrm{dec}}$ & $U\ (U_0=1)$ & $d\ln U/d\ln\aJ$ \\
+\midrule
+$1\times10^{6}$ & $0.998354645$ & $90298120.11$ & $-1.99670929$ \\
+$1100$ & $0.625040678$ & $436.2549722$ & $-1.25008136$ \\
+$10$ & $0.499005695$ & $3.285278869$ & $-0.998011391$ \\
+$1$ & $0.158127904$ & $0.7703388415$ & $-0.316255808$ \\
+$0.5$ & $-0.117743993$ & $0.7582585349$ & $0.235487985$ \\
+$0$ & $-0.554104603$ & $1$ & $1.10820921$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Minimum à \(z_{\mathrm J}=0.678073938, U_{\mathrm{min}}=0.7484503324\). Ce redshift est une prédiction du fond de référence déclaré, pas une mesure indépendante.
+
+La sphère du tableau est choisie avec \(U=1\) aujourd'hui. Ses grandes valeurs de \(U\) dans le passé ne constituent pas une approximation de champ faible. À \(U=1\), la normale aux hypersurfaces \(R\) constant est de genre nul et l'une des expansions nulles s'annule. Pour les \(H_{\mathrm J}\) et dérivées finis du domaine considéré, cette sphère marginale est régulière. À \(U>1\) dans la branche expansive FLRW, les deux familles de rayons nuls futurs ont un rayon aréolaire croissant, ce signe n'identifie pas l'intérieur d'un trou noir. Un horizon apparent ainsi défini n'est pas automatiquement un horizon des événements ni une surface attractive extérieure.
+
+L'exemple montre aussi pourquoi il faut préciser la sphère suivie. À rayon physique \(R\) fixé, \(U\) varie comme \(H_{\mathrm J}^{2}\), à \(\chi\) fixé, il varie comme \(\dot{a_{\mathrm J}}^{2}\). Les deux questions suivent des observateurs différents. Un changement de choix ne peut servir à annoncer sans le préciser un creusement physique universel.
+
+\subsection*{5.2 Évolution d'une géométrie homogène initialement anisotrope}
+\addcontentsline{toc}{subsection}{5.2 Évolution d'une géométrie homogène initialement anisotrope}
+Pour tester une sélection dynamique de l'isotropie, nous conservons l'action effective de la section 13.4 et autorisons une métrique Einstein Bianchi I :
+
+
+% display-11
+\begin{align*}
+ds_{\mathrm E}^2&=-dt_{\mathrm E}^2+\aE^2\sum_i e^{2b_i}\,dx_i^2,\\
+\sum_i b_i&=0,\qquad\sigma_i=\dot b_i,\qquad
+\sigma_{\mathrm E}^2=\frac12\sum_i\sigma_i^2. \tag{G3}
+\end{align*}
+
+Les champs scalaires sont homogènes et les fluides comobiles n'ont pas de contrainte anisotrope dans cette approximation. La différence des équations spatiales donne alors
+
+
+% display-12
+\begin{align*}
+\dot\sigma_i+3\HE\sigma_i=0,\qquad\sigma_{\mathrm E}^2\propto\aE^{-6}.
+\end{align*}
+
+Le terme scalaire canonique a une pression isotrope, son couplage universel au fluide ne crée pas de source de cisaillement homogène supplémentaire. L'isotropie géométrique n'est pas imposée au départ.
+
+Dans la normalisation déjà employée, écrivons \(s_{\Sigma}=s_{0} \exp(-6N), \Omega_{\Sigma}=s_{\Sigma}/E^{2}\) et \(\Omega_{\mathrm{kin}}=L_{q} v^{2}/6\). La fermeture devient :
+
+
+% display-13
+\begin{align*}
+E^2&=\frac{m+r+v_0+s_\Sigma}{1-L_qv^2/6},\\
+h&=-\frac{3m+4r}{2E^2}-\frac{L_qv^2}{2}-\frac{3s_\Sigma}{E^2}. \tag{G4}
+\end{align*}
+
+L'équation (41) du champ \(q_{g}\) reste valable avec ce \(h\) modifié. La contrainte \(\Omega_m+\Omega_r+\Omega_{\mathrm{kin}}+\Omega_V+\Omega_\Sigma=1\) implique l'identité exacte :
+
+
+% display-14
+\begin{align*}
+\Omega_\Sigma'=-\bigl(3\Omega_m+2\Omega_r+6\Omega_V\bigr)\Omega_\Sigma\leq0. \tag{G5}
+\end{align*}
+
+Elle est contrôlée symboliquement et numériquement. Le cisaillement relatif diminue lorsque des composantes plus souples que l'énergie cinétique scalaire sont présentes. Dans les limites où l'ère radiative ou matérielle domine, il décroît respectivement comme \(a_{\mathrm E}^{-2}\) ou \(a_{\mathrm E}^{-3}\). Dans une phase dominée par le cisaillement ou l'énergie scalaire cinétique, cette réduction peut être très faible.
+
+Le potentiel Einstein positif constant donne \(H_{\mathrm E}\geq \sqrt{V_0/(3M^{2})}\) sur la branche expansive. Après un instant \(t_{i}\) :
+
+
+% display-15
+\begin{align*}
+\sigma_{\mathrm E}^2(t)\leq\sigma_{\mathrm E}^2(t_i)
+\exp\left[-6\sqrt{\frac{V_0}{3M^2}}\bigl(t_{\mathrm E}-t_{\mathrm E,i}\bigr)\right]. \tag{G6}
+\end{align*}
+
+Cette preuve à Bianchi I est un cas explicite du mécanisme d'isotropisation homogène associé à une constante cosmologique positive [23]. Elle ne démontre ni l'effacement de toutes les inhomogénéités, ni l'entrée dans une inflation primordiale, ni l'existence d'une origine radiale unique. Le potentiel tardif reste postulé.
+
+Dans le cadre matériel, \(\sigma_{\mathrm{J}}^{2}=\sigma_{\mathrm{E}}^{2}/C^{2}\) et
+
+
+% display-16
+\begin{align*}
+\Omega_{\Sigma,\mathrm J}=\frac{\Omega_\Sigma}{(1+B_N)^2}. \tag{G7}
+\end{align*}
+
+La décroissance instantanée de cette dernière fraction exige aussi de contrôler \(B_{N}'\). L'identité (G5) est donc annoncée dans son cadre Einstein. L'anisotropie de redshift intégrée, calculée ci-dessous, est en revanche identique dans les deux cadres homogènes, puisque \(\sigma_{\mathrm{J}} dt_{\mathrm J}=\sigma_{\mathrm{E}} dt_{\mathrm E}\) direction par direction.
+
+Pour une petite anisotropie, on peut comparer (G2) au fond isotrope d'ordre zéro : \(U\) diminue pendant la radiation, tandis que le cisaillement relatif est déjà atténué. La réduction des anisotropies ne nécessite donc pas le creusement de \(U\). Elle résulte ici des lois de dilution et du contenu énergétique. Ce résultat sépare deux propositions de P6 plutôt que de présenter leur lien causal comme établi.
+
+\subsection*{5.3 Redshift directionnel et limite des arguments tardifs}
+\addcontentsline{toc}{subsection}{5.3 Redshift directionnel et limite des arguments tardifs}
+Une petite fraction de cisaillement aujourd'hui ne suffit pas à valider toute l'histoire antérieure. Nous intégrons (G4\(), y\) compris la rétroaction du cisaillement sur le fond, avec \(b_{i}=(2b,-b,-b)\) et \(d=\dot b_0/H_{*}\). Alors \(\sigma_{\mathrm{E}}^{2}=3\dot{b}^{2}\) et \(s_{\Sigma}=d^{2} \exp(-6N)\). Le potentiel, \(\epsilon=0.1\) et \(Z/\kappa=1\) restent ceux du calcul précédent. Nous examinons les deux signes de \(d\), la géométrie initiale peut être fortement anisotrope.
+
+Pour des photons tests émis isotropiquement à une même température \(T_{*}\) sur une hypersurface homogène, les trois moments spatiaux covariants sont conservés. Si \(n_{i}\) est la direction observée, le redshift exact dans cette métrique est :
+
+
+% display-17
+\begin{align*}
+1+z(n)=\frac{a_{\mathrm J,0}}{a_{\mathrm J,*}}
+\sqrt{\sum_i n_i^2\exp\bigl[2(b_{i,0}-b_{i,*})\bigr]}.
+\end{align*}
+
+Pour l'axe de symétrie \(\mu=n_{1}\) et \(\Delta b=b_{0}-b_{*}\), on obtient :
+
+
+% display-18
+\begin{align*}
+\frac{T_{\mathrm{obs}}(\mu)}{T_*a_{\mathrm J,*}/a_{\mathrm J,0}}
+=\left[\mu^2e^{4\Delta b}+(1-\mu^2)e^{-2\Delta b}\right]^{-1/2}. \tag{G8}
+\end{align*}
+
+À faible cisaillement, le contraste de température est \(-(3\mu^{2}-1)\Delta b\) et sa valeur quadratique moyenne sur le ciel est \(2|\Delta b|/\sqrt{5}\). Le code calcule également l'expression exacte, retire le monopôle et compare \(\Delta b\) à une quadrature indépendante du cisaillement.
+
+L'hypersurface d'émission est repérée par \(a_{\mathrm J,0}/a_{\mathrm J,*}=1101\). Cette valeur est un repère de calcul, sans calcul de recombinaison. Le rayonnement libre réel porte une contrainte anisotrope qui pourrait rétroagir sur la géométrie, cette rétroaction n'est pas incluse dans l'expérience de photons tests. Aucune carte observée de température ou de polarisation n'est ajustée. Les analyses de données Bianchi emploient précisément de telles informations et les autres modes de perturbation [24], leurs bornes ne sont pas transférées sans recalcul.
+
+
+% table-19
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Fractions initiale, actuelle et future de cisaillement. RMS des photons tests.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$d$ & $\Omega_{\Sigma,i}$ & $\Omega_{\Sigma,0}$ & $\Omega_\Sigma\ (\aE=e^3)$ & $\mathrm{RMS}$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0$ \\
+$1\times10^{-14}$ & $1.11107442\times10^{-8}$ & $9.99999995\times10^{-29}$ & $2.16703386\times10^{-36}$ & $3.65518458\times10^{-10}$ \\
+$1\times10^{-12}$ & $0.000111095099$ & $9.99999995\times10^{-25}$ & $2.16703386\times10^{-32}$ & $3.6551846\times10^{-8}$ \\
+$1\times10^{-10}$ & $0.526307558$ & $9.99999995\times10^{-21}$ & $2.16703386\times10^{-28}$ & $3.65518671\times10^{-6}$ \\
+$-1\times10^{-10}$ & $0.526307558$ & $9.99999995\times10^{-21}$ & $2.16703386\times10^{-28}$ & $3.65518244\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Budget démonstratif RMS\(=1\times10^{-5}\) : \(d=2.735835583\times10^{-10}, \Omega_{\Sigma}\) initial\(=0.892659703\). Budget initial \(\Omega_{\Sigma}=0.01\) à \(a_{\mathrm E}=1\times10^{-8}\) : \(d=9.534783289\times10^{-12}\). Ces deux budgets ne sont ni des limites Planck ni des contraintes de nucléosynthèse. Résidu relatif maximal de continuité totale des cinq géométries : \(1.54\times10^{-15}\). Écart absolu de \(b\) en limite GR anisotrope, ODE contre quadrature indépendante : \(1.08\times10^{-14}\). Écart absolu du champ dans la limite sans cisaillement : \(3.05\times10^{-16}\).
+
+Les deux budgets affichés sont des critères démonstratifs choisis, sans signification de niveau de confiance. La faible anisotropie des photons tests peut coexister avec une fraction initiale de cisaillement proche de l'unité au début de notre intégration. On ne peut donc pas reprendre l'histoire radiative isotrope antérieure sur la seule foi d'un petit signal tardif. Une contrainte de nucléosynthèse demanderait de remonter à l'époque appropriée avec les bonnes espèces et l'histoire thermique.
+
+\subsection*{5.4 Conséquence pour l'objectif d'isotropie}
+\addcontentsline{toc}{subsection}{5.4 Conséquence pour l'objectif d'isotropie}
+Nous disposons maintenant d'une évolution qui réduit des anisotropies géométriques homogènes sans exiger qu'elles soient nulles au départ. C'est une avancée par rapport au seul choix d'une métrique FLRW. Mais une hypothèse d'émission déjà isotrope, une histoire thermique correcte et le contrôle des inhomogénéités restent nécessaires. Le calcul ne dérive pas ces conditions d'une courbure globale plus profonde, ni de la radialité seule.
+
+P6 reste donc partiellement ouvert : l'identification du puits à une \(U\) comobile continuellement croissante est incompatible avec notre phase décélérée, la dynamique d'isotropisation obtenue relève d'un mécanisme distinct et limité aux hypothèses exposées. Aucune de ces limites ne doit être effacée pour qualifier le modèle de complet.
+
+\section*{6. DILATATION UNIVERSELLE, MASSE ET TEMPORALITÉ}
+\addcontentsline{toc}{section}{6. DILATATION UNIVERSELLE, MASSE ET TEMPORALITÉ}
+Nous introduisons deux métriques reliées par un facteur positif :
+
+
+% display-20
+\begin{align*}
+g^{\mathrm J}_{\mu\nu}=C(\phi)^2g^{\mathrm E}_{\mu\nu},\qquad
+C=\exp\left(\frac{\beta\phi}{M}\right). \tag{9}
+\end{align*}
+
+La matière est couplée universellement à \(g_{\mathrm J}\). Les étalons matériels sont constants dans ce cadre, appelé Jordan, le cadre Einstein est utile pour écrire une cinétique canonique.
+
+Pour une particule de masse matérielle \(m_{\mathrm J}\) constante :
+
+
+% display-21
+\begin{align*}
+S_p&=-m_{\mathrm J}\int ds_{\mathrm J}=-\int m_{\mathrm E}(\phi)\,ds_{\mathrm E},\\
+m_{\mathrm E}&=C m_{\mathrm J},\qquad\ell_{\mathrm{at,E}}\propto C^{-1}. \tag{10}
+\end{align*}
+
+Le facteur de gonflement dans les unités Einstein peut donc être défini \(s=C^{-1}\). \(\beta\) est un couplage constant et universel dans ce banc, cela ne signifie pas que \(ds/dt\) ou \(d\ln(s)/dt\) est constant.
+
+Une transformation de cadre d'un même modèle ne crée aucun effet observable. Les quantités à comparer sont sans dimension, par exemple \(\ell_{\mathrm{object}}/\ell_{\mathrm{at}}, G_{\mathrm{cav}} m_{\mathrm J}^{2}/(\hbar c)\), un redshift spectroscopique ou un rapport d'aires à l'aire de Planck. Ce point suit la formulation de Dicke et les travaux de Catena et al. [2,3].
+
+Le redshift mesuré est :
+
+
+% display-22
+\begin{align*}
+1+z=\frac{a_{\mathrm J,o}}{a_{\mathrm J,e}}
+=\frac{C_o a_{\mathrm E,o}}{C_e a_{\mathrm E,e}}. \tag{11}
+\end{align*}
+
+Il faut inclure l'évolution des fréquences atomiques dans une description Einstein. Ajouter ensuite un facteur de gonflement supplémentaire au redshift Jordan compterait deux fois le même effet.
+
+La « temporalité due à la masse » admet un sens précis pour une phase de matière : \(d\theta=-m c^{2} d \tau/\hbar\). La masse multiplie l'action et la phase. En revanche, pour une trajectoire donnée dans une métrique universelle, \(d \tau\) est indépendant de la masse du corps d'épreuve. Dans \(S_{p}\), le facteur constant \(m_{\mathrm J}\) s'annule des équations géodésiques. Une loi attribuant des temps propres géométriques différents à des masses différentes suivant la même trajectoire demanderait une nouvelle physique et une confrontation au principe d'équivalence [4]. La phase de Compton ne dérive pas à elle seule une équation gravitationnelle.
+
+\section*{7. OBSTACLE À UNE GRAVITÉ PRODUITE PAR UN SCALAIRE CONFORME SEUL}
+\addcontentsline{toc}{section}{7. OBSTACLE À UNE GRAVITÉ PRODUITE PAR UN SCALAIRE CONFORME SEUL}
+Supposons que toute la gravité d'une source isolée, avec des conditions asymptotiquement minkowskiennes, soit décrite par \(g_{\mathrm J}=C(x)^{2} \eta\). Pour \(k\) nul :
+
+
+% display-23
+\begin{align*}
+\Gamma^\mu{}_{ab}k^ak^b=2\bigl(k^a\partial_a\ln C\bigr)k^\mu. \tag{12}
+\end{align*}
+
+Le terme est parallèle à \(k\) et se retire par un changement de paramètre. Les trajectoires lumineuses non paramétrées sont donc celles de Minkowski. Un facteur conforme seul ne reproduit pas la déviation solaire observée.
+
+Au premier ordre, \(g_{\mathrm J}=(1+2\delta \ln C)\eta\) donne, avec \(ds^{2}=-(1+2\Phi)dt^{2}+(1-2\Psi)dx^{2}\) :
+
+
+% display-24
+\begin{align*}
+\Phi=\delta\ln C,\qquad\Psi=-\delta\ln C,\qquad\Phi+\Psi=0. \tag{13}
+\end{align*}
+
+Le potentiel responsable de la déviation locale s'annule. Cette conclusion est limitée à l'ansatz conforme sur un fond plat pour la gravité locale, elle ne prétend pas que tout espace conforme ou toute focalisation de faisceau est sans effet. Une métrique FLRW peut notamment présenter une focalisation de Ricci.
+
+Cette restriction est confrontée aux mesures de déviation et de retard, notamment Cassini [5]. L'échec de cet ansatz ne réfute pas toutes les conceptions possibles d'une gravité émergente de la dilatation, il exige que la complétion possède une structure géométrique supplémentaire et rende compte aussi du secteur tensoriel observé.
+
+\section*{8. ACTION COVARIANTE DU BANC D'ESSAI}
+\addcontentsline{toc}{section}{8. ACTION COVARIANTE DU BANC D'ESSAI}
+Pour disposer d'équations vérifiables, nous définissons explicitement :
+
+
+% display-25
+\begin{align*}
+S&=\int d^4x\sqrt{-g_{\mathrm E}}\left[\frac{M^2R_{\mathrm E}}2
+-\frac{(\partial\phi)^2}2-V_0\right]\\
+&\quad+S_m\bigl[C(\phi)^2g_{\mathrm E},\psi_m\bigr],\qquad V_0>0. \tag{14}
+\end{align*}
+
+Il s'agit d'une théorie scalaire-tenseur standard, apparentée aux constructions de quintessence couplée [6]. Le potentiel constant est un choix de contrôle fixé avant l'ajustement BAO. Il n'est pas obtenu par reconstruction de \(H(z)\). Sa hauteur, les densités et \(\beta\) sont des paramètres déclarés, la petitesse de \(V_0\) n'est pas expliquée.
+
+Le terme \(M^{2} R_{\mathrm E}/2\) postule la gravité tensorielle. (14) ne peut donc pas être présenté comme une démonstration de son émergence à partir de \(s\). De même, l'accélération de ce banc provient essentiellement de \(V_0\), pas d'une traction exercée par une surface extérieure.
+
+La métrique Einstein n'est pas restreinte à être conforme à Minkowski, (13) ne s'applique donc pas à sa solution gravitationnelle entière. Le tenseur possède la cinétique Einstein de signe correct et le scalaire une cinétique positive. Avec \(C>0\), le changement de cadre est régulier sur le domaine intégré. Les caractéristiques du tenseur et de la lumière coïncident \((c_{T}=c)\), ce qui est pertinent pour GW170817/GRB170817\(A\) [7]. Cela ne constitue pas un test complet des polarisations supplémentaires ou des binaires.
+
+Le contenu du calcul est poussière universellement couplée, incluant la composante froide nécessaire au fond de référence, et rayonnement parfait. Les neutrinos massifs, la physique atomique de recombinaison et les processus nucléaires ne sont pas simulés. Le modèle ne prétend pas éliminer la matière noire.
+
+\section*{9. ÉQUATIONS DU FOND ET CONSERVATION}
+\addcontentsline{toc}{section}{9. ÉQUATIONS DU FOND ET CONSERVATION}
+Dans le cadre Einstein, \(k=0, \alpha=\beta/M, \rho_{m}\) et \(\rho_{r}\) désignant ses densités :
+
+
+% display-26
+\begin{align*}
+3M^2\HE^2&=\rho_m+\rho_r+\frac{\dot\phi^2}{2}+V_0, \tag{15}\\
+\dot H_{\mathrm E}&=-\frac{\rho_m+4\rho_r/3+\dot\phi^2}{2M^2}, \tag{16}\\
+\ddot\phi+3\HE\dot\phi&=-\alpha\rho_m, \tag{17}\\
+\dot\rho_m+3\HE\rho_m&=\alpha\dot\phi\rho_m, \tag{18}\\
+\dot\rho_r+4\HE\rho_r&=0. \tag{19}
+\end{align*}
+
+Les termes d'échange de (17)-(18) s'annulent dans la continuité totale. Utiliser une masse variable dans (10) avec une poussière Einstein diluée exactement en \(a_{\mathrm E}^{-3}\) violerait cette conservation.
+
+La transformation physique exacte est :
+
+
+% display-27
+\begin{align*}
+dt_{\mathrm J}&=C\,dt_{\mathrm E},\qquad\aJ=C\aE,\\
+\HJ&=\frac{\HE+\alpha\dot\phi}{C}. \tag{20}
+\end{align*}
+
+Si \(b=d\ln C/dt_{\mathrm E}\), alors :
+
+
+% display-28
+\begin{align*}
+A_{\mathrm J}=\frac{A_{\mathrm E}+\dot b+\HE b}{C^2}. \tag{21}
+\end{align*}
+
+L'identité (21) est vérifiée symboliquement dans le programme. L'accélération n'est pas invariante de cadre, le cadre des étalons doit être déclaré.
+
+Pour \(N=\ln a_{\mathrm E}, y=\phi/M, x=dy/dN\) et une échelle \(H_{*}\) :
+
+
+% display-29
+\begin{align*}
+m&=\mu_m e^{-3N+\beta y},\qquad r=\mu_r e^{-4N},\qquad
+v_0=\frac{V_0}{3M^2H_*^2},\\
+E^2&=\left(\frac{\HE}{H_*}\right)^2=\frac{m+r+v_0}{1-x^2/6}, \tag{22}\\
+h&=\frac{\HE'}{\HE}=-\frac{3m+4r}{2E^2}-\frac{x^2}{2},\\
+y'&=x,\qquad x'=-(3+h)x-\frac{3\beta m}{E^2}. \tag{23}
+\end{align*}
+
+Ici prime\(=d/dN\), à distinguer de la prime radiale de (3).
+
+Les conditions initiales sont \(a_{\mathrm E,i}=10^{-8}, x_{i}=0\). Un tir sur \(y_{i}\) impose \(y(0)=0\), donc \(C_{0}=1\). Nous fixons \(\mu_{r}=9\times 10^{-5}\) et \(v_0=1-\mu_{m}-\mu_{r}\). Pour \(\beta\) non nul, ces \(\mu\) ne sont pas exactement les \(\Omega\) déduits de \(H_{\mathrm J0}\) :
+
+
+% display-30
+\begin{align*}
+\Omega_{m,\mathrm J}(F_0)=\frac{\mu_m}{(H_{\mathrm J0}/H_*)^2},\qquad F_0=M^2. \tag{24}
+\end{align*}
+
+Une définition utilisant \(G_{\mathrm{cav}}\) ajoute son facteur de calibration. Le programme conserve ces distinctions. La valeur \(H_{\mathrm J0}=67.4\) \(\mathrm{km\,s^{-1}\,Mpc^{-1}}\) utilisée seulement pour convertir \(\dot{G}/G\) en an\(^{-1}\) n'est pas une mesure déduite des BAO du présent test.
+
+\section*{10. GRAVITATION LOCALE ET LIMITATION DE L'EFFET SCALAIRE}
+\addcontentsline{toc}{section}{10. GRAVITATION LOCALE ET LIMITATION DE L'EFFET SCALAIRE}
+Dans le régime faible, non écranté et à longue portée du scalaire de (14) :
+
+
+% display-31
+\begin{align*}
+G_{\mathrm{cav}}&=G_*C_0^2(1+2\beta^2),\\
+\gamma_{\mathrm{PPN}}-1&=-\frac{4\beta^2}{1+2\beta^2},\qquad
+\frac{F_{\mathrm{scalar}}}{F_{\mathrm{tensor}}}=2\beta^2. \tag{25}
+\end{align*}
+
+La normalisation est importante. En cadre Jordan :
+
+
+% display-32
+\begin{align*}
+S_{\mathrm J}&=\int\sqrt{-g_{\mathrm J}}\left[\frac{M^2C^{-2}R_{\mathrm J}}2
+-\frac{(1-6\beta^2)C^{-2}(\partial\phi)^2}{2}-V_0C^{-4}\right]\\
+&\quad+S_m[g_{\mathrm J}]. \tag{26}
+\end{align*}
+
+Avec \(\Psi=C^{-2}\), le paramètre Brans–Dicke constant est \(\omega=1/(4 \beta^{2})-3/2\), on retrouve (25) par \(\gamma=(\omega+1)/(\omega+2)\). Les formules générales et le rôle de la portée sont discutés par Hohmann et al. [8]. L'approximation locale néglige des corrections de courbure cosmologique d'ordre \(H^{2}r^{2}\), infimes à l'échelle solaire.
+
+Cassini mesure \(\gamma-1=(2.1\pm 2.3)\times 10^{-5}\) [5]. Avec l'intervalle gaussien central \(\pm 2\) écarts-types et la prédiction négative (25), on impose :
+
+
+% display-33
+\begin{align*}
+\frac{4\beta^2}{1+2\beta^2}&\leq2.5\times10^{-5},\\
+\lvert\beta\rvert&\lesssim0.00250002,\qquad
+\frac{F_{\mathrm{scalar}}}{F_{\mathrm{tensor}}}\lesssim1.25002\times10^{-5}. \tag{27}
+\end{align*}
+
+Cette borne ne vise pas un scalaire massif, un mécanisme d'écrantage ou des charges non universelles non présents dans (14). Elle montre que, dans CE banc, l'attraction locale ne peut pas être dominée par le seul scalaire de dilatation. Elle ne prouve pas une impossibilité universelle de la gravité émergente.
+
+Pour \(\beta\) constant et le même fond local/cosmologique, \(\dot{G_{\mathrm{cav}}}/G_{\mathrm{cav}}=2 d\ln C/dt_{\mathrm J}\). Le programme rapporte cette dérive, les effets d'environnement et l'inférence complète des éphémérides ne sont pas calculés. Le couplage métrique universel assure le principe d'équivalence faible au niveau classique des corps d'épreuve, ce n'est pas une validation complète des corrections quantiques ou de l'énergie propre gravitationnelle.
+
+\section*{11. ORIGINE, REBOND ET HORIZONS}
+\addcontentsline{toc}{section}{11. ORIGINE, REBOND ET HORIZONS}
+Une fontaine blanche exige une géométrie causale et des conditions de raccordement, une image d'éjection radiale n'en est pas la construction. Un rebond exige au minimum une métrique régulière, \(a_{\mathrm{min}}>0, H=0\) et \(\dot{H}>0\), puis des perturbations contrôlées et une histoire thermique viable.
+
+En FLRW plat avec gravité Einstein et contenu satisfaisant \(\rho+p\geq 0, \dot{H}=-(\rho+p)/(2M^{2})\leq 0\) interdit un tel rebond. Ce résultat conditionnel est vérifié algébriquement dans Lean. Il ne s'applique pas automatiquement à un cadre Jordan non minimal ou à une géométrie spatialement fermée. Notre branche numérique n'a aucun rebond sur son domaine, aucune propriété avant \(a_{\mathrm E}=10^{-8}\) n'est démontrée.
+
+Pour \(k=+1\), on peut au contraire avoir au rebond Einstein :
+
+
+% display-34
+\begin{align*}
+\dot H=\frac{V-\dot\phi^2-\rho_m/2-\rho_r}{3M^2}. \tag{28}
+\end{align*}
+
+Un potentiel suffisamment élevé autorise localement un rebond régulier. Mais une valeur \(V_0\) correspondant seulement à l'accélération tardive ne produit pas par ce seul mécanisme une phase chaude de nucléosynthèse : les inégalités de rebond limitent les densités. Une complétion primordiale doit traiter le potentiel, la transition et le réchauffement. Les modèles quantiques de rebond possèdent en outre des hypothèses de perturbations et des ambiguïtés propres [9]. Aucun ne peut être importé comme résultat du présent calcul.
+
+Un horizon des événements éventuel a une distance \(R_{\mathrm{eh}}(t)=\aJ(t)\int_t^\infty\frac{c\,dt_{\mathrm J}^\prime}{\aJ(t_{\mathrm J}^\prime)}\). Son existence dépend de toute l'évolution future. Un horizon régulier de de Sitter n'est pas une singularité de courbure ni une surface matérielle attractive. Un modèle à \(H\) approximativement constant peut avoir un tel horizon, cela ne dérive pas la dynamique à partir de cet horizon. P5 reste une possibilité de complétion, non une source fictive ajoutée aux équations.
+
+\subsection*{11.1 Une obstruction plus forte au rebond dans l'action actuellement testée}
+\addcontentsline{toc}{subsection}{11.1 Une obstruction plus forte au rebond dans l'action actuellement testée}
+La fermeture effective (35) permet un contrôle qui concerne aussi le cadre matériel. Puisque \(f\geq 1, |f_{q}|\leq \epsilon\) et \(L_{q}\geq \zeta/f\), son couplage satisfait pour tout \(q_{g}\) régulier :
+
+
+% display-35
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{f_q^2}{4f^2L_q}\leq\frac{\epsilon^2}{4\zeta}.
+\end{align*}
+
+Le contenu positif de la contrainte plate, avec ou sans cisaillement Bianchi I, impose \(x^{2}<6\) pour le scalaire canonique. Ainsi :
+
+
+% display-36
+\begin{align*}
+\lvert B_N\rvert=\lvert\beta_{\mathrm{eff}}x\rvert
+<\epsilon\sqrt{\frac{3}{2\zeta}}. \tag{B1}
+\end{align*}
+
+Pour \(\epsilon=0.1\) et \(\zeta=1\), cette borne vaut environ 0.12247449, strictement inférieure à un. Donc \(1+B_{N}\) reste positif et \(H_{\mathrm J}=H_{\mathrm E}(1+B_{N})/C\) a le signe de \(H_{\mathrm E}\). Le potentiel Einstein constant positif interdit \(H_{\mathrm E}=0\) dans la contrainte plate. Une branche homogène expansive ne peut ainsi passer par un rebond matériel régulier dans cette action et avec ces paramètres, même en changeant ses conditions initiales. Le code contrôle la borne globale du couplage, l'argument de signe repose sur les inégalités écrites ici.
+
+Cette exclusion conditionnelle porte sur le rebond homogène plat du secteur classique à deux dérivées. Elle ne s'étend pas à une phase spatialement fermée, à une action primordiale différente ou à une région de fontaine blanche inhomogène. Ces possibilités demandent une construction propre. Le temps initial de nos intégrations n'est pas un événement régulier d'origine de l'Univers. P1/P2 ne sont donc pas réalisés par la seule extrapolation de l'action déjà testée.
+
+\subsection*{11.2 Extension primordiale déclarée de l'action}
+\addcontentsline{toc}{subsection}{11.2 Extension primordiale déclarée de l'action}
+Pour construire une phase primordiale plutôt que prolonger le potentiel tardif au-delà de son rôle, nous ajoutons un inflaton matériel I. Son action est définie dans le même cadre matériel que les autres espèces :
+
+
+% display-37
+\begin{align*}
+S_I&=-\int\sqrt{-g_{\mathrm J}}\left[\frac{(\partial I)^2}{2}+W(I)\right],\\
+W(I)&=\frac34 m^2F_I^2\left[1-\exp\left(-\sqrt{\frac23}\frac{I}{F_I}\right)\right]^2. \tag{P1}
+\end{align*}
+
+\(F_{I}\) est une échelle matérielle constante. Le choix numérique \(F_{I}=M\) fixe un rapport au minimum de \(C\), il ne rend pas la masse de Planck matérielle constante lorsque \(C\) varie. Le potentiel a la forme usuelle de plateau de Starobinsky, employée également dans des études de rebonds de courbure [25]. Nous ne postulons pas ici une nouvelle action gravitationnelle fondamentale \(R^{2}\). La hauteur \(m\) et les conditions initiales sont de nouveaux paramètres déclarés, sans ajustement d'un spectre primordial dans ce travail.
+
+Le couplage universel est conservé : en cadre Einstein, l'inflaton a une cinétique \(C^{2}\) et un potentiel \(C^{4} W\). Toutes ses échelles matérielles fixes se transforment avec le même \(C\). Nous utilisons \(C(q_{g})=\sqrt{f(0)/f(q_{g})}\), normalisé au minimum du couplage, et gardons \(\epsilon=0.1, \zeta=1\) et \(J_{\sigma}=0\). L'inflaton n'est pas dérivé du gonflement. Son ajout élargit l'action effective de (35), il n'est pas une conséquence des calculs BAO antérieurs.
+
+Il faut également prévoir la création d'un contenu radiatif. Nous ajoutons un transfert phénoménologique avec \(\Gamma_{\mathrm{J}}(I)\geq 0\), fixé avant l'intégration :
+
+
+% display-38
+\begin{align*}
+\frac{\Gamma_{\mathrm J}}m=
+\begin{cases}
+0,&I/M\geq0.3,\\
+0.01\exp\left[-\left(\dfrac{0.05}{0.3-I/M}\right)^2\right],&I/M<0.3.
+\end{cases} \tag{P2}
+\end{align*}
+
+La fonction et ses dérivées s'annulent au seuil du côté inactif. Elle est exactement nulle dans un voisinage des conditions primordiales étudiées. Cette propriété permet une origine régulière sans bain radiatif préexistant et évite d'appliquer une friction de désintégration sur le plateau inflationnaire. Le seuil et le taux sont des postulats effectifs, aucun calcul microscopique ne leur est attribué.
+
+Un fluide relativiste de pression \(\rho_{r}/3\) décrit l'énergie transférée. Sa température ne peut être déduite qu'en supposant ensuite une thermalisation. Les mécanismes de production quantique, de préchauffage et de thermalisation peuvent modifier cette approximation [26]. Aucun de ces processus n'est simulé par le seul choix (P2).
+
+\subsection*{11.3 Équations primordiales et conservation}
+\addcontentsline{toc}{subsection}{11.3 Équations primordiales et conservation}
+Dans cette section, les points désignent \(d/dt_{\mathrm E}, q=q_{g}, L=L_{q}\) et \(b=d\ln C/dq\). Posons
+
+
+% display-39
+\begin{align*}
+K_q&=\frac{M^2L\dot q^2}{2},\qquad K_I=\frac{C^2\dot I^2}{2},\qquad V_I=C^4W,\\
+\rho&=V_0+K_q+K_I+V_I+\rho_r,\\
+p&=-V_0+K_q+K_I-V_I+\frac{\rho_r}{3}.
+\end{align*}
+
+Pour une géométrie FLRW de courbure \(k=+1\) ou -1 :
+
+
+% display-40
+\begin{align*}
+\HE^2+\frac{k}{\aE^2}&=\frac{\rho}{3M^2},\\
+\frac{\ddot\aE}{\aE}&=\frac{V_0+V_I-M^2L\dot q^2-C^2\dot I^2-\rho_r}{3M^2},\\
+\ddot q+3\HE\dot q+\frac{L_{q,q}}{2L}\dot q^2
+&=-\frac{b[-C^2\dot I^2+4V_I]}{M^2L},\\
+\ddot I+(3\HE+2b\dot q+C\Gamma_{\mathrm J})\dot I+C^2W_I&=0,\\
+\dot\rho_r+4\HE\rho_r&=C^3\Gamma_{\mathrm J}\dot I^2. \tag{P3}
+\end{align*}
+
+Les facteurs \(C\) dans le taux et \(C^{3}\) dans la source radiative résultent de \(dt_{\mathrm J}=C dt_{\mathrm E}\) et \(\rho_{r,\mathrm{E}}=C^{4} \rho_{r,\mathrm{J}}\). Le transfert s'interprète de façon covariante dans le cadre matériel par une équation scalaire dissipative utilisant la quadrivitesse du fluide et un transfert opposé de son énergie-impulsion au rayonnement. Dans le fond homogène, il réduit exactement à (P3). Une théorie quantique des fluctuations de ce transfert demanderait aussi le secteur matériel et ses corrélations, elle n'est pas spécifiée ici.
+
+En notant \(T_{I}=\rho_{I}-3p_{I}=-2K_{I}+4V_{I}\), les échanges d'énergie sont :
+
+
+% display-41
+\begin{align*}
+\dot K_q+6\HE K_q&=-b\dot q\,T_I,\\
+\dot\rho_I+3\HE(\rho_I+p_I)&=b\dot q\,T_I-C^3\Gamma_{\mathrm J}\dot I^2.
+\end{align*}
+
+La somme avec l'équation radiative donne \(\dot{\rho}+3H_{\mathrm E}(\rho+p)=0\). L'identité est vérifiée symboliquement. En variables numériques \(\tau=m t_{\mathrm E}, A=m a_{\mathrm E}, P=dA/d\tau\), le programme fait évoluer \(A\) et P séparément. La contrainte \(P^{2}+k-A^{2} \rho/(3m^{2} M^{2})=0\) a une dérivée exactement nulle sous ces équations, elle est contrôlée sans projection à chaque pas.
+
+\subsection*{11.4 Branche fermée : rebond local et évolution vers le rayonnement}
+\addcontentsline{toc}{subsection}{11.4 Branche fermée : rebond local et évolution vers le rayonnement}
+Pour \(k=+1\), choisissons à \(t_{\mathrm E}=0\) des vitesses scalaires nulles, \(\rho_{r}=0, q=q_{b}\) et \(I=I_{b}\) sur le plateau. Alors
+
+
+% display-42
+\begin{align*}
+\rho_b&=V_0+C_b^4W_b,\\
+a_{\mathrm E,b}&=\sqrt{\frac{3M^2}{\rho_b}},\qquad H_{\mathrm E,b}=0,\\
+\dot H_{\mathrm E,b}&=\frac{\rho_b}{3M^2}>0. \tag{P4}
+\end{align*}
+
+Ce rebond Einstein ne contourne pas (B1) : sa courbure spatiale est positive et son énergie potentielle primordiale est nouvelle. Il faut encore contrôler la métrique matérielle. Au même instant \(\dot{q}=0\), donc \(H_{\mathrm J,b}=0\), et
+
+
+% display-43
+\begin{align*}
+\dot H_{\mathrm J,b}=\frac{1}{C_b^2}
+\left[\frac{\rho_b}{3M^2}-\frac{4\beta_b^2C_b^4W_b}{M^2}\right]. \tag{P5}
+\end{align*}
+
+Cette quantité est positive pour les cas calculés. Le programme vérifie une contraction matérielle à \(\tau=-1\) et une expansion à \(\tau=+1\), avec des densités non négatives dans ce voisinage. Le zéro de \(H_{\mathrm J}\) est simple. La régularité des équations autour de \(a_{\mathrm E,b}>0\) implique qu'un tel zéro persiste sous de petites modifications homogènes compatibles avec la contrainte. Cela ne constitue pas un contrôle des perturbations inhomogènes, ni de tout le passé contractant.
+
+Les sections spatiales de cette branche sont des \(S^{3}\) de taille non nulle au rebond. Les géodésiques comobiles ne convergent donc pas vers un événement unique sur cette tranche. Cette réalisation de P1 doit être distinguée de la version littérale « point unique » de P2. Le code prolonge seulement un voisinage régulier avant le rebond, puis toute la phase d'expansion simulée, il ne construit pas une histoire contractante complète depuis un passé asymptotique.
+
+\subsection*{11.5 Branche ouverte : sommet régulier de la congruence}
+\addcontentsline{toc}{subsection}{11.5 Branche ouverte : sommet régulier de la congruence}
+Pour \(k=-1\), on peut au contraire imposer un sommet de la congruence comobile avec courbures finies. L'équation de Friedmann impose \(\dot{a_{\mathrm E}}\to 1\) lorsque \(a_{\mathrm E}\to 0\) avec une énergie finie, en unités \(c=1\). Pour \(q_b,I_b\) finis et \(\Gamma_{\mathrm{J}}\) nul à proximité de ces données, une solution régulière commence par :
+
+
+% display-44
+\begin{align*}
+\aE&=t_{\mathrm E}+\frac{\rho_b t_{\mathrm E}^3}{18M^2}+O(t_{\mathrm E}^5),\\
+I&=I_b-\frac{C_b^2W_{I,b}t_{\mathrm E}^2}{8}+O(t_{\mathrm E}^4),\\
+q&=q_b-\frac{b_bC_b^4W_b t_{\mathrm E}^2}{2M^2L_b}+O(t_{\mathrm E}^4),\qquad\rho_r=0. \tag{P6}
+\end{align*}
+
+Il ne faut pas y ajouter une constante radiative conservée non nulle : elle donnerait \(\rho_{r}\) proportional to \(a_{\mathrm E}^{-4}\) et détruirait cette régularité. Le contenu radiatif est créé ultérieurement par la source de (P3).
+
+La métrique ouverte est \(-dt_{\mathrm E}^{2}+a_{\mathrm E}^{2}[d\chi^{2}+\sinh^{2}(\chi)d\Omega^{2}]\). Introduisons localement \(T=t_{\mathrm E} \cosh \chi\) et \(R_{M}=t_{\mathrm E} \sinh \chi\). Avec \(s=T^{2}-R_{M}^{2}=t_{\mathrm E}^{2}\) et \(F(s)=a_{\mathrm E}^{2}/t_{\mathrm E}^{2}\), on a \(F(s)=1+O(s)\). Elle s'écrit
+
+
+% display-45
+\begin{align*}
+g_{\mathrm E}=F(s)\eta+\frac{F(s)-1}{s}(T\,dT-R_M\,dR_M)^2. \tag{P7}
+\end{align*}
+
+Les coefficients sont réguliers au sommet pour la série paire des champs et la série impaire de \(a_{\mathrm E}\). Les scalaires sont également des fonctions régulières de \(s\). Le facteur \(C\) est fini, positif et régulier, \(g_{\mathrm J}\) l'est donc aussi. La divergence de \(H_{\mathrm E}\sim 1/t_{\mathrm E}\) est ici celle de la congruence, sans divergence des courbures. Par exemple :
+
+
+% display-46
+\begin{align*}
+R_{\mathrm E}(0)=\frac{4\rho_b}{M^2},\qquad
+\mathrm{Riemann}_{\mathrm E}^{\,2}(0)=\frac{8\rho_b^2}{3M^4}. \tag{P8}
+\end{align*}
+
+La transformation matérielle conserve des invariants finis, le programme rapporte aussi \(R_{\mathrm{J}}(0)\).
+
+Chaque géodésique à \(\chi\) fixé rejoint le même sommet lorsque \(t_{\mathrm E}\) tend vers zéro. Le rayon aréolaire est \(a_{\mathrm E} \sinh \chi\) et les séparations radiales comobiles croissent comme \(a_{\mathrm E} \chi\), leurs dérivées peuvent dépasser \(c\) sans modifier les cônes lumineux locaux. Cette limite ne contracte pas uniformément toute la section hyperbolique non compacte en un point : des limites simultanées \(\chi\to \infty, t_{\mathrm E}\to 0\) peuvent atteindre d'autres points du cône nul frontière. L'origine commune concerne les géodésiques à \(\chi\) fixé. Le sommet est un foyer de la congruence, qui ne s'étend pas comme un unique champ de vitesse régulier à travers l'événement. La métrique, elle, admet un prolongement local. Il ne faut donc pas conclure de cette construction qu'aucun espace-temps ne peut exister avant ou hors de ce domaine.
+
+Les continuations ouvertes apparaissent notamment dans les modèles d'inflation à bulles [27,28]. Notre potentiel (P1) ne possède pas de faux minimum de vide à I fini et ne construit aucun instanton de nucléation. Les données régulières sont imposées, leur sélection physique, une région parente et une éventuelle fontaine blanche restent à construire. Cette branche établit une possibilité classique de sommet régulier avec évolution ultérieure, pas une création quantique démontrée de l'Univers.
+
+\subsection*{11.6 Résultats primordiaux effectivement intégrés}
+\addcontentsline{toc}{subsection}{11.6 Résultats primordiaux effectivement intégrés}
+Les expériences utilisent \(q_{b}=0.01, I_{b}/M=5.6\) ou 5.8, les mêmes paramètres de couplage et la même fonction de transfert (P2), pour les deux signes de \(k\). La simulation s'arrête lorsque \(\rho_{I}/\rho_{r}=10^{-8}\). Ce critère marque une quasi-extinction du champ homogène, la température équivalente à cet instant n'est pas la définition conventionnelle de la température de prise de dominance du rayonnement.
+
+Pour ne pas compter comme inflation le seul déploiement initial de type Milne, nous rapportons le nombre de facteurs \(e\) de \(a_{\mathrm E}\) entre \(|\Omega_{k,\mathrm{E}}|=0.01\) et la première fin de l'accélération. Dans la branche fermée, cette convention évite également de prendre un logarithme du taux \(H_{\mathrm E}\) nul au rebond. Le début et la fin sont repérés par des événements du système dynamique.
+
+
+% table-47
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize $N_{0.01}$ : nombre de e-folds après $|\Omega_{k,\mathrm E}|=0.01$. Courbures en fin d’inflation et actuelle conditionnelle.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$k$ & $I_b/M$ & $N_{0.01}$ & $\log_{10}|\Omega_{k,\mathrm E,end}|$ & $\log_{10}|q_{g,\mathrm{final}}|$ & $\log_{10}|\Omega_{k,0}|$ \\
+\midrule
+$+1$ & $5.60$ & $66.372176219$ & $-59.032283934$ & $-16.818146984$ & $-7.052907218$ \\
+$-1$ & $5.60$ & $67.568283469$ & $-60.062364421$ & $-16.738879012$ & $-8.082987705$ \\
+$+1$ & $5.80$ & $79.178833811$ & $-70.154522965$ & $-19.461636606$ & $-18.175146249$ \\
+$-1$ & $5.80$ & $80.375958709$ & $-71.185532790$ & $-19.382613911$ & $-19.206156074$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Le signe de \(\Omega_{k,0}\) est \(-k\). Les calibrations thermiques sont déclarées dans (P9).
+
+
+% table-48
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Estimations de Hubble au premier ordre. Nombre de e-folds entre pivot et fin.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$k$ & $I_b/M$ & $N_{\mathrm{pivot,end}}$ & $n_s$ & $r$ & $A_s$ \\
+\midrule
+$+1$ & $5.60$ & $55.164025295$ & $0.964548931$ & $0.00362214015$ & $1.36278633\times10^{-9}$ \\
+$-1$ & $5.60$ & $55.164025295$ & $0.964548965$ & $0.00362214024$ & $1.3627863\times10^{-9}$ \\
+$+1$ & $5.80$ & $55.164025295$ & $0.964548911$ & $0.00362214004$ & $1.36278637\times10^{-9}$ \\
+$-1$ & $5.80$ & $55.164025295$ & $0.964548911$ & $0.00362214004$ & $1.36278637\times10^{-9}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Cette seconde table est une estimation quasi mono-champ conditionnelle, pas un spectre primordial calculé. Résidu maximal de Friedmann normalisé : \(8.49\times10^{-11}\). Résidu local relatif maximal de continuité totale : \(2.86\times10^{-16}\). Variation de \(\ln a_{\mathrm E}\) en fin d'inflation sous raffinement fermé : \(2.7\times10^{-13}\). Variation de \(\ln a_{\mathrm E}\) en divisant par dix le temps de départ ouvert : \(3.55\times10^{-13}\). Facteur des règles matérielles relativement à \(M\), origine vers fin : 1.0000045453340. Les quatre densités radiatives restent non négatives sur les grilles contrôlées.
+
+L'estimation de courbure tardive affichée est conditionnelle à une continuation thermique adiabatique après cette expérience. Elle utilise des calibrations déclarées, non ajustées : \(m/M=10^{-5}, H_0/M=5.9\times 10^{-61}, T_0/M=9.65\times 10^{-32}, g_{r}=g_{s,R}=100\) et \(g_{s,0}=4\). Avec \(A_R=ma_{\mathrm E,R}\) et un bain thermalise à l'instant \(R\),
+
+
+% display-49
+\begin{align*}
+\frac{T_R}{M}&=\sqrt{\frac mM}
+\left[\frac{30\rho_{r,R}}{\pi^2g_r m^2M^2}\right]^{1/4}\frac1{C_R},\\
+\Omega_{k,0}&=-\frac{k m^2}{C_R^2A_R^2H_0^2}
+\left(\frac{T_0}{T_R}\right)^2\left(\frac{g_{s,0}}{g_{s,R}}\right)^{2/3}. \tag{P9}
+\end{align*}
+
+La production des espèces, leurs abondances, l'entropie et la continuation jusqu'aux observations tardives ne sont pas intégrées. Ces valeurs ne sont donc ni un ajustement de \(\Omega_{k,0}\) aux données ni une validation de la nucléosynthèse. Elles montrent la capacité de ces branches à diluer la courbure sous les hypothèses indiquées.
+
+Le champ \(q_{g}\) est fortement attiré vers son minimum pendant cette inflation. Sa valeur à la sortie n'est pas celle postulée au début du banc tardif de 13.7. Les résultats BAO et PPN de ce banc ne peuvent donc pas être présentés comme une analyse jointe de la branche primordiale. La limite tardive proche de GR est une possibilité à raccorder, avec les bonnes densités et les bonnes espèces. Les facteurs de dilatation rapportés concernent les règles matérielles relativement à \(M\), ils ne sont pas une augmentation face à d'autres règles atomiques locales.
+
+\subsection*{11.7 Échelle pivot et estimation primordiale conditionnelle}
+\addcontentsline{toc}{subsection}{11.7 Échelle pivot et estimation primordiale conditionnelle}
+La durée totale d'inflation ne doit pas être confondue avec la durée entre la sortie d'une échelle observable et la fin. Avec la même continuation thermique que (P9), nous déclarons \(k_{\mathrm{pivot}}/(a_{\mathrm J,0}H_0)=220\). Pour les sections normalisées à \(k=+1\) ou -1, la fréquence comobile sans dimension vaut donc \(\nu=220/\sqrt{|\Omega_{k,0}|}\). Le code trouve la première sortie Einstein \(\nu=a_{\mathrm E} H_{\mathrm E}=P\) pendant l'inflation. À ces fréquences très supérieures à l'échelle de courbure, la distinction entre \(\nu\) et les valeurs propres spatiales exactes est négligeable pour cette estimation. Les quatre cas donnent \(N_{\mathrm{pivot,end}}\) proche de 55.164 malgré leurs durées totales différentes.
+
+À ce passage, le couplage \(\beta\) est inférieur à \(1.1\times 10^{-6}, |\Omega_{k,\mathrm{E}}|\) est inférieur à \(2\times 10^{-12}\) et \(\Gamma_{\mathrm{J}}=0\). Sous l'hypothèse supplémentaire d'un état adiabatique proche du vide usuel, sans transfert isocourbe ultérieur significatif, nous évaluons les formules dominantes du régime quasi mono-champ [29] :
+
+
+% display-50
+\begin{align*}
+\epsilon_1&=-\frac{\dot H_{\mathrm E}}{\HE^2},\qquad
+\epsilon_2=\frac{\dot\epsilon_1}{\HE\epsilon_1},\\
+n_s&\simeq1-2\epsilon_1-\epsilon_2,\qquad r\simeq16\epsilon_1,\\
+A_s&\simeq\frac{\HE^2}{8\pi^2M^2\epsilon_1}. \tag{P10}
+\end{align*}
+
+Les dérivées sont calculées par (P3), sans différences finies. Cette utilisation des formules mono-champ n'est pas une résolution des modes couplés de notre théorie. Le programme conserve aussi une estimation par les dérivées du potentiel dans la limite \(C=1\), son \(n_{s}\) proche de 0.964134 diffère d'environ 0.000415 de l'estimation Hubble 0.964549. Cet écart rappelle l'ordre d'approximation, sans borner toutes les corrections multichamps ou de réchauffement. Le choix \(m/M=10^{-5}\) n'a pas été calibré sur une amplitude primordiale observée.
+
+Une comparaison exploratoire doit tenir compte des nouvelles données. L'analyse ACT DR6 combinée avec Planck, le lentillage et DESI DR1 rapporte \(n_{s}=0.974\pm 0.003\) dans son modèle \(\Lambda\mathrm{CDM}\) [30]. Notre estimation est à environ 3.2 fois cette incertitude marginale de sa valeur centrale. Ce rapport indicatif ne constitue ni une vraisemblance pour l'action (P1)–(P3), ni une exclusion universelle de tous les modèles de plateau, il signale une tension à traiter. Nous ne retenons donc pas ce potentiel et ces calibrations comme une complétion déjà compatible avec toutes les observations. Ajouter seulement des facteurs \(e\) avant la sortie du pivot ne corrige pas ce résultat : les quatre trajectoires l'illustrent. Les modifications éventuelles du potentiel ou de l'histoire thermique devront être déclarées et testées.
+
+L'état quantique à l'origine reste également ouvert. Pour le pivot déclaré, le cas fermé \(I_{b}/M=5.6\) donne déjà une fréquence physique initiale de l'ordre de \(3.66M\), elle dépasse \(10^{6} M\) pour \(I_{b}/M=5.8\). Dans la branche ouverte, la fréquence d'un mode comobile fixe diverge en approchant du sommet. On ne peut donc pas propager implicitement un vide de théorie effective infrarouge depuis ce sommet ou depuis le rebond. Une prescription adiabatique sur une tranche ultérieure avec \(H_{\mathrm E}\) bien inférieur à \(k_{\mathrm{phys}}\) et \(k_{\mathrm{phys}}\) bien inférieur à la coupure doit être justifiée, ou remplacée par un traitement ultraviolet. Aucune de ces prescriptions n'est dérivée ici.
+
+\subsection*{11.8 Calcul des modes couplés pendant l'inflation}
+\addcontentsline{toc}{subsection}{11.8 Calcul des modes couplés pendant l'inflation}
+L'estimation (P10) est maintenant complétée par l'intégration des modes quantiques linéaires des deux champs actifs et des modes tensoriels jusqu'à la première fin d'inflation. Il s'agit du spectre Einstein à cette époque, sans transfert à travers le réchauffement ni vraisemblance CMB. Nous étudions \(k=+1, I_{b}/M=5.8\). Le fond courbe est raccordé à un fond spatialement plat neuf facteurs \(e\) avant la sortie du pivot : \(|\Omega_{k,\mathrm{E}}|\) est alors environ \(9\times 10^{-16}\). Les valeurs des champs et de leurs dérivées par rapport à \(\ln a_{\mathrm E}\) sont conservées, \(H_{\mathrm E}\) est recalculé par la contrainte plate. La durée restante change d'environ \(2.7\times 10^{-13}\) facteur \(e\). Les équations de modes employées restent des équations plates : la seule petitesse du terme de courbure au raccord ne constitue pas un théorème d'erreur sur tous les états courbes. Les modes proches de l'échelle de courbure et l'époque du rebond ne sont pas traités par cette approximation.
+
+Posons \(\phi^A=(q_g,I/M)\), \(G_{AB}=\operatorname{diag}(L,C^{2}), U=(V_0+C^{4}W)/M^{2}\) et \(v^A=d\phi^A/dN\), avec \(N=\ln(a_{\mathrm E}/a_{\mathrm E,pivot})\). Les dérivées covariantes et le tenseur de Riemann se rapportent à cette métrique des champs. Les variables \(Q^A\) sont les fluctuations de champs sur la tranche spatialement plate, après élimination des contraintes métriques. L'action quadratique canonique [31] donne
+
+
+% display-51
+\begin{align*}
+D_N^2Q^A+(3-\epsilon_H)D_NQ^A
+&+\left[\left(\frac{k_{\mathrm{mode}}}{\aE\HE}\right)^2\delta^A_B
++\frac{\mathcal M^A{}_B}{\HE^2}\right]Q^B=0,\\
+\mathcal M^A{}_B&=G^{AC}\nabla_C\nabla_B U
+-R^A{}_{DEB}\dot\phi^D\dot\phi^E\\
+&\quad-\frac1{\aE^3}D_t\left[\frac{\aE^3}{\HE}\dot\phi^A\dot\phi_B\right]. \tag{P11}
+\end{align*}
+
+Ici \(\epsilon_{H}=G_{AB} v^A v^B/2\) et les points sont en temps Einstein. La convention est \(R^A_{BCD}=\partial_{C} \Gamma^A_{DB}-\partial_{D} \Gamma^A_{CB}+\Gamma^A_{CE} \Gamma^E_{DB}-\Gamma^A_{DE}\) \(\Gamma^E_{CB}\). Le terme métrique final est essentiel : le calcul n'est pas celui de deux champs tests sur une géométrie indépendante.
+
+Pour notre métrique à deux dimensions, posons \(\alpha=L_{q}/(2L)\). Les connexions non nulles sont \(\Gamma^q_{qq}=\alpha, \Gamma^q_{II}=-b C^{2}/L\) et \(\Gamma^I_{qI}=\Gamma^I_{Iq}=b\), où I désigne ici la coordonnée \(I/M\). La courbure gaussienne des champs vaut
+
+
+% display-52
+\begin{align*}
+K_{\mathrm{field}}=-\frac{b_q+b^2-\alpha b}{L}. \tag{P12}
+\end{align*}
+
+Le terme de Riemann de \(\mathcal M/\HE^2\) devient \(K_{\mathrm{field}}(v^{2} \delta^A_{B}-v^A v_{B})\). Au minimum \(q_{g}=0, K_{\mathrm{field}}=-\epsilon/\zeta\). Il ne faut pas conclure de ce seul signe que le mode entropique est instable : la Hessienne du potentiel contribue aussi. Pour \(v^q=0\) et la cinétique de l'inflaton seule,
+
+
+% display-53
+\begin{align*}
+\frac{\mathcal M_{\mathrm{entropy}}}{\HE^2}
+=\frac\epsilon\zeta(12-6\epsilon_H). \tag{P13}
+\end{align*}
+
+Cette limite est vérifiée contre la matrice implémentée. Dans le cas principal, sa projection entropique reste positive sur la grille jusqu'à la fin d'inflation.
+
+Chaque fréquence est initialisée sur sa propre tranche \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})=200\) avec deux oscillateurs indépendants dans une base orthonormale de \(G\). La prescription est le vide adiabatique dominant à temps fini, \(Q\) proportionnel à \(G^{-1/2}/(M a_{\mathrm E} \sqrt{2k_{\mathrm{mode}}})\) et \(D_{N} Q=(-1-i k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E}))Q\) à cet instant. La base est transportée parallèlement au départ pour interpréter cette dérivée covariante. Cette prescription est un choix d'état supplémentaire, sans dérivation à partir du rebond. La fréquence physique initiale vaut environ \(0.000988M\), en passant à 400, elle vaut environ \(0.00198M\). Une théorie effective dont la coupure dépasse ces échelles est encore une hypothèse, puisque le domaine ultraviolet du secteur induit n'est pas établi.
+
+Le code fait évoluer une matrice de deux solutions complexes pour \(Q\) et \(D_{N} Q\). Il projette ensuite
+
+
+% display-54
+\begin{align*}
+\mathcal R_{\mathrm E}=\frac{v_AQ^A}{v^2},\qquad
+S=\frac{e_{s,A}Q^A}{\sqrt{v^2}}. \tag{P14}
+\end{align*}
+
+où \(e_{s}\) est un vecteur unité perpendiculaire au mouvement. Les puissances sont les sommes sur les deux oscillateurs indépendants, normalisées par \(k_{\mathrm{mode}}^{3}/(2\pi^{2})\). \(S\) est une variable entropique des champs, sa puissance n'est pas une fraction d'isocourbure de matière noire mesurée dans le CMB. Deux polarisations tensorielles sont normalisées par l'action d'Einstein effective à coefficient \(M^{2}\) constant.
+
+Le mode \(\sigma\) de (35) ne peut pas être supprimé en tant que fluctuation quantique par le seul choix du courant homogène nul. Il reste spectateur au premier ordre puisque sa vitesse de fond et les dérivées du potentiel selon \(\sigma\) sont nulles. Il obéit à
+
+
+% display-55
+\begin{align*}
+\delta\sigma''+\bigl[3-\epsilon_H+(\ln A_\sigma)'\bigr]\delta\sigma'
+&+\left(\frac{k_{\mathrm{mode}}}{\aE\HE}\right)^2\delta\sigma=0,\\
+A_\sigma&=A_s=6+\frac\zeta{f(q_g)}. \tag{P15}
+\end{align*}
+
+Nous calculons aussi sa variance par intervalle logarithmique. Cette variance de coordonnée n'est pas une observable CMB, son énergie de second ordre et sa rétroaction quantique ne sont pas incluses. La positivité des cinétiques n'établit pas à elle seule une complétion ultraviolette.
+
+
+% table-56
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Spectres et rapport tensoriel en fin d’inflation.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\ln(k_{\mathrm{mode}}/k_{\mathrm{pivot}})$ & $P_{\mathcal R,\mathrm E}$ & $r$ & $P_S$ & $P_{\delta\sigma}$ \\
+\midrule
+$-0.05$ & $1.4008124192\times10^{-9}$ & $0.00352341632266$ & $3.37393305727\times10^{-36}$ & $8.92962150837\times10^{-14}$ \\
+$0$ & $1.39836420385\times10^{-9}$ & $0.00352950440093$ & $3.53812193398\times10^{-36}$ & $8.92941755388\times10^{-14}$ \\
+$0.05$ & $1.39591811477\times10^{-9}$ & $0.00353560830843$ & $3.71030079901\times10^{-36}$ & $8.92921324492\times10^{-14}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\(n_{s}\) par dérivée logarithmique : 0.964999778339. \(n_{s}\) avec départ \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})=400\) : 0.964999725219. \(n_{s}\) avec pas de dérivée divisé par deux : 0.964999784921. Changement relatif d'amplitude au pivot sous raffinement ODE : \(1.11\times10^{-9}\). Changement relatif d'amplitude au pivot en partant à 400 : \(9.39\times10^{-6}\). Erreur relative maximale du Wronskien pour \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})>0.2\) : \(1.5\times10^{-9}\). Erreur relative du mode adiabatique exact \(Q=v\) à fréquence nulle : \(6.28\times10^{-15}\). Variation relative maximale de \(P_{\mathcal R}\) entre \(N=12\) et fin d'inflation : \(5.49\times10^{-11}\). Ces valeurs concernent la limite spatiale plate et l’état initial déclarés, avant le réchauffement.
+
+La dérivée logarithmique centrale utilise \(\ln(k_{\mathrm{mode}}/k_{\mathrm{pivot}})=\pm 0.05\), le pas est aussi divisé par deux. Le vide initial est comparé aux tranches 200 et 400, et l'intégration est raffinée. Ces variations contrôlent les procédures déclarées, sans explorer tous les états quantiques admissibles. Une solution exacte de Hankel en inflation à \(\epsilon_{H}=0.02\) contrôle séparément la normalisation à vide asymptotique : l'état à fréquence finie diffère de cet état exact d'environ \(2.36\times 10^{-5}\) en puissance. Un autre contrôle utilise la solution adiabatique exacte \(Q^A=v^A\) à fréquence nulle, sur une trajectoire de \(q_{g}\) initial 0.2 : la courbure \(\mathcal R_{\mathrm E}=1\) doit rester constante. Il éprouve les termes géométriques et métriques hors du régime presque découplé du cas principal.
+
+L'indice calculé vaut environ 0.9650 et reste en tension avec la combinaison marginale ACT citée en 11.7. Les corrections aux formules dominantes sont visibles, mais le mécanisme de couplage testé ne fournit pas le déplacement nécessaire. La perturbation entropique de ces grandes échelles s'atténue fortement avant la fin, \(\mathcal R_{\mathrm E}\) reste constant entre \(N=12\) et la fin aux erreurs numériques indiquées. Cela ne calcule pas le transfert dissipatif ultérieur, les abondances, la conversion complète aux observables matérielles ou le spectre des échelles proches du rebond. La branche et ses calibrations ne deviennent donc pas une complétion observationnelle validée après ce calcul.
+
+\subsection*{11.9 État de cette extension par rapport à l'objectif}
+\addcontentsline{toc}{subsection}{11.9 État de cette extension par rapport à l'objectif}
+Nous avons construit des trajectoires conservatrices allant d'un rebond fermé local ou d'un sommet ouvert régulier vers une inflation puis une phase dominée par le rayonnement transféré. Ces réalisations n'existaient pas dans le seul secteur tardif à potentiel constant. Elles reposent sur des hypothèses supplémentaires explicites et ne sont pas fusionnées en une seule géométrie : \(k=+1\) et \(k=-1\) sont deux branches distinctes.
+
+Plusieurs exigences restent essentielles. Il faut justifier la sélection des données sur la surface de rebond, traiter les perturbations courbes du rebond et les fluctuations du transfert, calculer la production et la thermalisation réelles, puis confronter le spectre après réchauffement et la suite thermique aux données. Le calcul de 11.8 remplace l'estimation dominante pour la portion inflationnaire testée, il ne réalise pas ces étapes supplémentaires. Les études de rebond citées ne fournissent pas ces résultats pour notre action non minimale.
+
+L'ajout de l'inflaton et du secteur de désintégration modifie aussi le contenu quantique. Les annulations à une boucle du spectre jouet de 13.1 ne démontrent pas celles du spectre complet ainsi élargi. Leur raccordement ultraviolet reste une exigence de P7, le calcul primordial n'en est pas une résolution implicite. L'inflation peut produire une phase de compacité croissante et de réduction des anisotropies, mais la phase radiative suivante ne rétablit pas une croissance continue de la compacité comobile pendant toute l'histoire. La difficulté de P6 identifiée précédemment demeure.
+
+\section*{12. CONTRÔLE OBSERVATIONNEL RESTREINT ET RÉSULTATS}
+\addcontentsline{toc}{section}{12. CONTRÔLE OBSERVATIONNEL RESTREINT ET RÉSULTATS}
+\subsection*{12.1 Données et méthode}
+\addcontentsline{toc}{subsection}{12.1 Données et méthode}
+Nous utilisons les 13 mesures BAO de DESI DR2 publiées en 2025 [10], issues des fichiers officiels distribués pour Cobaya : vecteur \texttt{ALL\_GCcomb} et covariance \(13\times13\). Les fichiers exacts et leurs empreintes sont fournis dans le dossier des données. Le dépôt a été fixé au commit bb0c1c9009dc76d1391300e169e8df38fd1096db.
+
+Pour les distances physiques plates :
+
+
+% display-57
+\begin{align*}
+D_H&=\frac c{\HJ(z)},\qquad D_M=c\int_0^z\frac{dz'}{\HJ(z')},\\
+D_V&=\bigl[zD_M^2D_H\bigr]^{1/3}. \tag{29}
+\end{align*}
+
+Nous laissons libre \(Q=c/(H_{\mathrm J0} r_{d})\). Cela évite de prétendre prédire l'horizon sonore sans traiter la recombinaison. Les observables forment \(Q f(z)\). Le profil exact est :
+
+
+% display-58
+\begin{align*}
+Q_{\mathrm{best}}&=\frac{f^T\mathrm{Cov}^{-1}d}{f^T\mathrm{Cov}^{-1}f},\\
+\chi^2&=(Q_{\mathrm{best}}f-d)^T\mathrm{Cov}^{-1}(Q_{\mathrm{best}}f-d). \tag{30}
+\end{align*}
+
+La référence \(\beta=0\) ajuste \(\mu_{m}\) et \(Q\), \(13-2=11\) degrés de liberté nominaux. Les points \(\beta\) non nuls sont évalués à ce même \(\mu_{m}\), en reprofilant seulement \(Q\) : ils ne représentent pas un ajustement global distinct de chaque théorie.
+
+\subsection*{12.2 Résultats effectivement calculés}
+\addcontentsline{toc}{subsection}{12.2 Résultats effectivement calculés}
+Référence GR : \(\mu_{m}=0.2971436371, Q=29.5219840828\), \(\chi^2=10.283725232\) pour 11 ddl nominaux. Probabilité de dépassement gaussienne de référence : \(p=0.505061\), ceci n'est pas la probabilité que le modèle soit vrai.
+
+
+% table-59
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize BAO avec $\mu_m$ de référence. Rapport des forces scalaire et tensorielle.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\beta$ & $\chi^2_{\mathrm{BAO}}$ & $\gamma_{\mathrm{PPN}}-1$ & $F_{\mathrm{scalar}}/F_{\mathrm{tensor}}$ \\
+\midrule
+$0$ & $10.283725232$ & $-0$ & $0$ \\
+$0.0001$ & $10.283726184$ & $-3.9999999\times10^{-8}$ & $2\times10^{-8}$ \\
+$0.001$ & $10.283820467$ & $-3.999992\times10^{-6}$ & $2\times10^{-6}$ \\
+$0.002$ & $10.284106293$ & $-1.5999872\times10^{-5}$ & $8\times10^{-6}$ \\
+$0.01$ & $10.293349830$ & $-0.00039992002$ & $0.0002$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Alternatives restreintes rejetées par ce contrôle : Milne vide : \(\chi^2=568.553018, 12\) ddl nominaux. de Sitter plat pur : \(\chi^2=14606.344810, 12\) ddl nominaux.
+
+Contrôle de la limite GR : erreur absolue maximale sur \(H_{\mathrm J0}*D_{M}/c 6.79\times10^{-14}\) sur les points testés. Résidu relatif maximal de continuité totale \(1.72\times10^{-15}\) sur la grille d'évaluation. Changement des distances sous raffinement \(2\times10^{-14}\) sur les points testés. Les résidus arithmétiques ne bornent pas à eux seuls l’erreur physique du modèle.
+
+Le point \(\beta=0.01\) n'est pas conservé comme réalisation admissible : il illustre un contre-exemple à l'usage des seules BAO. Son écart à Cassini est d'environ 18.3 écarts-types dans la comparaison gaussienne de référence. Les points plus faibles ne sont pas déclarés globalement validés. Une amélioration ou dégradation de \(\chi^2\) inférieure à l'unité n'est pas une découverte d'une dilatation.
+
+\subsection*{12.3 État des observations au 1er décembre 2026}
+\addcontentsline{toc}{subsection}{12.3 État des observations au 1er décembre 2026}
+Le contrôle ci-dessus emploie la publication BAO de 2025 et n'est pas une analyse de toutes les données disponibles à la date du manuscrit. Les nouvelles mesures AP Ly\(-\alpha\) de DESI DR2 2026 [11] partagent les mêmes objets que les BAO Ly\(-\alpha\), les ajouter comme deux mesures indépendantes compterait de l'information deux fois. Elles ne sont pas ajoutées sans leur covariance conjointe.
+
+Les analyses DES à plusieurs sondes de 2026 [12] et DESI avec bispectre de 2026 [13] montrent des indications d'énergie noire dynamique dépendantes des combinaisons de données. Ces indications motivent une confrontation du potentiel constant, mais elles ne peuvent pas être transférées directement comme une exclusion chiffrée de (14), qui demande sa propre vraisemblance et ses perturbations.
+
+État des tests :
+
+- Identités géométriques, continuité totale, limite GR : contrôlées ici.
+
+- BAO 2025 avec covariance complète : contrôle numérique effectué.
+
+- Paramètre PPN \(\gamma\) : formule et comparaison de référence effectuées.
+
+- Vitesse tensorielle : caractéristique luminale de l'action considérée.
+
+- CMB complet, lentille CMB, nucléosynthèse et spectres réalistes : non calculés, réponses linéaires poussière/rayonnement parfait ajoutées en 13.9–13.12.
+
+- Supernovae et luminosités intrinsèques si \(G\) varie : non calculées.
+
+- Binaires, rayonnement scalaire et gravitation forte : non analysés, dérive de \(G_{\mathrm{cav}}\) calculée sous les hypothèses locales de 12.5.
+
+- Atténuation des anisotropies homogènes : calculée en Bianchi I sous hypothèses, origine et sélection de l'isotropie générale non établies.
+
+- Phase primordiale : trajectoires de fond et modes quantiques de la portion inflationnaire calculés sous les hypothèses déclarées, état de création, modes courbes du rebond, transfert au réchauffement et raccordement complet non établis.
+
+- Émergence microscopique complète du terme tensoriel à partir du gonflement : non établie.
+
+\subsection*{12.4 Potentiel constant et énergie noire effective dans le cadre matériel}
+\addcontentsline{toc}{subsection}{12.4 Potentiel constant et énergie noire effective dans le cadre matériel}
+Un potentiel Einstein \(V_0\) constant ne fixe pas à lui seul \(H_{\mathrm J}\) à sa valeur \(\Lambda\mathrm{CDM}\) : le champ \(q_{g}\) et \(C(q_{g})\) peuvent évoluer dans l'action (35). Pour examiner cette différence sans la confondre avec une vraisemblance, nous définissons un découpage GR de référence, \(G_{\mathrm{ref}}=1/(8\pi M^{2}), C_0=1\) et courbure spatiale nulle :
+
+
+% display-60
+\begin{align*}
+\rho_{\mathrm{DE,eff}}&=3M^2\HJ^2-\rho_{m,\mathrm J}-\rho_{r,\mathrm J},\\
+w_{\mathrm{DE,eff}}&=-1-\frac13\frac{d\ln\rho_{\mathrm{DE,eff}}}{d\ln\aJ}. \tag{D1}
+\end{align*}
+
+Les densités matérielles soustraites suivent leurs conservations \(a_{\mathrm J}^{-3}\) et \(a_{\mathrm J}^{-4}\). Cette définition n'affirme pas que \(G_{\mathrm{cav}}\) soit constant, d'autres conventions de référence donnent d'autres découpages. Elle ne modifie pas l'action et un \(w_{\mathrm{eff}}\) inférieur à -1 n'y démontre pas un fantôme. Les dérivées sont prises directement dans les équations du fond, avec \(d\ln H_{\mathrm J}/d\ln a_{\mathrm J}\) donné en 13.7.
+
+
+% table-61
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Convention $G_{\mathrm{ref}}$ déclarée.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $z_{\mathrm J}$ & $w_{\mathrm{DE,eff}}+1$ \\
+\midrule
+$0$ & $0$ & $0$ \\
+$0$ & $0.5$ & $0$ \\
+$0$ & $1$ & $-2.220446049\times10^{-16}$ \\
+$0$ & $2$ & $-7.993605777\times10^{-15}$ \\
+$0.01$ & $0$ & $-8.016403519\times10^{-8}$ \\
+$0.01$ & $0.5$ & $-1.585840503\times10^{-7}$ \\
+$0.01$ & $1$ & $-2.065001115\times10^{-7}$ \\
+$0.01$ & $2$ & $8.401925644\times10^{-8}$ \\
+$0.1$ & $0$ & $-8.081958907\times10^{-6}$ \\
+$0.1$ & $0.5$ & $-1.598443288\times10^{-5}$ \\
+$0.1$ & $1$ & $-2.080477003\times10^{-5}$ \\
+$0.1$ & $2$ & $8.542825829\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Limite GR : max \(|w+1|=7.99\times10^{-15}\). Changement absolu maximal de \(w\) sous raffinement, cas faible : 0. Cette reconstruction ne fournit ni une vraisemblance ni le \(w\) intrinsèque du potentiel Einstein.
+
+La limite \(q_{g}=0\) retrouve \(w=-1\) et le contrôle de raffinement est donné avec les résultats. Les faibles écarts des deux autres cas ne constituent pas une explication des indications d'énergie noire dynamique ni un gain de vraisemblance DESI. Leurs conditions initiales sont celles du banc tardif de 13.7, sans raccordement démontré aux branches primordiales. Une comparaison aux données doit traiter ensemble distances, espèces, perturbations, supernovae, paramètres de nuisances et covariances. Un potentiel constant n'interdit donc pas toute dynamique matérielle, les faibles dynamiques de ces cas ne constituent pas une validation.
+
+\subsection*{12.5 Dérive locale de la constante de Cavendish}
+\addcontentsline{toc}{subsection}{12.5 Dérive locale de la constante de Cavendish}
+La dérive locale ne se réduit à \(2 d\ln C/dt_{\mathrm J}\) que lorsque le couplage scalaire est constant. Dans le régime local de portée longue, sans écrantage et de faible gravité propre utilisé en 13.7,
+
+
+% display-62
+\begin{align*}
+G_{\mathrm{cav}}&=G_*C^2(1+2\beta_{\mathrm{eff}}^2),\\
+\frac{d\ln G_{\mathrm{cav}}}{dt_{\mathrm J}}&=2\frac{d\ln C}{dt_{\mathrm J}}
++\frac{4\beta_{\mathrm{eff}}\dot\beta_{\mathrm{eff}}}{1+2\beta_{\mathrm{eff}}^2}. \tag{D2}
+\end{align*}
+
+Avec \(N=\ln a_{\mathrm E}, B=d\ln C/dN\) et \(dt_{\mathrm J}/dN=C/H_{\mathrm E}\), la formule déjà implémentée dans le fond est
+
+
+% display-63
+\begin{align*}
+\frac1{\HJ}\frac{d\ln G_{\mathrm{cav}}}{dt_{\mathrm J}}
+=\frac{2B+4\beta_{\mathrm{eff}}\beta_{\mathrm{eff},N}/(1+2\beta_{\mathrm{eff}}^2)}{1+B}. \tag{D3}
+\end{align*}
+
+Le contrôle différencie aussi directement \(C^{2}(1+2\beta_{\mathrm{eff}}^{2})\) en fonction de \(\ln a_{\mathrm J}\). La conversion en années utilise une valeur déclarée \(H_{\mathrm J0}=68.43\) \(\mathrm{km\,s^{-1}\,Mpc^{-1}}\) et l'année julienne, elle n'est pas un ajustement supplémentaire.
+
+
+% table-64
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Dérive complète comparée au seul terme conforme. Dernière colonne en an$^{-1}$, année julienne.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $\dot G_{\mathrm{cav}}/(G_{\mathrm{cav}}H_{\mathrm J0})$ & $2\dot C/(CH_{\mathrm J0})$ & $\dot G_{\mathrm{cav}}/G_{\mathrm{cav}}$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ \\
+$0.01$ & $-7.491013592\times10^{-8}$ & $-6.242518279\times10^{-8}$ & $-5.242525444\times10^{-18}$ \\
+$0.1$ & $-7.551883509\times10^{-6}$ & $-6.293943366\times10^{-6}$ & $-5.285124764\times10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Écart absolu maximal de la différence finie en \(\ln a_{\mathrm J}\) par rapport à (D3), en unités \(H_{\mathrm J0}\) : \(4.97\times10^{-12}\). Comparaison de référence seulement, aucune vraisemblance LLR complète.
+
+À titre de comparaison de référence, l'analyse LLR de Biskupek, Müller et Torre (2021) rapporte Gdot\(/G=(-5.0\pm 9.6)\times 10^{-15}/\)an [34]. Les deux bancs non nuls ci-dessus sont dans l'intervalle central à deux erreurs publiées. Ce contrôle n'est ni une réanalyse des observations lunaires, ni une inclusion de toutes les limites récentes, ni une vraisemblance commune aux paramètres post-newtoniens et aux paramètres orbitaux. La valeur cosmologique du scalaire est utilisée comme condition locale, les sensibilités des corps, l'écrantage et la gravitation forte exigeraient un calcul propre. Les conditions tardives de ces bancs ne sont pas raccordées à la nouvelle interaction microscopique de 13.14.
+
+\section*{13. CE QUE DEVRA PRODUIRE UNE VRAIE COMPLÉTION ÉMERGENTE}
+\addcontentsline{toc}{section}{13. CE QUE DEVRA PRODUIRE UNE VRAIE COMPLÉTION ÉMERGENTE}
+Une complétion fidèle à P7 devra donner une dynamique microscopique de la dilatation et des horloges, expliquer leur source par la matière et montrer comment apparaît le secteur géométrique capable de dévier la lumière et de porter les ondes tensorielles. Elle devra calculer son énergie-impulsion et respecter les identités de conservation. Postuler directement Einstein puis renommer son action « effet de gonflement » ne réalise pas cette étape.
+
+Une piste reconnue est l'induction quantique de la gravité de type Sakharov : des champs matériels sur une variété lorentzienne contribuent à une action effective contenant une constante, un terme en \(R\) et des termes de courbure supérieure [14]. Ce mécanisme part déjà d'une géométrie, il ne construit pas l'espace-temps à partir de rien. Les coefficients dépendent du spectre, des couplages, de la régularisation et des conditions de renormalisation. Poser un terme gravitationnel \(\nu\) nul est une hypothèse supplémentaire, pas une prédiction du seul gonflement.
+
+Un contrôle de dimensionalité expose une autre difficulté. Si toutes les masses et toutes les échelles de coupure sont multipliées par un même \(C\), un coefficient induit de dimension masse\(^{2}\) peut évoluer comme \(M_{\mathrm{ind}}^{2}\) proportional to \(C^{2}\), pendant que \(m_{\mathrm{matter}}^{2}\) proportional to \(C^{2}\). Alors \(m_{\mathrm{matter}}^{2}/M_{\mathrm{ind}}^{2}\) reste constant. Une dilatation universelle des seules unités n'explique aucun nouvel effet relatif. Une deuxième structure physique, une dynamique non triviale ou des rapports d'échelle calculables sont nécessaires. Les effets recherchés doivent donc être relatifs et observables.
+
+\subsection*{13.1 Construction explicite d'un secteur induit jouet}
+\addcontentsline{toc}{subsection}{13.1 Construction explicite d'un secteur induit jouet}
+Nous avons poussé cette piste jusqu'à un spectre de contrôle calculable, séparé du banc cosmologique (14). Prenons trois groupes de masses au carré \(m_{i}^{2}=C^{2} \mu^{2} x_{i}\), avec \(x_{i}=(1,2,3)\). Chaque groupe contient quatre scalaires réels et un fermion de Dirac de même masse. Les quatre scalaires de chaque groupe ont le même couplage non minimal, les valeurs des trois groupes sont \(\xi_{i}=(0,3/4,0)\).
+
+Avec les coefficients de chaleur de [14], incluant le signe fermionique, les poids du terme \(R\) par groupe sont \(w_{i}=4(1/6-\xi_{i})-(-1/3)=(1,-2,1)\). Le programme intégré vérifie exactement :
+
+
+% display-65
+\begin{align*}
+\operatorname{str}I&=\operatorname{str}m^2=\operatorname{str}m^4=0,\\
+\sum_iw_i&=0,\qquad\sum_iw_ix_i=0,\\
+\sum_iw_ix_i\ln x_i&=3\ln3-4\ln2=\ln\frac{27}{16}. \tag{31}
+\end{align*}
+
+Fixons explicitement \(W_{\mathrm{E}}=-\ln Z\), opérateur scalaire \(-\nabla^{2}+m^{2}+\xi R\) et action Einstein euclidienne \(W_{\mathrm{E},\mathrm{EH}}=-\int \sqrt{g} M_{\mathrm{ind}}^{2} R/2\). Le coefficient de chaleur donne :
+
+
+% display-66
+\begin{align*}
+W_{\mathrm E,R}=-\int\frac{\sqrt g\,R}{32\pi^2}
+\int_0^\infty dt\,t^{-2}\sum_iw_i\exp(-m_i^2t).
+\end{align*}
+
+Les annulations (31) rendent cette intégrale finie. Avec \(u=C^{2} \mu^{2} t\), son intégrande est \(\exp(-u)[1-\exp(-u)]^{2}/u^{2}>0\) et son intégrale vaut \(\ln(27/16)\). L'identification à \(W_{\mathrm{E},\mathrm{EH}}\), cohérente avec l'équation (2.11) de [18], donne :
+
+
+% display-67
+\begin{align*}
+\frac1{G_{\mathrm{ind}}}&=\frac{C^2\mu^2\ln(27/16)}{2\pi}>0,\\
+M_{\mathrm{ind}}^2&=\frac{C^2\mu^2\ln(27/16)}{16\pi^2}. \tag{32}
+\end{align*}
+
+Le coefficient numérique vaut environ 0.003313507579. La quadrature indépendante du temps propre contrôle son signe et sa magnitude. Il ne faut pas confondre cette construction d'un coefficient avec une construction complète de la gravité quantique. Pour une copie du spectre, \(\mu/M_{\mathrm{ind}}(C=1)\) vaut environ 17.37 : les champs invoqués se trouvent encore au-dessus de l'échelle de Planck réduite résultante, ce qui impose un examen de la validité semiclassique et du couplage fort. La stabilité des masses effectives \(m^{2}+\xi R\) exige aussi de déclarer le domaine de courbure.
+
+La même somme donne \(\operatorname{str}k_2^{\prime}=1/4\) et \(\operatorname{str}k_4^{\prime}=19/24\), non nuls. Les termes de courbure quadratique exigent donc une renormalisation, annoncer une théorie intégralement finie serait incorrect. La dégénérescence boson/fermion et les valeurs de \(\xi\) sont des postulats du secteur jouet dont la protection radiative n'est pas prouvée. La contribution de vide des groupes exactement dégénérés s'annule à cette boucle et ne produit pas l'énergie noire positive observée.
+
+Enfin, (32) produit \(M_{\mathrm{ind}}\) proportional to \(C\) en même temps que \(m_{\mathrm{matter}}\) proportional to \(C\). Le rapport \(G_{\mathrm{ind}} m_{\mathrm{matter}}^{2}\) ne varie pas sous cette dilatation commune. Ce calcul matérialise donc l'obstacle de l'effet relatif : une induction tensorielle est possible dans ce secteur formel, mais le seul changement de \(C\) n'est pas encore une nouvelle gravité observable. Le calcul de seuil ne détermine pas une cinétique canonique, \(\beta\) ne peut pas être emprunté au banc (14). Les termes dérivés du secteur chiral élargi sont calculés séparément en 13.15.
+
+Ce secteur induit n'est pas utilisé comme si son action effective avait déjà été identifiée à l'action cosmologique testée. Les propriétés de conservation et les résultats BAO de celle-ci ne valident pas celui-là. La fermeture microscopique et la cosmologie commune aux deux constructions restent à établir avant d'annoncer l'achèvement de P7.
+
+\subsection*{13.2 Conséquence exacte pour le couplage à la matière}
+\addcontentsline{toc}{subsection}{13.2 Conséquence exacte pour le couplage à la matière}
+Le calcul de seuil précédent traite \(C\) constant, ou le terme local d'ordre zéro dans ses dérivées. Pour établir une conséquence indépendante d'une cinétique encore inconnue, appelons \(X_{d}=C \mu\) l'échelle matérielle et posons \(F(X_{d})=\kappa X_{d}^{2}, m_{i}=g_{i} X_{d}\). Si le terme cinétique de contrôle est \(-Z(\partial X_{d})^{2}/2\) avec \(Z\) constant, le passage à \(g_{\mathrm E}=(F/M^{2})g\) donne :
+
+
+% display-68
+\begin{align*}
+m_{i,\mathrm E}&=\frac{Mm_i}{\sqrt F}=\frac{g_iM}{\sqrt\kappa},\\
+\left(\frac{d\varphi}{dX_d}\right)^2
+&=M^2\left[\frac ZF+\frac32\left(\frac{F_X}{F}\right)^2\right]
+=\frac{M^2(Z/\kappa+6)}{X_d^2}. \tag{33}
+\end{align*}
+
+La masse Einstein est indépendante de \(X_{d}\) : le couplage \(\beta_{\mathrm{eff}}=M d\ln(m_{i,\mathrm{E}})/d\varphi\) est exactement nul. L'identité de masse ne requiert même pas le choix constant de \(Z\), seulement un changement de variable canonique régulier.
+
+La dilatation commune n'engendre donc pas le couplage non nul du banc cosmologique. Une énergie cinétique physique de \(\varphi\) peut encore contribuer à la courbure, elle se comporte ici comme un contenu scalaire, et ne doit pas être confondue avec un pur changement d'unités. Pour un potentiel \(U\) proportional to \(F^{2}\), le potentiel Einstein est constant. En l'absence de ce potentiel positif et avec poussière/rayonnement/scalaire canonique, on ne produit pas l'accélération tardive. Ces résultats empêchent de déclarer les deux constructions déjà raccordées.
+
+\subsection*{13.3 Option formelle à deux échelles, non adoptée comme solution achevée}
+\addcontentsline{toc}{subsection}{13.3 Option formelle à deux échelles, non adoptée comme solution achevée}
+Une référence gravitationnelle indépendante \(X_{g}\) pourrait permettre un effet relatif. Si deux secteurs de contrôle induisaient \(F=\kappa(X_{d}^{2}+X_{g}^{2})\), si \(X_{g}\) était stabilisé et si les masses ordinaires restaient \(g_{i} X_{d}\), alors avec \(Z>0\) constant :
+
+
+% display-69
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{X_g^4}{X_d^2[(Z/\kappa)(X_d^2+X_g^2)+6X_d^2]}. \tag{34}
+\end{align*}
+
+Pour \(X_{d}/X_{g}=50\) et \(Z/\kappa=1, \beta_{\mathrm{eff}}\) vaut environ 0.00015118147. La transformation et ce nombre sont vérifiés symboliquement dans le programme \texttt{EchellesInduites.py}.
+
+Il ne s'agit pas encore d'une cosmologie calculée. La cinétique \(Z\) et la stabilisation de \(X_{g}\) ne sont pas dérivées ici, \(\beta_{\mathrm{eff}}\) varie avec le champ et ne peut pas être remplacé par le \(\beta\) constant de (14) en important ses résultats BAO. La distinction entre matière ordinaire dilatée et secteur de référence doit aussi être confrontée explicitement au caractère universel de P7. Cette option n'est pas adoptée comme solution. La construction suivante traite explicitement l'universalité sans fixer artificiellement un deuxième champ.
+
+\subsection*{13.4 Une échelle commune et un paramètre géométrique indépendant}
+\addcontentsline{toc}{subsection}{13.4 Une échelle commune et un paramètre géométrique indépendant}
+Pour conserver une même échelle à toutes les masses, introduisons \(\rho>0, m_{i}=g_{i} \rho\), et un champ géométrique sans dimension \(q_{g}\). L'indice \(g\) évite de confondre ce champ avec le paramètre de décélération ou le paramètre BAO \(Q\). Dans le code \texttt{DynamiqueUniverselle.py}, le champ est simplement nommé \(q\). Déclarons :
+
+
+% display-70
+\begin{align*}
+f(q_g)&=1+\epsilon\cos^2q_g,\qquad\epsilon>0,\qquad|q_g|<\frac\pi2,\\
+F(\rho,q_g)&=\kappa\rho^2f(q_g),\\
+S_0&=\int\sqrt{-g_0}\left\{\frac{FR_0}{2}
+-\frac Z2\left[(\partial\rho)^2+\rho^2(\partial q_g)^2\right]
+-\lambda\rho^4f(q_g)^2\right\}\\
+&\quad+S_m[g_0,\,m_i=g_i\rho]. \tag{35}
+\end{align*}
+
+\(Z,\kappa\) sont positifs. Les couplages matériels sans dimension sont supposés constants. L'induction ci-dessous porte sur \(F\), \(Z\) et le potentiel de (35) sont des hypothèses effectives, non des résultats de la boucle. Le facteur \(f^{2}\) du potentiel donne un potentiel Einstein constant, il ne prédit pas l'énergie noire. La métrique \(g_0\) n'est pas encore le cadre matériel à masses constantes.
+
+Le spectre de 13.1 fournit un raccordement explicite du terme en \(R\). Conservons les mêmes masses au carré \(\rho^{2}(1,2,3)\) et les mêmes dégénérescences dans tous les groupes, mais choisissons les couplages à la courbure :
+
+
+% display-71
+\begin{align*}
+\xi_i(q_g)=\frac{1-f(q_g)w_i}{4},\qquad w_i=(1,-2,1).
+\end{align*}
+
+Le poids par groupe devient \(4(1/6-\xi_{i})+1/3=f(q_{g})w_{i}\). Ainsi \(\operatorname{str}k_1\) et \(\operatorname{str}(k_1m^2)\) restent nuls pour tout \(q_{g}\), et le coefficient local induit est :
+
+
+% display-72
+\begin{align*}
+\kappa=\frac{\ln(27/16)}{16\pi^2},\qquad F=\kappa\rho^2f(q_g). \tag{36}
+\end{align*}
+
+Les annulations de vide à cette boucle restent vraies, puisque les masses bosoniques et fermioniques sont égales et indépendantes de \(q_{g}\). Ce calcul est vérifié symboliquement. Il applique le développement de chaleur local de [14,18], avec le signe fixé en 13.1, au régime où les variations des fonds et les courbures sont lentes devant les masses intégrées. Les dérivées des champs et les termes de courbure supérieure n'ont pas disparu : leurs coefficients complets restent à calculer et à renormaliser. Une condition de renormalisation sans terme d'Einstein \(\nu\) est toujours requise. Les \(\xi\) des groupes extérieurs peuvent être légèrement négatifs lorsque \(f>1\), cela n'est pas une cinétique fantôme, mais exige \(|\xi R|<<m_{i}^{2}\) dans le domaine où nous intégrons ces champs.
+
+Le contenu supplémentaire est explicite : un paramètre du couplage à la géométrie peut varier en plus de l'échelle matérielle commune. Ce paramètre n'est ni une deuxième famille de masses évoluant autrement, ni une conséquence déjà dérivée de P7. Les modèles à invariance d'échelle avec plusieurs champs constituent une classe connue [15], la seule présence de ces champs n'est pas revendiquée comme une découverte. L'universalité \(m_{i}=g_{i} \rho\) est ici un postulat effectif, y compris pour les énergies de liaison : son maintien par les anomalies et les corrections quantiques n'est pas démontré.
+
+\subsection*{13.5 Métrique des deux champs et réduction dynamique cohérente}
+\addcontentsline{toc}{subsection}{13.5 Métrique des deux champs et réduction dynamique cohérente}
+Posons \(g_{\mathrm E}=(F/M^{2})g_0, s=\ln(\rho/\rho_{*}), \zeta=Z/\kappa, p=f_{q}/f\). \(\rho_{*}\) fixe l'origine conventionnelle de \(s\). Le secteur cinétique Einstein vaut :
+
+
+% display-73
+\begin{align*}
+-\frac{M^2}{2}&\left[A_s(\partial s)^2+2B_s\,\partial s\cdot\partial q_g
++D_q(\partial q_g)^2\right],\\
+A_s&=6+\frac\zeta f,\qquad B_s=\frac{3f_q}{f},\\
+D_q&=\frac\zeta f+\frac32\left(\frac{f_q}{f}\right)^2. \tag{37}
+\end{align*}
+
+Le changement de variable
+
+
+% display-74
+\begin{align*}
+\sigma=s+\frac12\ln(6f+\zeta).
+\end{align*}
+
+diagonalise exactement la métrique :
+
+
+% display-75
+\begin{align*}
+-\frac{M^2}{2}&\left[A_s(\partial\sigma)^2+L_q(\partial q_g)^2\right],\\
+L_q&=\frac\zeta f+\frac{3\zeta f_q^2}{2f^2(6f+\zeta)}>0. \tag{38}
+\end{align*}
+
+L'identité \(D_{q}-B_{s}^{2}/A_{s}=L_{q}\) est contrôlée symboliquement. \(F>0, A_{s}>0\) et \(L_{q}>0\) assurent des termes cinétiques tensoriel et scalaires de bon signe dans cette action à deux dérivées. Leurs caractéristiques principales sont celles de \(g_{\mathrm E}\), et donc de la métrique matérielle conforme. Ce résultat exclut des fantômes et une instabilité de gradient du secteur principal considéré, il ne contrôle pas les modes de tous les termes de courbure supérieure ou une complétion ultraviolette.
+
+Les masses Einstein sont \(m_{i,\mathrm{E}}=g_{i} M/\sqrt{\kappa f}\), indépendantes de \(\sigma\). Le potentiel Einstein vaut \(\lambda M^{4}/\kappa^{2}\), également indépendant de \(\sigma\). Dans un fond homogène, l'équation exacte de ce dernier est donc :
+
+
+% display-76
+\begin{align*}
+\frac{d[\aE^3A_s\dot\sigma]}{dt_{\mathrm E}}=0. \tag{39}
+\end{align*}
+
+Nous déclarons la charge constante nulle. Alors \(\dot{\sigma}=0\) est une réduction cohérente des DEUX équations de champ, sans stabilisation fictive d'une échelle. Une charge non nulle a une énergie \(M^{2} J_{\sigma}^{2}/(2 a_{\mathrm E}^{6} A_{s})\), susceptible de dominer en remontant le passé, sa petitesse initiale n'est pas expliquée par le présent calcul.
+
+Le scalaire canonique restant est défini localement par \(dy/dq_{g}=\sqrt{L_{q}}, \varphi=M y\). Après normalisation \(C(q_{g,0})=1\) aujourd'hui :
+
+
+% display-77
+\begin{align*}
+C(q_g)&=\sqrt{\frac{f(q_{g,0})}{f(q_g)}},\qquad g_{\mathrm J}=C^2g_{\mathrm E},\\
+b(q_g)&=\frac{d\ln C}{dq_g}=-\frac{f_q}{2f},\\
+\beta_{\mathrm{eff}}&=\frac b{\sqrt{L_q}},\qquad
+\frac{d\beta_{\mathrm{eff}}}{dy}=\frac{b_q-bL_{q,q}/(2L_q)}{L_q}. \tag{40}
+\end{align*}
+
+\(g_{\mathrm J}\) est maintenant le cadre matériel à masses constantes. Toutes les masses Einstein portent le même facteur \(C\). Pour \(\sigma\) constant, \(\rho/\rho_{0}=\sqrt{(6f_{0}+\zeta)/(6f+\zeta)}\). Quand \(q_{g}\) se rapproche de zéro, \(f\) augmente, les masses relatives à \(M\) diminuent et les longueurs matérielles relatives à \(1/M\) augmentent. Les rapports entre règles atomiques locales restent constants. Un changement de \(f\) produit bien un effet relatif, un changement commun de \(\rho\) à \(f\) constant garde les rapports \(m_{i,\mathrm{E}}/M\) inchangés.
+
+\subsection*{13.6 Équations du fond et attraction vers un faible couplage}
+\addcontentsline{toc}{subsection}{13.6 Équations du fond et attraction vers un faible couplage}
+En reprenant la normalisation \(N=\ln a_{\mathrm E}, m=\mu_{m} \exp(-3N)C, r=\mu_{r} \exp(-4N), v=dq_{g}/dN\) et \(v_0\) constant, les équations fermées de (35) sur la branche \(J_{\sigma}=0\) sont :
+
+
+% display-78
+\begin{align*}
+E^2&=\frac{m+r+v_0}{1-L_qv^2/6},\\
+h&=\frac{E'}E=-\frac{3m+4r}{2E^2}-\frac{L_qv^2}{2},\\
+q_g'&=v,\\
+v'&=-(3+h)v-\frac{L_{q,q}}{2L_q}v^2-\frac{3bm}{L_qE^2}. \tag{41}
+\end{align*}
+
+Le terme de connexion \(L_{q,q}\) est nécessaire. Le code calcule aussi la même évolution en variables canoniques, qui n'ont pas ce terme, puis compare les solutions. La continuité totale inclut l'énergie cinétique \(K/(3M^{2} H_{*}^{2})=E^{2} L_{q} v^{2}/6\), le transfert matériel est \(m'+3m=b v m\). L'échange opposé apparaît dans l'équation scalaire.
+
+Près de \(q_{g}=0, C\) a un minimum et \(\beta_{\mathrm{eff}}=0\). La dérivée canonique exacte en ce point est \(d \beta_{\mathrm{eff}}/dy=\epsilon/\zeta>0\). Dans l'approximation dominée par la poussière, potentiel et énergie scalaire négligeables, l'équation linéarisée est :
+
+
+% display-79
+\begin{align*}
+q_g''+\frac32q_g'+\frac{3\epsilon}{\zeta}q_g=0. \tag{42}
+\end{align*}
+
+Pour \(\epsilon/\zeta=0.1\), ses exposants sont -1.26234754 et -0.23765246 : les deux modes décroissent. L'absence d'oscillation dans cette approximation exige \(\epsilon/\zeta\leq 3/16\). Cela donne un mécanisme de réduction du couplage, plutôt qu'une condition initiale imposant exactement \(\beta_{\mathrm{eff}}=0\). Il s'agit du type d'attraction vers un minimum du couplage analysé dans [16], non d'une preuve nouvelle d'attraction générique de toutes les théories scalaires-tensorielles.
+
+Cette réduction n'est pas un mécanisme d'isotropisation de toute géométrie initiale. À l'ère dominée par le potentiel constant, la matière se dilue et le champ peut se figer à une valeur non nulle, (42) ne s'y applique plus. Les sources de trace thermique, le contenu avant \(a_{\mathrm E}=10^{-8}\) et les modes inhomogènes n'ont pas été résolus. L'origine unique, le rebond et P6 restent à établir.
+
+\subsection*{13.7 Observables et contrôle numérique propre à cette action}
+\addcontentsline{toc}{subsection}{13.7 Observables et contrôle numérique propre à cette action}
+Les formules géométriques de redshift et de distances du cadre matériel restent valables avec le \(C\) de (40). Les prédictions du banc à \(\beta\) constant ne sont pas transférées. Ici, en notant \(B_{N}=b v\) et \(B_{N}'=b_{q} v^{2}+b v'\) :
+
+
+% display-80
+\begin{align*}
+\HJ&=\frac{\HE(1+B_N)}{C},\\
+\frac{d\ln\HJ}{d\ln\aJ}&=\frac{h+B_N'/(1+B_N)-B_N}{1+B_N}. \tag{43}
+\end{align*}
+
+Pour un champ de portée longue, un corps d'épreuve de faible gravité propre et sans écrantage, les formules PPN de [17], converties à notre champ canonique, donnent :
+
+
+% display-81
+\begin{align*}
+\gamma_{\mathrm{PPN}}-1&=-\frac{4\beta_{\mathrm{eff}}^2}{1+2\beta_{\mathrm{eff}}^2},\\
+\beta_{\mathrm{PPN}}-1&=\frac{2\beta_{\mathrm{eff}}^2(d\beta_{\mathrm{eff}}/dy)}{(1+2\beta_{\mathrm{eff}}^2)^2},\\
+G_{\mathrm{cav}}&=G_*C^2(1+2\beta_{\mathrm{eff}}^2). \tag{44}
+\end{align*}
+
+Dans la convention de [17], \(\alpha=\sqrt{2} \beta_{\mathrm{eff}}\) et \(d \alpha/d\varphi_{DEF}=2 d \beta_{\mathrm{eff}}/dy\). \(\beta_{\mathrm{PPN}}\) n'est pas le couplage \(\beta_{\mathrm{eff}}\). La variation de ce dernier contribue à la dérive de \(G\) :
+
+
+% display-82
+\begin{align*}
+\frac{\dot G_{\mathrm{cav}}}{G_{\mathrm{cav}}\HJ}
+=\frac{2B_N+4\beta_{\mathrm{eff}}\beta_{\mathrm{eff}}'/(1+2\beta_{\mathrm{eff}}^2)}{1+B_N}. \tag{45}
+\end{align*}
+
+Employer seulement \(2 \dot{C}/C\) omettrait ici un terme. Aucune borne PPN ancienne de [17] n'est utilisée à la place de Cassini, cette source sert aux formules et à rappeler que les tests de pulsars ne se déduisent pas du seul petit couplage faible.
+
+Le contrôle utilise \(\epsilon=0.1, \zeta=1, a_{\mathrm E,\mathrm{initial}}=10^{-8}, v_{\mathrm{initial}}=0\) et \(J_{\sigma}=0\). Nous fixons \(\mu_{m}\) et \(\mu_{r}\) à la référence de la section 12 et reprofilons seulement \(Q\), le potentiel positif \(v_0=1-\mu_{m}-\mu_{r}\) reste un choix déclaré. Le tir numérique impose \(C_{0}=1\), il ne force pas \(q_{g,0}\) à zéro. L'échelle \(\rho_{*}\) s'annule des observables rapportées.
+
+
+% table-83
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Croissance relative des règles dans la dernière colonne.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $q_{g,0}$ & $\beta_{\mathrm{eff},0}$ & $\chi^2_{\mathrm{BAO}}$ & $\gamma_{\mathrm{PPN}}-1$ & $\Delta\ell/\ell$ \\
+\midrule
+$0$ & $0$ & $0$ & $10.283725232$ & $-0$ & $0$ \\
+$0.01$ & $0.00185514633$ & $0.000176880882$ & $10.283728364$ & $-1.25147378\times10^{-7}$ & $4.38889857\times10^{-6}$ \\
+$0.1$ & $0.0186337274$ & $0.00177627079$ & $10.284041203$ & $-1.2620472\times10^{-5}$ & $0.000437552424$ \\
+$0.3$ & $0.0579738358$ & $0.00551598688$ & $10.286779400$ & $-0.000121697039$ & $0.00384021854$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Erreur absolue maximale de la limite GR sur les observables de distance : \(6.42\times10^{-14}\). Changement absolu maximal sous raffinement pour \(q_{g,\mathrm{initial}}=0.01\) : \(2.66\times10^{-14}\). Résidu relatif maximal de continuité totale des quatre cas : \(1.18\times10^{-15}\). Écart maximal des champs entre les évolutions \(q_{g}\) et canonique : \(2.78\times10^{-16}\). Ces contrôles de calcul ne constituent pas une validation physique globale.
+
+Le cas \(q_{g,\mathrm{initial}}=0.3\) est écarté de l'ensemble des exemples admissibles, car son \(\gamma_{\mathrm{PPN}}\) est hors de l'intervalle de référence de Cassini, malgré son faible écart BAO. Les deux exemples plus faibles passent UNIQUEMENT ces contrôles partiels. La croissance relative des règles donnée dans le tableau est calculée depuis \(a_{\mathrm E}=10^{-8}\), pas depuis une origine ou une époque BBN démontrée. La valeur de \(G\) extrapolée dans le fichier de résultats utilise la formule statique locale, elle ne remplace pas un calcul de nucléosynthèse.
+
+\subsection*{13.8 Ce que ferme cette construction et ce qu'elle ne ferme pas}
+\addcontentsline{toc}{subsection}{13.8 Ce que ferme cette construction et ce qu'elle ne ferme pas}
+La construction (35) ferme un système effectif conservateur avec une seule échelle matérielle, un champ géométrique supplémentaire et un coefficient tensoriel induit localement à une boucle. La cinétique est positive dans le domaine indiqué et le fond a été intégré avec ses propres distances. Un mécanisme de réduction du couplage matériel est dérivé. La dilatation relative existe, sans changement des rapports atomiques locaux.
+
+Les lacunes microscopiques demeurent : pourquoi existe \(q_{g}\), pourquoi les \(\xi_{i}\) ont la forme proposée, quelle est l'action dérivée complète après intégration du spectre, comment sa cinétique est renormalisée, comment les dégénérescences sont protégées et où se situe le domaine ultraviolet contrôlé. La symétrie \(q_{g}\to -q_{g}\) maintient un point stationnaire à zéro dans les corrections qui la respectent, elle ne protège pas la forme complète de \(f\) ni la relation \(U=\lambda \rho^{4} f^{2}\). Le problème des masses au-dessus de l'échelle de Planck résultante de 13.1 n'est pas résolu par ce nouveau paramètre.
+
+Le coefficient d'Einstein existe aussi pour \(\rho\) et \(q_{g}\) constants : ce n'est donc pas une preuve que la gravité est créée par le SEUL taux de gonflement ou par la temporalité de chaque masse. La matière génère ici un terme géométrique via un calcul quantique conditionnel, un effet relatif dépend ensuite d'un degré de liberté supplémentaire. Ce rapprochement avec P7 est explicite et limité. CMB, BBN, supernovae, perturbations et gravitation forte n'ont toujours pas de vraisemblance propre à (35). Un résultat BAO acceptable et un bon signe cinétique ne suffisent pas à déclarer l'objectif atteint.
+
+\subsection*{13.9 Perturbations scalaires de la fermeture effective}
+\addcontentsline{toc}{subsection}{13.9 Perturbations scalaires de la fermeture effective}
+Nous calculons maintenant les perturbations de (35), en restant dans l'action effective à deux dérivées et sur le fond \(J_{\sigma}=0\). Le contenu numérique est une seule poussière universellement couplée et un rayonnement parfait. Ce traitement ne résout ni les neutrinos libres, ni le couplage baryons-photons, ni la recombinaison. Le rayonnement parfait est une approximation de contrôle : une confrontation aux observations du CMB exige les espèces et leur hiérarchie cinétique réelles.
+
+Dans la jauge newtonienne conforme du cadre Einstein :
+
+
+% display-84
+\begin{align*}
+ds_{\mathrm E}^2=\aE^2[-(1+2\Psi_{\mathrm E})d\eta^2+(1-2\Phi_{\mathrm E})dx^2].
+\end{align*}
+
+L'absence de contrainte anisotrope dans cette troncature donne \(\Psi_{\mathrm E}=\Phi_{\mathrm E}=\Phi\). \(\eta\) est le temps conforme commun aux cadres. Les conventions fluides et gravitationnelles se raccordent à [19], le couplage doit en revanche être dérivé de notre action. Le nombre de particules est conservé alors que leurs masses Einstein varient. Cela évite de confondre contraste de nombre et contraste énergétique.
+
+Définissons :
+
+
+% display-85
+\begin{align*}
+\delta&=\frac{\delta\varphi}{M},\qquad w=\delta',\qquad x=\frac{\varphi'}M,\\
+D&=\frac{\delta n_{\mathrm E}}{n_{\mathrm E}},\qquad
+R_r=\frac{\delta\rho_{r,\mathrm E}}{\rho_{r,\mathrm E}},\\
+\Theta_m&=\frac{\theta_m}{\mathcal H_{\mathrm E}},\qquad
+\Theta_r=\frac{\theta_r}{\mathcal H_{\mathrm E}},\\
+K&=\frac{k}{\aE\HE},\qquad\Omega_m=\frac m{E^2},\qquad\Omega_r=\frac r{E^2},\\
+\beta&=\beta_{\mathrm{eff}}(y),\qquad\beta_y=\frac{d\beta_{\mathrm{eff}}}{dy}.
+\end{align*}
+
+\(\theta\) est la divergence de vitesse en espace de Fourier, \(\mathcal H_{\mathrm E}=a_{\mathrm E} H_{\mathrm E}\) et prime\(=d/dN_{\mathrm{E}}\). Le coefficient \(h\) reste \(H_{\mathrm E}'/H_{\mathrm E}\). La densité énergétique Einstein de poussière a le contraste \(D+\beta \delta\).
+
+La conservation du courant de nombre, l'équation de mouvement d'une masse \(C m_{\mathrm J}\) et les équations du fluide radiatif donnent :
+
+
+% display-86
+\begin{align*}
+D'&=-\Theta_m+3\Phi',\\
+\Theta_m'&=-(2+h+\beta x)\Theta_m+K^2(\Phi+\beta\delta),\\
+R_r'&=-\frac43\Theta_r+4\Phi',\\
+\Theta_r'&=-(1+h)\Theta_r+K^2(R_r/4+\Phi). \tag{46}
+\end{align*}
+
+La friction \(\beta x\) et le potentiel \(\Phi+\beta \delta\) proviennent de la même action matérielle. Leur signe ne peut être choisi indépendamment. Les expressions à couplage constant et leur limite newtonienne sont discutées dans [20], avec des conventions différentes, ici \(\beta_{y}\) est conservé.
+
+La perturbation de l'équation scalaire est :
+
+
+% display-87
+\begin{align*}
+\delta'&=w,\\
+w'&=-(3+h)w-[K^2+3\Omega_m(\beta_y+\beta^2)]\delta\\
+&\quad+4x\Phi'-3\beta\Omega_m(D+2\Phi). \tag{47}
+\end{align*}
+
+Le terme \(\beta^{2}\) intervient parce que \(\delta(\rho_{m,\mathrm{E}})/\rho_{m,\mathrm{E}}=D+\beta \delta\). L'omettre en utilisant \(D\) comme contraste énergétique donnerait un autre système. Le terme \(\beta_{y}\) est également indispensable pour le couplage variable (40).
+
+La contrainte Einstein de quantité de mouvement fournit :
+
+
+% display-88
+\begin{align*}
+\Phi'=-\Phi+\frac{3\Omega_m\Theta_m+4\Omega_r\Theta_r}{2K^2}
++\frac{x\delta}{2}. \tag{48}
+\end{align*}
+
+La contrainte de densité, qui n'est pas réimposée à chaque pas de l'intégration, est :
+
+
+% display-89
+\begin{align*}
+C_{00}&=K^2\Phi+3(\Phi'+\Phi)\\
+&\quad+\frac{3\Omega_m(D+\beta\delta)+3\Omega_rR_r+xw-x^2\Phi}{2}=0. \tag{49}
+\end{align*}
+
+Le programme calcule symboliquement, avec les équations du fond et (46)–(48) :
+
+
+% display-90
+\begin{align*}
+C_{00}'=-(3+2h)C_{00}. \tag{50}
+\end{align*}
+
+Ainsi une contrainte nulle reste nulle dans le système continu. La vérification numérique de (49) apporte ensuite un contrôle indépendant de l'intégration. L'identité symbolique utilise comme hypothèses les équations physiques déclarées, elle n'est pas une formalisation complète de la relativité générale dans Lean.
+
+\subsection*{13.10 Densité et potentiel effectivement mesurés}
+\addcontentsline{toc}{subsection}{13.10 Densité et potentiel effectivement mesurés}
+Les perturbations dans les deux cadres ne sont pas égales. Au même temps conforme et dans les coordonnées de cette jauge :
+
+
+% display-91
+\begin{align*}
+\Psi_{\mathrm J}&=\Phi+\beta\delta,\qquad\Phi_{\mathrm J}=\Phi-\beta\delta,\\
+\frac{\delta\rho_{m,\mathrm J}}{\rho_{m,\mathrm J}}&=D-3\beta\delta. \tag{51}
+\end{align*}
+
+Ces relations résultent de \(g_{\mathrm J}=C^{2} g_{\mathrm E}\) et \(\rho_{m,\mathrm{E}}=C^{4} \rho_{m,\mathrm{J}}\). Le potentiel de Weyl \(\Phi_{\mathrm J}+\Psi_{\mathrm J}=2\Phi\) garde la contribution tensorielle de la solution Einstein. L'annulation de la contribution conforme directe ne signifie donc pas absence de lentille, contrairement au seul ansatz conforme sur Minkowski de la section 7.
+
+Le contraste matériel comobile, invariant sous les petits changements de temps, et son taux de croissance sont :
+
+
+% display-92
+\begin{align*}
+\Delta_{m,\mathrm J}&=D-3\beta\delta+\frac{3(1+B_N)\Theta_m}{K^2},\\
+f_{m,\mathrm J}&=\frac{d\ln|\Delta_{m,\mathrm J}|}{d\ln\aJ}
+=\frac{\Delta_{m,\mathrm J}'/\Delta_{m,\mathrm J}}{1+B_N},\qquad B_N=\beta x. \tag{52}
+\end{align*}
+
+Le code utilise les dérivées des équations pour évaluer ce taux, sans différencier une table interpolée de densités. Ce taux ne constitue pas encore \(f \sigma_{8}\) : aucun spectre primordial normalisé, transfert réaliste multiespèces ou calcul de \(\sigma_{8}\) n'a été effectué.
+
+À \(K>>1\), si le mode scalaire homogène oscillant est négligeable et si les coefficients varient lentement devant sa fréquence, une approximation quasi statique donne :
+
+
+% display-93
+\begin{align*}
+\delta&\simeq-\frac{3\beta\Omega_mD}{K^2+3\Omega_m(\beta_y+\beta^2)},\\
+D''&+(2+h+\beta x)D'\\
+&-\frac32\Omega_m\left[1+\frac{2\beta^2K^2}{K^2+3\Omega_m(\beta_y+\beta^2)}\right]D\simeq0. \tag{53}
+\end{align*}
+
+Les perturbations radiatives et les dérivées des potentiels sont omises dans cette approximation. Elle retrouve le renforcement local \(1+2 \beta^{2}\) lorsque \(K\) est grand, à d'autres échelles, elle ne remplace pas (46)–(49). Dans le contrôle rapporté ci-dessous, son erreur est même supérieure au petit signal de dilatation recherché. Les résultats relativistes et ceux de (53) sont donc conservés séparément.
+
+\subsection*{13.11 Mode de dilatation commun et secteur tensoriel}
+\addcontentsline{toc}{subsection}{13.11 Mode de dilatation commun et secteur tensoriel}
+La charge de fond \(J_{\sigma}=0\) n'impose pas \(\delta \sigma=0\). Comme le fond \(\sigma\) est constant, ses fluctuations n'ont pas de tenseur énergie-impulsion au PREMIER ordre, ni de source matérielle linéaire. Elles ont l'action quadratique :
+
+
+% display-94
+\begin{align*}
+S_{\delta\sigma}^{(2)}=\frac{M^2}{2}\int dt_{\mathrm E}\,d^3x\,\aE^3A_s
+\left[(\delta\dot\sigma)^2-\frac{(\nabla\delta\sigma)^2}{\aE^2}\right].
+\end{align*}
+
+Elles satisfont :
+
+
+% display-95
+\begin{align*}
+\delta\sigma''+\left[3+h+\frac{A_s'}{A_s}\right]\delta\sigma'
++K^2\delta\sigma=0. \tag{54}
+\end{align*}
+
+Le terme d'énergie au deuxième ordre est bien présent. Ce mode peut donc être laissé à zéro dans le calcul linéaire des densités sans être supprimé de la théorie. À \(k=0, a_{\mathrm E}^{3} A_{s} H_{\mathrm E} \delta\sigma'\) est conservé. Nous testons cette identité avec une vitesse initiale non nulle. L'énergie quadratique a le bon signe puisque \(A_{s}>0\), les petites fluctuations considérées ne présentent pas d'instabilité de gradient. Cela n'explique pas l'amplitude primordiale de ce mode.
+
+Pour les deux polarisations tensorielles, l'action effective est :
+
+
+% display-96
+\begin{align*}
+S_T^{(2)}&=\frac{M^2}{8}\int dt_{\mathrm E}\,d^3x\,\aE^3
+\left[\dot h_{T,ij}^{\,2}-\frac{(\nabla h_{T,ij})^2}{\aE^2}\right],\\
+h_T''&+(3+h)h_T'+K^2h_T=0. \tag{55}
+\end{align*}
+
+Dans le cadre matériel, le coefficient cinétique est \(F_{\mathrm{J}}=M^{2}/C^{2}\) et :
+
+
+% display-97
+\begin{align*}
+\alpha_M=\frac{d\ln F_{\mathrm J}}{d\ln\aJ}=-\frac{2B_N}{1+B_N}.
+\end{align*}
+
+Le temps conforme commun donne exactement
+
+
+% display-98
+\begin{align*}
+(2+\alpha_M)\mathcal H_{\mathrm J}=2\mathcal H_{\mathrm E}.
+\end{align*}
+
+La propagation conserve donc \(c_{T}=1\) dans l'action à deux dérivées, avec une amplitude matérielle sensible à \(F_{\mathrm{J}}\). Dans le régime de longueur d'onde petite devant l'échelle cosmologique, la relation usuelle de propagation [21] devient :
+
+
+% display-99
+\begin{align*}
+\frac{d_L^{\mathrm{GW}}}{d_L^{\mathrm{EM}}}
+=\sqrt{\frac{F_{\mathrm J,0}}{F_{\mathrm J,z}}}
+=\frac{C(z)}{C(0)}=C(z). \tag{56}
+\end{align*}
+
+Il s'agit de l'effet de propagation après calibration de l'émission. La génération du signal par une binaire, ses charges scalaires et son environnement ne sont pas calculés ici. Cette formule ne suffit pas à valider une analyse de sirènes standard ou de pulsars. Les effets des termes de courbure supérieure restent hors du domaine à deux dérivées revendiqué.
+
+\subsection*{13.12 Résultats des perturbations et portée des contrôles}
+\addcontentsline{toc}{subsection}{13.12 Résultats des perturbations et portée des contrôles}
+Les conditions initiales sont placées à \(a_{\mathrm E}=10^{-8}\), sur le fond déjà calculé. Nous choisissons un mode adiabatique APPROCHÉ de l'ère radiative avec \(\Phi'=0\). Une translation temporelle \(T\) donne \(D=-3T, R_{r}=-4T\), \(\delta=xT\) et \(w=x^\prime T\). La contrainte (49) fixe \(T\), (48) fixe une vitesse initiale commune. Les deux contraintes sont ainsi exactement satisfaites au départ, sans prétendre avoir calculé tous les termes de la série adiabatique régulière. Aucun mode d'isocourbure scalaire indépendant n'est ajouté dans ces expériences.
+
+L'amplitude \(\Phi_{\mathrm{initial}}=10^{-8}\) sert uniquement à rester dans le régime linéaire. Elle n'est pas un ajustement de l'amplitude primordiale observée. Les rapports sont calculés à même \(k/H_{\mathrm J0}\), même \(\Phi_{\mathrm{initial}}\) et mêmes paramètres de référence, en comparant chaque évolution à \(q_{g,\mathrm{initial}}=0\). Le petit changement du fond, de la force et de la conversion de cadre contribue au résultat, le rapport n'isole pas une cinquième force à fond fixé.
+
+
+% table-100
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Croissance de matière comparée à la référence GR.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $k/H_{\mathrm J0}$ & $(\Delta_{m,\mathrm J}/\Delta_{m,\mathrm J,GR}-1)10^6$ & $f_{m,\mathrm J}-f_{m,\mathrm J,GR}$ \\
+\midrule
+$0.01$ & $3$ & $-0.148361284$ & $4.54052339\times10^{-8}$ \\
+$0.01$ & $30$ & $0.430376224$ & $6.19086661\times10^{-8}$ \\
+$0.01$ & $300$ & $4.40934939$ & $6.20804524\times10^{-8}$ \\
+$0.1$ & $3$ & $-14.9094497$ & $4.57702906\times10^{-6}$ \\
+$0.1$ & $30$ & $43.1229328$ & $6.24105887\times10^{-6}$ \\
+$0.1$ & $300$ & $439.936083$ & $6.25838611\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Résidu relatif maximal de la contrainte 00 sur la grille des neuf modes : \(5.14\times10^{-10}\). Erreur relative maximale de densité dans la limite analytique poussière pure : \(3.69\times10^{-14}\). Erreur absolue du potentiel radiatif analytique rapportée à l'amplitude initiale : \(2.61\times10^{-11}\). Changement relatif de \(\Delta_{m,\mathrm{J}}\) sous raffinement, cas faible \(k/H_{\mathrm J0}=300\) : \(8.57\times10^{-11}\). Erreur de conservation du courant du mode spectateur à \(k=0\) : \(2.09\times10^{-12}\). Écart relatif quasi statique sur \(D\) aujourd'hui, initialisé à \(a_{\mathrm E}=1/101\) pour ce même cas faible : 0.00056684181.
+
+Effet de propagation tensorielle seul, \(q_{g,\mathrm{initial}}=0.01\) : \(z_{\mathrm J}=1\) : \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000000036913\). \(z_{\mathrm J}=10\) : \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000000263592\). \(z_{\mathrm J}=1000\) : \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000002596206\).
+
+La solution analytique poussière pure vérifie \(\Phi\) constant et \(D=-2\Phi-(2/3)K^{2} \Phi\). Pour le rayonnement pur, \(\Phi/\Phi_{\mathrm{primordial}}=3(\sin u-u \cos u)/u^{3}\) avec \(u=k \eta/\sqrt{3}\). Ces deux limites sont testées indépendamment. Pour les neuf modes numériques, le coefficient \(3 \Omega_{m}(\beta_{y}+\beta^{2})\) ne devient pas négatif sur la grille et la friction (54) reste positive. Cela donne des contrôles de stabilité et de conservation sur le domaine calculé, cela ne prouve pas une stabilité globale pour toutes les conditions initiales ou toutes les valeurs du champ.
+
+Le calcul ne fournit aucune nouvelle vraisemblance observationnelle. Les neutrinos libres et les baryons-photons modifient les transferts réels à un niveau qui exige leur inclusion avant de comparer un signal de quelques parties par million aux données. Ni une courbe de réponse proche de GR, ni une contrainte d'Einstein bien conservée ne valide le CMB, les structures ou l'origine des perturbations. Ces exigences restent ouvertes, tout comme la justification microscopique de (35) et le mécanisme de P6.
+
+\subsection*{13.13 Ce que le déterminant matériel proposé ne génère pas}
+\addcontentsline{toc}{subsection}{13.13 Ce que le déterminant matériel proposé ne génère pas}
+La dérivation microscopique de (35) impose de calculer son contenu microscopique, plutôt que d'inférer toute l'action de son seul coefficient \(F\). Dans le spectre lourd de 13.4, l'opérateur scalaire est \(D_{i}=-\nabla^{2}+g_{i}^{2}\rho^{2}+\xi_{i}(q_{g})R\) [32]. Les masses et les autres couplages sont indépendants de \(q_{g}\). À métrique plate fixée, \(R=0\) et \(D_{i}\) est exactement indépendant de tout profil de \(q_{g}\). L'opérateur de Dirac l'est également. Avec une mesure et des conditions aux limites indépendantes de \(q_{g}\), le déterminant matériel gaussien \(W[g=\eta,\rho,q_{g}]\) ne dépend donc pas de \(q_{g}\), même avant le développement en dérivées. En particulier, ce déterminant seul n'induit aucun coefficient plat \(Z_{q} \rho^{2}(\partial q_{g})^{2}\).
+
+Ce résultat est restreint au secteur déclaré, à la métrique traitée comme fond et à l'absence de contreterme cinétique indépendant ajouté. Les boucles gravitationnelles, des interactions supplémentaires, une autre mesure ou des coefficients dépendant de la courbure peuvent modifier la théorie, ils ne sont pas calculés ici. La cinétique de \(\rho\) n'est pas dérivée non plus. Le résultat ne signifie pas que \(F(q_{g})R\) n'existe pas : son coefficient a été calculé. Il distingue le terme induit en courbure d'une cinétique propre non nulle à \(R=0\).
+
+Pour tester la conséquence la plus favorable à deux dérivées, remplaçons \(Z\) de (35) par deux coefficients indépendants \(Z_{\rho}\) et \(Z_{q}\), et supposons conditionnellement \(Z_{\rho}>0\). Posons \(\zeta_{s}=Z_{\rho}/\kappa\) et \(\zeta_{q}=Z_{q}/\kappa\). Dans les coordonnées \((s=\ln \rho,q_{g})\), la métrique Einstein est
+
+
+% display-101
+\begin{align*}
+G_{ss}&=6+\frac{\zeta_s}{f},\qquad G_{sq}=\frac{3f_q}{f},\\
+G_{qq}&=\frac{\zeta_q}{f}+\frac32\left(\frac{f_q}{f}\right)^2,\\
+\det G&=\frac{6\zeta_q}{f}+\frac{\zeta_s\zeta_q}{f^2}
++\frac{3\zeta_sf_q^2}{2f^3},\\
+L_q&=\frac{\zeta_q}{f}+\frac{3\zeta_sf_q^2}{2f^2(6f+\zeta_s)}. \tag{M1}
+\end{align*}
+
+La dernière ligne est le coefficient après diagonalisation du secteur \(s\). Les identités sont contrôlées symboliquement, le déterminant est aussi vérifié dans Lean, sous les coefficients fournis.
+
+En l'absence du terme indépendant \(Z_{q}\), pour \(f=1+\epsilon \cos^{2}q_{g}\) et \(q_{g}\) proche de zéro,
+
+
+% display-102
+\begin{align*}
+L_q=\frac{6\zeta_s\epsilon^2}{(1+\epsilon)^2[6(1+\epsilon)+\zeta_s]}
+q_g^2+O(q_g^4). \tag{M2}
+\end{align*}
+
+La matrice quadratique a donc rang un au minimum, au lieu de deux pour le modèle simulé avec \(\zeta_{q}=1\). Le champ \(q_{g}\) ne dispose plus à cet endroit du propagateur gaussien canonique utilisé dans les calculs précédents. Un autre choix de variable peut conduire à un domaine avec extrémité et conditions supplémentaires, il n'autorise pas à importer sans justification l'analyse régulière de (38).
+
+Hors du minimum et pour \(f_{q}\) non nul, la même réduction à courant \(\sigma\) nul donne
+
+
+% display-103
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{[f_q/(2f)]^2}{L_q}
+=\frac f{\zeta_s}+\frac16>\frac16. \tag{M3}
+\end{align*}
+
+Sous les hypothèses de portée longue, absence d'écrantage et formule PPN de 13.7, cela impose \(\gamma_{\mathrm{PPN}}-1\leq -1/2\), incompatible avec Cassini. L'inégalité algébrique est ajoutée à Lean, les hypothèses physiques et la dérivation de la formule PPN ne deviennent pas formalisées pour autant. Au minimum exact, (M3) ne doit pas être évaluée en divisant par zéro. Une branche contrainte séparée de type GR, une masse importante ou un écrantage après nouvelle dérivation ne sont pas exclus par ce résultat.
+
+
+% table-104
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Paramètre PPN pour un scalaire sans masse et sans écrantage.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_g$ & $\zeta_q$ & $L_q$ & $\beta_{\mathrm{eff}}$ & $\gamma_{\mathrm{PPN}}-1$ \\
+\midrule
+$0.1$ & $0$ & $6.454805583\times10^{-5}$ & $1.125019998$ & $-1.433642752$ \\
+$0.1$ & $1$ & $0.9099798993$ & $0.009475146329$ & $-0.0003590491221$ \\
+$0.01$ & $0$ & $6.523876119\times10^{-7}$ & $1.125458425$ & $-1.43395906$ \\
+$0.01$ & $1$ & $0.9090998257$ & $0.0009534030178$ & $-3.635902647\times10^{-6}$ \\
+$0.001$ & $0$ & $6.524568905\times10^{-9}$ & $1.125462823$ & $-1.433962232$ \\
+$0.001$ & $1$ & $0.9090909983$ & $9.534619935\times10^{-5}$ & $-3.636359026\times10^{-8}$ \\
+$0$ & $0$ & $0$ & \textit{non défini} & \textit{non défini} \\
+$0$ & $1$ & $0.9090909091$ & $-0$ & $-0$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\(\zeta_{s}=1, \epsilon=0.1\), un point à cinétique dégénérée n’est pas évalué par la formule PPN canonique.
+
+Les résultats de fond et de perturbations de la fermeture effective restent valables comme calculs de l'action avec \(Z_{q}\) positif explicitement postulé. Ils ne sont pas des prédictions de ce déterminant matériel seul. Le calcul met ainsi au jour une obstruction précise : retirer simplement le terme postulé ne donne pas une version microscopique automatiquement viable du même modèle.
+
+Une multiplication universelle \(m_{i}=g_{i} \rho h(q_{g})\) ne règle pas à elle seule le problème. En espace plat, les masses dépendent alors d'une seule échelle \(X=\rho h(q_{g})\). Un terme dérivé \(K(X)(\partial X)^{2}\) a au plus rang un dans \((\rho,q_{g})\). Introduire un vrai degré indépendant demande un contenu microscopique ou une cinétique physique supplémentaire, avec ses symétries et ses conditions de renormalisation. Nous ne déclarons ni toute complétion impossible, ni P7 résolu.
+
+\subsection*{13.14 Une interaction chirale produisant une cinétique locale positive}
+\addcontentsline{toc}{subsection}{13.14 Une interaction chirale produisant une cinétique locale positive}
+L'obstruction de 13.13 concerne précisément un opérateur dont \(q_{g}\) est absent lorsque \(R=0\). Nous examinons une extension déclarée, sans modifier ce résultat : les fermions lourds reçoivent une phase chirale de masse,
+
+
+% display-105
+\begin{align*}
+\mathcal L_{m,i}&=-m_i\bar\psi_i\exp(ia_i\gamma_5q_g)\psi_i,\\
+m_i&=g_i\rho,\qquad a_i=\pm1. \tag{M4}
+\end{align*}
+
+La valeur absolue de toutes les masses reste \(g_{i} \rho\). Cette interaction supplémentaire constitue un postulat microscopique réel. La phase interne n'est pas identifiée au temps propre ni à une phase de Compton universelle, leur relation éventuelle reste à construire.
+
+Travaillons localement à \(\rho\) constant, métrique plate, masses non nulles et variations \(|a_{i} \partial q_{g}|\) petites devant \(m_{i}\). En conventions euclidiennes, \(D=\gamma^{\mu} \partial_{\mu}+m \exp(i a \gamma_5 q_{g})\), avec matrices \(\gamma\) hermitiennes. Le produit positif est
+
+
+% display-106
+\begin{align*}
+D^\dagger D&=-\partial^2+m^2+E_{\mathrm{gradient}},\\
+E_{\mathrm{gradient}}&=-iam\gamma^\mu\gamma_5\exp(ia\gamma_5q_g)\partial_\mu q_g.
+\end{align*}
+
+La trace spinorielle vaut
+
+
+% display-107
+\begin{align*}
+\operatorname{tr}(E_{\mathrm{gradient}}^2)=4a^2m^2(\partial q_g)^2. \tag{M5}
+\end{align*}
+
+Pour la partie paire \(W_{\mathrm{even}}=-1/2 \operatorname{Tr} \ln(D^\dagger D)\), le développement local du noyau de chaleur [32] comporte la moitié de \(E_{\mathrm{gradient}}^{2}\). Avec une coupure de temps propre \(t\geq \Lambda^{-2}\) et une action euclidienne \(+K_{q}(\partial q_{g})^{2}/2\), sa contribution est
+
+
+% display-108
+\begin{align*}
+K_{q,i}&=\frac{a_i^2m_i^2}{8\pi^2}\int_{\Lambda^{-2}}^\infty
+ dt\,\frac{\exp(-m_i^2t)}t\\
+&=\frac{a_i^2m_i^2}{8\pi^2}E_1\left(\frac{m_i^2}{\Lambda^2}\right)>0. \tag{M6}
+\end{align*}
+
+\(E_1(x)=\int_x^\infty e^{-u}\,du/u\). Il s'agit de la contribution de boucle régularisée, un coefficient cinétique \(\nu\) ou un contreterme indépendant n'est pas prédit par cette expression.
+
+Une vérification indépendante utilise les deux insertions pseudoscalaires de la bulle fermionique. La trace du numérateur vaut 4[\(k\cdot(k+p)+m^{2}\)], et
+
+
+% display-109
+\begin{align*}
+k\cdot(k+p)+m^2=\frac{(k^2+m^2)+[(k+p)^2+m^2]-p^2}{2}.
+\end{align*}
+
+L'annulation de la contribution à impulsion nulle par le tadpole conserve l'invariance de la partie paire sous une phase constante. Le noyau restant est \(\Pi(p)=2a^{2}m^{2}p^{2} I_2(p)\), avec \(I_2(0)=E_1(m^{2}/\Lambda^{2})/(16\pi^{2})\), ce qui reproduit (M6). Les traces \(\gamma\), l'unité de la phase de masse, l'intégrale de temps propre et la limite \(p^{2}/m^{2}\) petit sont testées dans \texttt{PhaseChiraleInduite.py}.
+
+Pour contrôler la partie impaire locale, doublons chaque groupe lourd complet, scalaires compris, et attribuons les charges chirales \(+1\) et -1 aux fermions de chaque paire, avec mêmes masses et représentations. La somme des charges est nulle alors que la somme de leurs carrés vaut deux : les coefficients impairs d'anomalie locale linéaires en cette charge s'annulent entre partenaires, et les contributions paires à la cinétique s'ajoutent. Ce constat n'est pas une analyse générale de toutes les anomalies, interactions ou topologies. Le doublement conserve les annulations de seuil des groupes antérieurs et donne \(F=2\kappa \rho^{2} f(q_{g})\). À phase constante, le coefficient pair en \(R\) n'est pas changé par la rotation chirale elle-même.
+
+Pour les masses au carré \(\rho^{2}(1,2,3)\) et les paires décrites, posons localement \(Z_{q}=K_{q,\mathrm{total}}/\rho^{2}\) et \(\zeta_{q}=Z_{q}/(2\kappa)\). Le tableau donne cette contribution de boucle, normalisée au coefficient \(F\) de la limite de coupure infinie. À coupure finie, ce rapport est une référence de comparaison, ce n’est pas le rapport des deux coefficients évalués avec la même coupure. La correction est calculée en 13.15. Les rapports \(\Lambda/\rho\) ne sont pas une prescription dynamique de régulateur :
+
+
+% table-110
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Contribution locale des paires et cinétique au minimum.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\Lambda/\rho$ & $Z_q$ & $\zeta_q=Z_q/(2\kappa)$ & $L_q\ (\epsilon=0.1)$ \\
+\midrule
+$2$ & $0.08067325025$ & $12.17339154$ & $11.06671958$ \\
+$5$ & $0.2967132844$ & $44.77329195$ & $40.70299268$ \\
+$10$ & $0.4970994915$ & $75.01106903$ & $68.19188093$ \\
+$100$ & $1.193513311$ & $180.0981713$ & $163.7256103$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Écart absolu maximal entre quadrature de temps propre et \(E_1\) : \(6.22\times10^{-15}\). Écart absolu maximal de la trace \(E_{\mathrm{gradient}}^{2}\) : \(1.78\times10^{-15}\). Les coefficients sont régularisés et non des valeurs renormalisées uniques ni une nouvelle cosmologie calculée.
+
+Sous une cinétique radiale positive conditionnelle, le terme diagonal \(q\) au minimum est maintenant positif, au lieu de la perte de rang de (M2). Cela démontre qu'une interaction supplémentaire peut produire le terme plat absent du secteur précédent. Cela ne détermine pas sa valeur renormalisée. En effet, à \(m\) fixé,
+
+
+% display-111
+\begin{align*}
+\frac{dK_{q,i}}{d\ln\Lambda}
+=\frac{a_i^2m_i^2}{4\pi^2}\exp\left(-\frac{m_i^2}{\Lambda^2}\right). \tag{M7}
+\end{align*}
+
+et \(K_{q}\) diverge logarithmiquement quand \(\Lambda\) augmente. Un contreterme ou un raccordement ultraviolet est requis, on ne peut pas annoncer une cinétique finie prédite par les seules annulations qui rendaient \(F\) fini. Les masses lourdes restent au-dessus de l'échelle de Planck induite, problème que le doublement ne résout pas.
+
+Le calcul de cette section est local à \(\rho\) constant. La section 13.15 traite les variations de \(\rho\). Décréter \(\Lambda(x)=\ell \rho(x)\) pour garder des coefficients constants ajouterait une prescription physique dont les dérivées et anomalies doivent être calculées. Le raccordement renormalisé et la protection du courant \(\sigma\) ne sont pas établis pour cette extension. Les fonctions \(\xi_{i}(q_{g})\), le potentiel de (35), la stabilité radiative et les interactions avec les espèces réelles restent également à justifier. Les bancs de fond et de perturbations à \(\zeta_{q}=1\) ne sont pas importés comme des prédictions de (M4).
+
+La piste chirale fournit donc une contribution calculée de signe positif, sans fermer P7, sans réinterpréter un changement d'unités comme gravité et sans résoudre implicitement la tension spectrale. Une mesure fonctionnelle choisie arbitrairement pour ajouter un terme cinétique n'aurait pas constitué, à elle seule, une telle explication microscopique.
+
+\subsection*{13.15 Action locale à deux dérivées lorsque l'échelle de masse varie}
+\addcontentsline{toc}{subsection}{13.15 Action locale à deux dérivées lorsque l'échelle de masse varie}
+Prenons maintenant \(\rho(x)>0\) et \(q_{g}(x)\) variables, avec les mêmes masses \(m_{i}=g_{i} \rho\) et les mêmes paires de groupes complets qu'en 13.14. Le régulateur de temps propre \(\Lambda\) est CONSTANT. Nous calculons la partie paire du déterminant lourd à une boucle, à deux dérivées, sur un fond lisse sans bord. Il faut \(|\partial m|/m^{2}\) et \(|\partial q_{g}|/m\) petits, des impulsions petites devant les masses et des courbures petites devant \(m_{i}^{2}\). La métrique demeure un champ extérieur, aucune boucle gravitationnelle n'est incluse. Les coefficients non minimaux \(\xi_{i}(q_{g})\) restent des entrées.
+
+Pour un fermion, posons \(U=\exp(i a \gamma_5 q_{g})\). L'identité \(U^\dagger \gamma^{\mu}=\gamma^{\mu} U\) supprime les opérateurs du premier ordre dans \(D^\dagger D\), et donne
+
+
+% display-112
+\begin{align*}
+D^\dagger D&=-\partial^2+m^2+E_1,\\
+E_1&=-\gamma^\mu U\partial_\mu m-iam\gamma^\mu\gamma_5U\partial_\mu q_g,\\
+\operatorname{tr}E_1^2&=4[(\partial m)^2+a^2m^2(\partial q_g)^2]. \tag{M8}
+\end{align*}
+
+La trace mixte est nulle. Conserver seulement \(E_{1}^{2}\) serait néanmoins insuffisant : le terme \(X=m^{2}\) varie lui aussi. Après intégration par parties, le développement intégré à deux dérivées du noyau de chaleur comprend
+
+
+% display-113
+\begin{align*}
+(4\pi t)^{-2}\int d^4x\,e^{-tX}
+\left[\frac{t^2}{2}\operatorname{tr}(E_1^2)
+-\frac{t^3}{12}\operatorname{tr}((\partial X)^2)\right]. \tag{M9}
+\end{align*}
+
+Les termes de bord sont exclus. Cette forme se déduit d'une expansion à deux insertions autour d'une masse constante, donnée ci-dessous, les coefficients de chaleur généraux sont donnés en [32].
+
+Avec \(x=m^{2}/\Lambda^{2}\), l'action euclidienne écrite comme \(+K(\partial\mathrm{champ})^2/2\) reçoit
+
+
+% display-114
+\begin{align*}
+K_{m,\mathrm{Dirac}}&=\frac{E_1(x)-(2/3)e^{-x}}{8\pi^2},\\
+K_{m,\mathrm{real\,scalar}}&=\frac{e^{-x}}{48\pi^2},\\
+K_{q,\mathrm{Dirac}}&=\frac{a^2m^2E_1(x)}{8\pi^2}. \tag{M10}
+\end{align*}
+
+Le coefficient radial du fermion isolé n'a pas un signe positif pour toute coupure : il faut sommer le contenu déclaré. Pour quatre scalaires réels et un Dirac dégénérés, les termes finis \(\exp(-x)\) radiaux s'annulent exactement. Pour les deux copies et les charges \(|a|=1\), on obtient
+
+
+% display-115
+\begin{align*}
+Z_\rho(\rho,\Lambda)&=Z_q(\rho,\Lambda)=Z(\rho,\Lambda)\\
+&=\frac2{8\pi^2}\sum_{i=1}^3g_i^2E_1\left(\frac{g_i^2\rho^2}{\Lambda^2}\right)>0,\\
+W_{\mathrm E,\mathrm{kin}}&=\int d^4x\,\frac Z2
+\left[(\partial\rho)^2+\rho^2(\partial q_g)^2\right]. \tag{M11}
+\end{align*}
+
+Aucun terme mixte Jordan n'apparaît à cet ordre. La dégénérescence et le nombre de scalaires sont essentiels à l'égalité, ils ne sont pas protégés par une symétrie démontrée ici.
+
+Une vérification indépendante utilise \(I_2(p^2)=\frac1{16\pi^2}\int_0^1du\,E_1\!\left(\frac{m^2+u(1-u)p^2}{\Lambda^2}\right)\). Les dérivées en \(p^{2}\) des noyaux radiaux valent \(2I_2(0)+8m^{2} I_2'(0)\) pour le Dirac et \(-2m^{2} I_2'(0)\) pour un scalaire réel, avec \(I_2'(0)=-\exp(-x)/(96\pi^{2} m^{2})\). Elles redonnent (M10). Les traces \(\gamma\) avec gradients radiaux et angulaires indépendants, l'annulation mixte et ces différences finies sont contrôlées dans \texttt{ActionChiraleVariable.py}.
+
+Il faut également appliquer la même coupure au coefficient de \(R\). Pour \(g_{i}^{2}=(1,2,3), w_{i}=(1,-2,1)\) et \(f=1+\epsilon \cos^{2}q_{g}\), les couplages \(\xi_{i}=(1-f w_{i})/4\) donnent
+
+
+% display-116
+\begin{align*}
+F_\Lambda&=\frac{2f}{16\pi^2}\sum_iw_i
+\left[\Lambda^2e^{-x_i}-g_i^2\rho^2E_1(x_i)\right],\\
+x_i&=\frac{g_i^2\rho^2}{\Lambda^2},\\
+F_\Lambda&=\frac{2f\rho^2}{16\pi^2}
+\int_{\rho^2/\Lambda^2}^\infty du\,\frac{e^{-u}(1-e^{-u})^2}{u^2}>0. \tag{M12}
+\end{align*}
+
+La limite \(\Lambda/\rho \infty\) retrouve \(F_{\mathrm{inf}}=2\kappa \rho^{2} f\). Le potentiel de vide des groupes exactement dégénérés s'annule à cette boucle, également à coupure finie. Le potentiel cosmologique positif n'est donc pas généré. L'action locale lorentzienne à deux dérivées a la structure \(F_{\Lambda} R/2-Z[(\partial \rho)^{2}+\rho^{2}(\partial q_{g})^{2}]/2\), avec les fonctions calculées, et non avec les constantes de (35).
+
+Le passage à \(g_{\mathrm E}=(F_{\Lambda}/M^{2})g\) donne, en unités de \(M, G_{AB}=K_{AB}/F_{\Lambda}+(3/2)\partial_{A} \ln F_{\Lambda} \partial_{B} \ln F_{\Lambda}, K_{AB}=\operatorname{diag}(Z,Z\rho^{2})\). Son déterminant est
+
+
+% display-117
+\begin{align*}
+\det G=\frac{Z^2\rho^2}{F_\Lambda^2}
++\frac{3Z[(\partial_qF_\Lambda)^2+\rho^2(\partial_\rho F_\Lambda)^2]}{2F_\Lambda^3}>0. \tag{M13}
+\end{align*}
+
+Avec \(\rho>0, F_{\Lambda}>0\) et \(Z>0\), la métrique est définie positive. Cela exclut les fantômes et les instabilités de gradient du secteur scalaire tronqué à deux dérivées autour des fonds lisses considérés. Cela ne démontre ni stabilité non linéaire globale, ni validité des termes de courbure supérieure ou du domaine ultraviolet.
+
+
+% table-118
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Dernière colonne à $\Lambda$ fixé.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\Lambda/\rho$ & $Z_\rho=Z_q$ & $F_\Lambda/F_\infty$ & $Z/[F_\Lambda/(\rho^2f)]$ & $dZ/d\ln\rho$ \\
+\midrule
+$2$ & $0.08067325025$ & $0.6234391376$ & $19.52619078$ & $-0.1727000203$ \\
+$5$ & $0.2967132844$ & $0.9265291205$ & $48.32367484$ & $-0.2770011451$ \\
+$10$ & $0.4970994915$ & $0.9810784026$ & $76.45777221$ & $-0.2969614355$ \\
+$100$ & $1.193513311$ & $0.9998089052$ & $180.1325937$ & $-0.3038926352$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Erreur absolue maximale de trace \(\gamma\) : \(1.78\times10^{-15}\). Erreur absolue maximale du terme mixte : \(3.61\times10^{-16}\). Écart absolu des coefficients par différences finies des bulles : \(1.21\times10^{-10}\). Ces valeurs concernent la contribution régularisée à coupure fixe, sans condition de renormalisation physique prédite.
+
+La dépendance à \(\rho\) empêche de conclure à un coefficient constant. À \(\Lambda\) fixé,
+
+
+% display-119
+\begin{align*}
+\frac{dZ}{d\ln\rho}=-\frac1{2\pi^2}\sum_i g_i^2e^{-x_i}
+\longrightarrow-\frac3{\pi^2}. \tag{M14}
+\end{align*}
+
+Après soustraction cinétique commune à cette boucle, on peut fixer une condition de renormalisation \(Z_{R}(\rho_{\mathrm{ref}})\). À grande coupure, elle donne \(Z_{R}(\rho)=Z_{R}(\rho_{\mathrm{ref}})-(3/\pi^{2})\ln(\rho/\rho_{\mathrm{ref}})\), dans le domaine perturbatif et avec ces masses. La valeur \(Z_{R}(\rho_{\mathrm{ref}})\) est une donnée de raccordement, pas une prédiction. Sa positivité sur un intervalle ne prouve pas sa positivité à toutes les échelles. Les interactions et le groupe de renormalisation complet restent à étudier.
+
+Ainsi la forme à deux dérivées rejoint partiellement (35), mais les coefficients variables ne possèdent pas automatiquement la symétrie de translation en \(\sigma\) et le courant utilisés pour sa solution à charge nulle. Décréter \(\Lambda\) proportionnel à \(\rho\) ajouterait un autre régulateur et ses contributions, ce n'est pas une conséquence de (M8)–(M14). La cosmologie et les perturbations de cette action à coefficients variables ne sont pas calculées ici. Ni les anciens bancs à \(\zeta=1\), ni leur limite locale ne sont déclarés prédictions de ce nouveau secteur. Le raccordement au temps propre matériel et la dérivation de \(\xi(q_{g})\), du potentiel et d'une complétion ultraviolette restent ouverts.
+
+\section*{14. DISCUSSION ET CONCLUSION}
+\addcontentsline{toc}{section}{14. DISCUSSION ET CONCLUSION}
+Le déploiement radial constitue une représentation exacte du fond retenu, sans centre spatial privilégié et sans violation de la causalité locale. Une origine sur une surface de rebond est compatible avec le programme étudié, la branche fermée construite reste locale dans son passé contractant. Aucun parent de type fontaine blanche ni mécanisme de création n'est dérivé. Le sommet ouvert fournit une géométrie distincte, sans sélectionner un état quantique initial.
+
+Le calcul de compacité écarte l'interprétation d'un puits comobile continuellement plus profond sur une histoire comprenant une décélération. L'atténuation du cisaillement Bianchi I découle des équations du modèle avec potentiel positif. Elle ne constitue pas un ajustement aux cartes du fond diffus cosmologique, ni une démonstration de sélection de l'isotropie générale. Le mécanisme proposé pour P6 demeure ouvert au-delà de ces résultats restreints.
+
+L'induction du coefficient tensoriel et de termes cinétiques ne réalise pas encore P7 dans son ensemble. Le secteur lourd à phase chirale donne une action locale calculable à deux dérivées, avec coefficients réguliers de bon signe sous les hypothèses déclarées. Il exige cependant des conditions de renormalisation, conserve des interactions non minimales postulées et ne génère pas le potentiel positif employé en cosmologie. Son échelle de coupure, ses coefficients variables et le contrôle ultraviolet restent à raccorder. L'angle interne n'est pas identifié à la temporalité matérielle. Une réécriture en unités variables ne suffit pas à produire un effet relatif nouveau.
+
+Les réalisations tardives, primordiales et microscopiques ont des actions ou des données distinctes. Les résultats BAO, PPN et de dérive de \(G\) sont des contrôles partiels. La troncature fluide ne traite pas la recombinaison, les neutrinos libres ou la nucléosynthèse. La comparaison de \(n_{s}=0.9650\) avec \(0.974\pm 0.003\) donne environ 3.0 erreurs marginales arrondies, ce quotient n'est ni une vraisemblance de notre action, ni une exclusion commune à toutes ses extensions. Le potentiel primordial et la calibration testés ne sont pas retenus comme complétion validée. Un calcul réel doit inclure les transferts, les espèces, les paramètres de nuisances et les covariances.
+
+Les prolongements prioritaires sont le raccordement de l'action renormalisée aux deux champs, une histoire contractante complète, les modes courbes du rebond, les perturbations du transfert radiatif, une réalisation primordiale viable au pivot et une confrontation commune au CMB, aux abondances, aux distances et aux structures. Fournir seulement \(n_{s}\) et \(r\) à un calcul standard \(\Lambda\mathrm{CDM}\) ne teste pas les échanges et le cadre matériel de cette action. Les identités Lean et les contrôles numériques n'établissent pas ces résultats manquants.
+
+Ce document de travail établit des constructions conditionnelles, des obstacles et des calculs reproductibles. Il ne présente pas une nouvelle cosmologie confirmée, ni une démonstration complète de gravité émergente. Les branches explicitement exclues ne sont pas proposées comme réalisations physiques admissibles.
+
+\section*{15. CADRE LOGICIEL ET DISPONIBILITÉ DES CALCULS}
+\addcontentsline{toc}{section}{15. CADRE LOGICIEL ET DISPONIBILITÉ DES CALCULS}
+Phylab est le module du projet Axiophysis consacré à l'organisation d'une recherche itérative : hypothèses, expériences numériques, résultats, objections et rapports. Il distingue les statuts des propositions et conserve leurs éléments de vérification. Le présent dossier fournit séparément les programmes Python, les données versionnées et les preuves Lean nécessaires à la reproduction des résultats déclarés, le nom du module ne constitue pas une certification scientifique.
+
+Les manuscrits français et anglais, avec leurs annexes scientifiques, sont fournis dans fr/\texttt{article.tex}, fr/\texttt{article.pdf}, en/\texttt{article.tex} et en/\texttt{article.pdf}. Les sources de calcul, les données et le journal Lean sont partagés dans reproductibilite/ et lean/. Les versions de Python et de ses dépendances, de Lean et de mathlib sont figées dans les fichiers fournis. Le manifeste identifie les octets livrés. Les contrôles de calcul doivent être distingués d'une relecture scientifique indépendante et d'une validation expérimentale.
+
+\section*{BIBLIOGRAPHIE ET PROVENANCE}
+\addcontentsline{toc}{section}{BIBLIOGRAPHIE ET PROVENANCE}
+[1] T. M. Davis et C. H. Lineweaver, Expanding Confusion, astro-ph/0310808v2.
+
+\url{https://arxiv.org/abs/astro-ph/0310808v2}\par
+[2] R. Catena, M. Pietroni et L. Scarabello, Local transformations of units in Scalar-Tensor Cosmology, hep-th/0610292.
+
+\url{https://arxiv.org/abs/hep-th/0610292}\par
+[3] Les mêmes, Einstein and Jordan frames reconciled, astro-ph/0604492v2.
+
+\url{https://arxiv.org/abs/astro-ph/0604492v2}\par
+[4] MICROSCOPE Collaboration, Final results of the test of the Equivalence Principle, PRL 129,121102 (2022), arXiv:2209.15487.
+
+\url{https://arxiv.org/abs/2209.15487}\par
+[5] B. Bertotti, L. Iess et P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425,374–376 (2003).
+
+\url{https://doi.org/10.1038/nature01997}\par
+[6] L. Amendola, Coupled Quintessence, astro-ph/9908023.
+
+\url{https://arxiv.org/abs/astro-ph/9908023}\par
+[7] LIGO/Virgo/Fermi/INTEGRAL, Gravitational Waves and Gamma-rays from a Binary Neutron Star Merger, arXiv:1710.05834v2.
+
+\url{https://arxiv.org/abs/1710.05834v2}\par
+[8] M. Hohmann, L. Järv, P. Kuusk et E. Randla, Post-Newtonian parameters gamma and beta of scalar-tensor gravity with a general potential, arXiv:1309.0031v2.
+
+\url{https://arxiv.org/abs/1309.0031v2}\par
+[9] I. Agullo, A. Wang et E. Wilson-Ewing, Loop quantum cosmology: relation between theory and observations, arXiv:2301.10215.
+
+\url{https://arxiv.org/abs/2301.10215}\par
+[10] DESI Collaboration, DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, arXiv:2503.14738.
+
+\url{https://arxiv.org/abs/2503.14738}\par
+Données : \url{https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2}
+
+[11] DESI Collaboration, DESI DR2 Results IV: Alcock-Paczynski Measurements from the Lyman Alpha Forest and Cosmological Constraints, arXiv:2607.27410v3.
+
+\url{https://arxiv.org/abs/2607.27410v3}\par
+[12] DES Collaboration, Constraints on Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey, arXiv:2605.27221v2.
+
+\url{https://arxiv.org/abs/2605.27221v2}\par
+[13] DESI Collaboration, Cosmological constraints from the DESI DR1 Bispectrum Full-Shape and DR2 BAO, arXiv:2606.23936v2.
+
+\url{https://arxiv.org/abs/2606.23936v2}\par
+[14] M. Visser, Sakharov's induced gravity: a modern perspective, gr-qc/0204062.
+
+\url{https://arxiv.org/abs/gr-qc/0204062}\par
+[15] G. K. Karananas et J. Rubio, On the geometrical interpretation of scale-invariant models of inflation, arXiv:1606.08848v1, Phys. Lett. B 761,223–228 (2016). Introduction et sections de transformation de cadre consultées, leurs résultats inflationnaires ne sont pas importés dans notre modèle.
+
+\url{https://arxiv.org/abs/1606.08848v1}\par
+[16] T. Damour et K. Nordtvedt, Tensor-scalar cosmological models and their relaxation toward general relativity, Phys. Rev. D 48,3436–3450 (1993). Résumé officiel consulté, l'équation (42) est dérivée ici pour l'action déclarée.
+
+\url{https://doi.org/10.1103/PhysRevD.48.3436}\par
+[17] T. Damour et G. Esposito-Farèse, Tensor-scalar gravity and binary-pulsar experiments, arXiv:gr-qc/9602056v1, Phys. Rev. D 54,1474 (1996). Introduction, conventions et équations (1.1)–(1.5) consultées, les contraintes observationnelles anciennes ne sont pas employées comme limites actuelles.
+
+\url{https://arxiv.org/abs/gr-qc/9602056v1}\par
+[18] V. P. Frolov, D. V. Fursaev et A. I. Zelnikov, Statistical Origin of Black Hole Entropy in Induced Gravity, arXiv:hep-th/9607104v1. Section 2, opérateurs, définition du déterminant, conditions de finitude et équation (2.11) consultés pour fixer le signe et la normalisation du coefficient induit, les résultats d'entropie ne sont pas utilisés.
+
+\url{https://arxiv.org/abs/hep-th/9607104v1}\par
+[19] C.-P. Ma et E. Bertschinger, Cosmological Perturbation Theory in the Synchronous and Conformal Newtonian Gauges, arXiv:astro-ph/9506072v1, Astrophys. J. 455,7 (1995). Sections sur les contraintes, les fluides, les conditions adiabatiques et les solutions analytiques consultées. Les résultats Boltzmann complets de cette référence ne sont pas ceux de notre troncature fluide.
+
+\url{https://arxiv.org/abs/astro-ph/9506072v1}\par
+[20] V. Pettorino et C. Baccigalupi, Coupled and Extended Quintessence: theoretical differences and structure formation, arXiv:0802.1086v2, Phys. Rev. D 77,103003 (2008). Sections IV et V consultées pour le raccordement des équations linéaires et de la limite newtonienne, notre beta varie et couple toute la poussière.
+
+\url{https://arxiv.org/abs/0802.1086v2}\par
+[21] L. Amendola, I. Sawicki, M. Kunz et I. D. Saltas, Direct detection of gravitational waves can measure the time variation of the Planck mass, arXiv:1712.08623v2. Section II consultée pour la propagation et la séparation avec la génération du signal. Aucun chiffre prospectif de ce texte n'est utilisé comme contrainte actuelle.
+
+\url{https://arxiv.org/abs/1712.08623v2}\par
+[22] S. A. Hayward, Gravitational energy in spherical symmetry, arXiv:gr-qc/9408002v2, Phys. Rev. D 53,1938–1949 (1996). Introduction et section II consultées pour le rayon aréolaire, les expansions nulles et la masse de Misner–Sharp. La quantité U de notre cadre matériel est utilisée comme scalaire géométrique, sans transférer des théorèmes énergétiques d'Einstein à un autre cadre.
+
+\url{https://arxiv.org/abs/gr-qc/9408002v2}\par
+[23] R. M. Wald, Asymptotic behavior of homogeneous cosmological models in the presence of a positive cosmological constant, Phys. Rev. D 28,2118–2120 (1983). Énoncé et conditions d'énergie consultés dans l'article, la démonstration Bianchi I et sa conversion de cadre sont données ici pour notre action.
+
+\url{https://doi.org/10.1103/PhysRevD.28.2118}\par
+[24] D. Saadeh, S. M. Feeney, A. Pontzen, H. V. Peiris et J. D. McEwen, How isotropic is the Universe?, arXiv:1605.07178, Phys. Rev. Lett. 117,131302 (2016). Résumé officiel consulté pour le périmètre des tests Bianchi avec température et polarisation. Aucune borne numérique de ce texte n'est importée comme résultat de notre expérience de photons tests.
+
+\url{https://arxiv.org/abs/1605.07178}\par
+[25] C. Renevey, A. Barrau et K. Martineau, Detailed analysis of the curvature bounce: background dynamics and imprints in the CMB, arXiv:2206.09632v1, Eur. Phys. J. C 82,775 (2022). Sections de dynamique du fond, conditions de rebond et potentiel de plateau consultées. Les résultats CMB et les indications de courbure évoqués dans cet article ne sont pas transférés à notre extension.
+
+\url{https://arxiv.org/abs/2206.09632v1}\par
+[26] L. Kofman, A. Linde et A. A. Starobinsky, Reheating after Inflation, arXiv:hep-th/9405187v2. Introduction et discussion du transfert perturbatif, du préchauffage et de la thermalisation consultées. La fonction (P2) est notre postulat effectif, pas une dérivation de cette référence.
+
+\url{https://arxiv.org/abs/hep-th/9405187v2}\par
+[27] T. Chiba et M. Yamaguchi, Extended Open Inflation, arXiv:hep-ph/9907402v2. Passage des solutions euclidiennes au régime lorentzien ouvert et équations de fond consultés. Nos conditions régulières sont déduites de (P3) et de la contrainte, sans importer un instanton.
+
+\url{https://arxiv.org/abs/hep-ph/9907402v2}\par
+[28] S. Coleman et F. De Luccia, Gravitational effects on and of vacuum decay, Phys. Rev. D 21,3305–3315 (1980). Résumé et discussion de la continuation lorentzienne consultés pour distinguer l'origine régulière postulée d'un calcul de nucléation. Aucun taux de création ni potentiel à faux vide n'est fourni par notre calcul.
+
+\url{https://doi.org/10.1103/PhysRevD.21.3305}\par
+[29] E. D. Stewart et D. H. Lyth, A more accurate analytic calculation of the spectrum of cosmological perturbations produced during inflation, arXiv:gr-qc/9302019v1, Phys. Lett. B 302,171–175 (1993). Introduction, définitions et conditions adiabatiques des équations de modes consultées, seule l'estimation dominante est employée ici. D. Baumann, TASI Lectures on Inflation, arXiv:0907.5424v2, sections 13.1–13.2 consultées pour les conventions de \(n_s\) et r. Aucun résultat observationnel ancien de ces textes n'est importé.
+
+\url{https://arxiv.org/abs/gr-qc/9302019}\par
+\url{https://arxiv.org/abs/0907.5424v2}\par
+[30] T. Louis et al. (ACT), The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and \(\Lambda\)CDM Parameters, arXiv:2503.14452v2. Résumé officiel consulté pour la valeur marginale de \(n_s\) et sa combinaison précise de données. Le rapport exploratoire de 11.7 n'est pas un calcul de cette vraisemblance pour notre action, aucune revendication de validation CMB n'en découle.
+
+\url{https://arxiv.org/abs/2503.14452v2}\par
+[31] D. Langlois et S. Renaux-Petel, Perturbations in generalized multi-field inflation, arXiv:0801.1085v2. Sections 2–3, action quadratique et matrice de masse, équations (31)–(33), ainsi que la définition de R, consultées. Nous utilisons le cas canonique P=X-U, avec notre métrique G, nos unités et nos conditions de raccordement, aucun résultat observationnel de cette référence n'est transféré.
+
+\url{https://arxiv.org/abs/0801.1085v2}\par
+[32] D. V. Vassilevich, Heat kernel expansion: user's manual, arXiv:hep-th/0306138v3, sections 3.1 et 3.3, opérateurs scalaire et spinoriel, ainsi que le coefficient \(E^2\) de (4.28), consultés. Les spécialisations (M1)–(M7) sont nos déductions pour les secteurs déclarés, la lecture intégrale des 120 pages n'est pas revendiquée.
+
+\url{https://arxiv.org/abs/hep-th/0306138v3}\par
+[33] W.-T. Ni, Theoretical Frameworks for Testing Relativistic Gravity. IV. A Compendium of Metric Theories of Gravity and Their Post-Newtonian Limits, Astrophys. J. 176,769–796 (1972), passages sur les théories conformes et Nordström consultés pour les conventions PPN. La valeur \(\gamma=-1\) se déduit aussi directement du développement de la métrique en section 7.
+
+\url{https://adsabs.harvard.edu/pdf/1972ApJ...176..769N}\par
+[34] L. Biskupek, J. Müller et J.-M. Torre, Benefit of New High-Precision LLR Data for the Determination of Relativistic Parameters, Universe 7,34 (2021). Résumé, résultat de dérive et tableau comparatif consultés. Valeur utilisée comme contrôle de référence, sans réanalyse des observations ni affirmation de limite universelle pour notre action.
+
+\url{https://doi.org/10.3390/universe7020034}\par
+Les références fixent les conventions et les résultats antérieurs employés. Les applications aux actions déclarées ici sont dérivées dans le texte et les annexes. Les indications de passages consultés délimitent l'usage des références.
+
+\section*{MATÉRIEL DE REPRODUCTIBILITÉ}
+\addcontentsline{toc}{section}{MATÉRIEL DE REPRODUCTIBILITÉ}
+Le dossier associé contient les sources exactes, le vecteur BAO, la covariance, les manifestes, les résultats et le journal Lean. Installer les versions de \texttt{reproductibilite/requirements-lock.txt}, puis lancer python3 \texttt{reproductibilite/VerifierReproduction.py} pour reproduire les quatorze programmes scientifiques. Aucun document préparatoire n'est requis. Les programmes examinent des actions et domaines distincts, leur succès ne les fusionne pas en un même modèle validé. Pour Lean, les dépendances mathlib aux révisions fixées doivent être disponibles, la vérification réalisée ici a utilisé un cache compilé existant en lecture seule. La compilation ne valide que les douze énoncés donnés, sous leurs hypothèses.
+
+
+\clearpage
+\section*{Annexe A. Sources exactes des preuves Lean}
+\addcontentsline{toc}{section}{Annexe A. Sources exactes des preuves Lean}
+Les douze propositions ci-dessous sont des vérifications algébriques sous leurs
+hypothèses explicites. Leur compilation ne formalise pas toute la théorie physique.
+
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=false]{../lean/Preuve.lean}
+
+\section*{Annexe B. Journal du noyau Lean}
+\addcontentsline{toc}{section}{Annexe B. Journal du noyau Lean}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=false]{../lean/journal-lean.txt}
+\section*{Annexe C. Versions et reproduction}
+\addcontentsline{toc}{section}{Annexe C. Versions et reproduction}
+Les deux articles partagent les mêmes preuves, programmes, données BAO, covariance
+et sorties numériques, fournis dans lean/ et reproductibilite/. Les commentaires
+de la source Lean commune sont conservés dans leur langue originale.
+Le manifeste SHA-256 identifie les fichiers, un contrôle d'intégrité ne remplace
+pas une validation physique. Les versions et commandes sont données ci-dessous.
+
+\VerbatimInput[fontsize=\footnotesize,breaklines=true]{../reproductibilite/requirements-lock.txt}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true]{../lean/lean-toolchain}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=false]
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r reproductibilite/requirements-lock.txt
+python3 reproductibilite/VerifierReproduction.py
+(cd lean && lake exe cache get && lake build Preuve)
+python3 reproductibilite/VerifierLean.py
+tectonic fr/article.tex
+tectonic en/article.tex
+\end{Verbatim}
+\end{document}

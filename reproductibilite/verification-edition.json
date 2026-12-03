@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-03",
+  "compiler": "Tectonic 0.17.0",
+  "font_families": [
+    "DejaVu Serif",
+    "DejaVu Sans Mono",
+    "Computer Modern"
+  ],
+  "scope": "Typesetting and document checks, not a guarantee of absence of scientific errors",
+  "original_equation_labels_preserved": true,
+  "scientific_programs_and_numerical_outputs_unchanged": true,
+  "Lean_statements_unchanged_and_recompiled": true,
+  "documents": {
+    "fr": {
+      "source": "fr/article.tex",
+      "pdf": "fr/article.pdf",
+      "pages": 57,
+      "source_sha256": "49f25e8ce6b95836f19d33d26b95aa3501fbf368771ab07fffd6aac22dd416e7",
+      "pdf_sha256": "beea2c7472803fc03e6150139734c97c566585c0389a907cfc548d636e4b19a1",
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Modèle radial et dilatation universelle de la matière",
+        "author": "Frederic Loth",
+        "subject": "Document de travail scientifique, version 1.0",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "xdvipdfmx (0.1)",
+        "creationDate": "D:20261203114532-00'00'",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "no_missing_glyph_or_overfull_box": true,
+      "text_lines_inside_page": true,
+      "no_semicolons_or_deleted_section": true,
+      "no_words_ending_in_a_line_break_hyphen": true,
+      "scientific_sections_and_Lean_annex_present": true
+    },
+    "en": {
+      "source": "en/article.tex",
+      "pdf": "en/article.pdf",
+      "pages": 55,
+      "source_sha256": "64fca7e2b8eb8b5627e3bc52e10fe040468a651ca6859aeb9ae2c5e756cfa1d4",
+      "pdf_sha256": "ae394d3fc06e88394e240167eb8062daede3a2f58ea0e007eb3ef3c9194d662e",
+      "metadata": {
+        "format": "PDF 1.5",
+        "title": "Radial model and universal dilation of matter",
+        "author": "Frederic Loth",
+        "subject": "Scientific working paper, version 1.0",
+        "keywords": "",
+        "creator": "LaTeX with hyperref",
+        "producer": "xdvipdfmx (0.1)",
+        "creationDate": "D:20261203114532-00'00'",
+        "modDate": "",
+        "trapped": "",
+        "encryption": null
+      },
+      "no_missing_glyph_or_overfull_box": true,
+      "text_lines_inside_page": true,
+      "no_semicolons_or_deleted_section": true,
+      "no_words_ending_in_a_line_break_hyphen": true,
+      "scientific_sections_and_Lean_annex_present": true
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "scientific_programs_replayed": 14,
+  "numerical_outputs_byte_identical": true,
+  "scientific_sources_sha256": {
+    "Verifier.py": "c25bcda69318f82864395f625e808b8862d646c43469cabb338eb1861a4dc32e",
+    "Calculs.py": "2f451ef3469abaf83db6a9ce77a4583a7ca6a6e197293f54eb54d609a7779c99",
+    "GraviteInduite.py": "6621da955d652066cc59f97fb4dd87c3c45fa41c9b03e54da1178af9b15cb39f",
+    "EchellesInduites.py": "aac7a50709d8819b40bfaeffaa6937201b214b07e7f5d4805abbe52803ccf38a",
+    "DynamiqueUniverselle.py": "ba1e8db401a530f90d8b712ba1e3713ce447dd3524952c06ea43ecff46c58a0f",
+    "PerturbationsUniverselles.py": "7e68755c22a9dfa880a82a9a587f77cf1353c59fb79219989b5ca67abbc42019",
+    "GeometrieGlobale.py": "8acac8771f162a51b064cc1c2e95dd15521d880dab4c4abb4cd275b04aa07192",
+    "PhasePrimordiale.py": "adf8a607586dc41f9ae952999af6350eeba038cdb22713ad6989d4c82677acaf",
+    "SpectrePrimordial.py": "563346b82e5b0120ddb832b9ade665b089ff1306c1a3d39cfd0eb4ec17747f57",
+    "CinetiqueInduite.py": "3621195f09f7df219b86808e0dedc58431f13933a39a0a9facd8ec135431d58a",
+    "EnergieNoireEffective.py": "2b891380399d160c8efca29877baabd13df78ac2c79130e15a24cdaee3fe1edb",
+    "PhaseChiraleInduite.py": "0661321a11677e0707a97ec9b52cddfd69f1e539a8bc7c4a5cb74012399e338a",
+    "DeriveGravitation.py": "7ebd6065fd264aee518eb7b7475c31b6ed7c478baa0fe7050299f6f398f73d59",
+    "ActionChiraleVariable.py": "11b234d162a97614efa0c15f7856bae5a912bbd347b19527eaa6f919f0c9c9e4"
+  },
+  "shared_model_source_sha256": "f46f4438581fbd6afc60dce3045b8aa30f677e72f1ce4e76de6242eb2fd31c48",
+  "reference_outputs_sha256": {
+    "verification.json": "c89d28e31a400049a1b718b87d162f99a13248f4974962171f31aa5c25ed7634",
+    "resultats.json": "74e5cdae4eb8f394cbc787ab75e7809ca24fa15b0effb0e6d54db1dceae13027",
+    "gravite-induite.json": "60aea6a1bb11bbff479ced9158a09d81066c9b35b9037769ec6edb0a94e23016",
+    "echelles-induites.json": "93d60ba8200ac6866a5b01f5a3efb110bb6e4b3679c1d72a930919d677cc5b67",
+    "dynamique-universelle.json": "9d354d85dcf7670bd99490b5da70f9e23463540b8b51c489ec40056effcaa1e9",
+    "perturbations-universelles.json": "04048c58d5f98d75243dbea4691c2d7cf93c194c17ed86fa9cb050faf8594a0b",
+    "geometrie-globale.json": "8e3c48f6b6ed2476f65692403555aa0aa92f654ea4258a6cc7989f6e1adfe5eb",
+    "phase-primordiale.json": "3a62abdf3daf56678e87f07ec0918162bbe8fa7a83fac05c6f914f0666bded2a",
+    "spectre-primordial.json": "bd45373e626ddd11735429c3b6bb71c2d2ae865df033a7b3b4ea46cd66d6cffb",
+    "cinetique-induite.json": "9a7bc12ac32c1bb9720ea5ee9de39d0c15f2d0b54cd0beff30a77443048cd700",
+    "energie-noire-effective.json": "0b58c7faf99b11740c2e1ed9eb36673d6977beab1cea102058d73d87ebafede4",
+    "phase-chirale-induite.json": "85d6a5e1962a58c059a02ad848ea30ebbc0d436505a2300b73e327fc0e77bf56",
+    "derive-gravitation.json": "9ffd99454099d251d49570958f357d4be328ef09b12244d4f51b7a67b5b3473c",
+    "action-chirale-variable.json": "5129347a30f1538c09afc3c7e81b5d20a407a3d3f27dbe8e88e7871fb5545f43",
+    "predictions_bao.csv": "7ec21e85ca4ea394c3db4ccf01df4809efdef0c6cfbb60303e42e38620afed65"
+  },
+  "network_downloads_required_by_replay": false,
+  "lean_receipt_source_dependencies_and_journal_match": true,
+  "lean_recompiled_by_this_script": false,
+  "scope": "Reproduction of declared calculations, not global physical or observational validation"
+}

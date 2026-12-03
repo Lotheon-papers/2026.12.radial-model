@@ -1,0 +1,108 @@
+{
+  "status": "conditional inflationary spectra, not reheated primordial or CMB likelihood",
+  "symbolic": {
+    "Gaussian_field_curvature": "-(b_q+b^2-L_q*b/(2L))/L",
+    "single_field_power_law_mass": "M_Q/H^2=0",
+    "entropy_mass_at_q_0": "(epsilon/zeta)*(12-6 epsilon_H)",
+    "Riemann_convention": "R^A_BCD=d_C Gamma^A_DB-d_D Gamma^A_CB+Gamma^A_CE Gamma^E_DB-Gamma^A_DE Gamma^E_CB"
+  },
+  "background_matching": {
+    "match_N": -9.0,
+    "abs_Omega_k_at_match": 9.031919892575385e-16,
+    "relative_H_change_at_flat_match": 6.661338147750939e-16,
+    "flat_end_N": 55.16402529492548,
+    "curved_pivot_to_end": 55.16402529492575,
+    "end_efolds_change": -2.7000623958883807e-13,
+    "radiation_exactly_zero_before_first_inflation_end": true
+  },
+  "state_prescription": "Finite-time leading adiabatic vacuum in orthonormal field basis, K=200; compared with K=400",
+  "m_over_M": 1e-05,
+  "modes": [
+    {
+      "log_k_over_pivot": -0.05,
+      "initial_k_over_aH": 200.0,
+      "initial_N": -5.349424748505699,
+      "initial_physical_k_over_M": 0.0009881942223929404,
+      "initial_abs_Omega_k_estimate": 6.102360063744981e-19,
+      "P_R": 1.400812419202944e-09,
+      "P_S_dimensionless_entropy_at_inflation_end": 3.373933057265539e-36,
+      "cross_R_S": 3.927528817307882e-29,
+      "r": 0.003523416322662308,
+      "P_t": 4.935645342807728e-12,
+      "spectator_sigma_variance_per_log_k": 8.929621508369296e-14,
+      "relative_P_R_change_from_N_12_to_end": 3.1986191473265535e-11,
+      "controls": {
+        "Wronskian_relative_error_for_K_above_0_2": 1.3842474936519909e-09,
+        "metric_lowered_mass_asymmetry": 1.137373342260413e-24,
+        "minimum_entropy_mass_over_H2_on_grid": 0.5999999999999908
+      }
+    },
+    {
+      "log_k_over_pivot": 0.0,
+      "initial_k_over_aH": 200.0,
+      "initial_N": -5.299415274292585,
+      "initial_physical_k_over_M": 0.0009881848600746294,
+      "initial_abs_Omega_k_estimate": 5.521643724004765e-19,
+      "P_R": 1.398364203853738e-09,
+      "P_S_dimensionless_entropy_at_inflation_end": 3.5381219339830206e-36,
+      "cross_R_S": 3.9206630882684486e-29,
+      "r": 0.0035295044009250403,
+      "P_t": 4.935532611597808e-12,
+      "spectator_sigma_variance_per_log_k": 8.929417553877601e-14,
+      "relative_P_R_change_from_N_12_to_end": -1.1715628467356964e-11,
+      "controls": {
+        "Wronskian_relative_error_for_K_above_0_2": 1.4981280107813448e-09,
+        "metric_lowered_mass_asymmetry": 1.0339757656912846e-24,
+        "minimum_entropy_mass_over_H2_on_grid": 0.5999999999999908
+      }
+    },
+    {
+      "log_k_over_pivot": 0.05,
+      "initial_k_over_aH": 200.0,
+      "initial_N": -5.249405784898284,
+      "initial_physical_k_over_M": 0.0009881754828433423,
+      "initial_abs_Omega_k_estimate": 4.996189850542927e-19,
+      "P_R": 1.3959181147685731e-09,
+      "P_S_dimensionless_entropy_at_inflation_end": 3.710300799006608e-36,
+      "cross_R_S": 3.91380332208378e-29,
+      "r": 0.0035356083084297635,
+      "P_t": 4.935419684463379e-12,
+      "spectator_sigma_variance_per_log_k": 8.929213244917297e-14,
+      "relative_P_R_change_from_N_12_to_end": 5.486922027841956e-11,
+      "controls": {
+        "Wronskian_relative_error_for_K_above_0_2": 1.3505229694968523e-09,
+        "metric_lowered_mass_asymmetry": 1.0339757656912846e-24,
+        "minimum_entropy_mass_over_H2_on_grid": 0.5999999999999908
+      }
+    }
+  ],
+  "n_s_central_log_derivative": 0.9649997783393474,
+  "n_s_with_initial_K_400": 0.9649997252193145,
+  "n_s_with_half_derivative_step": 0.9649997849207494,
+  "pivot_amplitude_relative_change_under_ODE_refinement": 1.107164804281524e-09,
+  "pivot_amplitude_relative_change_K_400": 9.390115243368413e-06,
+  "analytic_power_law_control": {
+    "epsilon": 0.02,
+    "finite_initial_K": 200.0,
+    "final_K": 0.0001,
+    "power_relative_error_against_exact_Hankel_BD": 2.3625217177691837e-05,
+    "expected_exact_tilt": -0.04081632653061225,
+    "finite_initial_vacuum_is_an_approximation": true
+  },
+  "adiabatic_zero_mode_control": {
+    "initial_q": 0.2,
+    "initial_i": 5.0,
+    "efolds_tested": 12.0,
+    "Q_equals_background_velocity_relative_error": 6.284496634356408e-15,
+    "entropy_mass_at_minimum_absolute_error": 2.220446049250313e-16,
+    "curvature_perturbation_is_constant_R_1": true
+  },
+  "missing": [
+    "Initial state selected by origin dynamics",
+    "Exact spatially curved modes and modes close to curvature scale",
+    "Quantum dissipation, reheating transfer and real species",
+    "Late observable and CMB likelihoods",
+    "Microscopic emergent-gravity closure and UV domain"
+  ],
+  "full_goal_achieved": false
+}

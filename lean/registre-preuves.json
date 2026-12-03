@@ -1,0 +1,67 @@
+{
+  "source": "lean/Preuve.lean",
+  "source_sha256": "7cc5d3fc61412b04c49e8bc40f88678da8ee75a5fdcf98ae9a42c1445f22208c",
+  "kernel_receipt": "lean/verification-lean.json",
+  "statements": [
+    {
+      "name": "radial_flow_norm",
+      "exact_statement": "theorem radial_flow_norm (H R : ℝ) :\n    (-1 + H^2 * R^2) + 2 * (-H*R) * (H*R) + (H*R)^2 = -1",
+      "scope": "Identité de norme, c=1, sans géométrie complète formalisée."
+    },
+    {
+      "name": "relative_hubble_velocity",
+      "exact_statement": "theorem relative_hubble_velocity (H x y origin : ℝ) :\n    H * (x-origin) - H * (y-origin) = H*(x-y)",
+      "scope": "Invariance de la vitesse relative sous changement d’origine, pas une équation de mouvement."
+    },
+    {
+      "name": "acceleration_and_decreasing_H",
+      "exact_statement": "theorem acceleration_and_decreasing_H (A H Hdot : ℝ)\n    (identity : Hdot = A-H^2) :\n    (0 < A ∧ Hdot < 0) ↔ (0 < A ∧ A < H^2)",
+      "scope": "Équivalence d’inégalités sous l’identité Hdot=A-H^2 fournie."
+    },
+    {
+      "name": "common_dilation_ratio",
+      "exact_statement": "theorem common_dilation_ratio (s length ruler : ℝ) (hs : s ≠ 0) :\n    (s*length)/(s*ruler) = length/ruler",
+      "scope": "Rapport de deux quantités multipliées par un facteur commun non nul."
+    },
+    {
+      "name": "spectroscopic_redshift",
+      "exact_statement": "theorem spectroscopic_redshift (Co Ce ao ae : ℝ)\n    (hCe : Ce ≠ 0) (hae : ae ≠ 0) :\n    (Co*ao)/(Ce*ae) = (Co/Ce)*(ao/ae)",
+      "scope": "Factorisation algébrique de rapports, sans dérivation optique."
+    },
+    {
+      "name": "conformal_lensing_potential",
+      "exact_statement": "theorem conformal_lensing_potential (phi : ℝ) : phi + (-phi) = 0",
+      "scope": "Annulation algébrique phi+(-phi), sans calcul complet de trajectoire lumineuse."
+    },
+    {
+      "name": "scalar_tensor_gamma_identity",
+      "exact_statement": "theorem scalar_tensor_gamma_identity (beta : ℝ) :\n    (1-2*beta^2)/(1+2*beta^2)-1 = -4*beta^2/(1+2*beta^2)",
+      "scope": "Identité rationnelle PPN dans la convention donnée."
+    },
+    {
+      "name": "scalar_force_bound",
+      "exact_statement": "theorem scalar_force_bound (beta epsilon : ℝ)\n    (he2 : epsilon < 2)\n    (hobs : 4*beta^2/(1+2*beta^2) ≤ epsilon) :\n    2*beta^2 ≤ epsilon/(2-epsilon)",
+      "scope": "Borne sur 2 beta^2 déduite d’une inégalité PPN fournie, sans dériver la loi de force."
+    },
+    {
+      "name": "no_flat_NEC_bounce",
+      "exact_statement": "theorem no_flat_NEC_bounce (M rho pressure Hdot : ℝ)\n    (hM : 0 < M) (hNEC : 0 ≤ rho+pressure)\n    (equation : 2*M^2*Hdot = -(rho+pressure)) :\n    ¬ 0 < Hdot",
+      "scope": "Pas de Hdot positif sous NEC et équation d’Einstein plate fournies ; pas la borne Jordan (B1)."
+    },
+    {
+      "name": "raychaudhuri_interface",
+      "exact_statement": "theorem raychaudhuri_interface (A H Hdot RicciUU : ℝ)\n    (kinematic : A = Hdot+H^2)\n    (raychaudhuri : 3*Hdot = -3*H^2-RicciUU) :\n    A = -RicciUU/3",
+      "scope": "Conséquence RicciUU de deux équations algébriques fournies, sans lien avec les modes (P11)."
+    },
+    {
+      "name": "induced_kinetic_determinant",
+      "exact_statement": "theorem induced_kinetic_determinant (f p zs zq : ℝ) (hf : f ≠ 0) :\n    (6+zs/f)*(zq/f+(3/2:ℝ)*(p/f)^2)-(3*p/f)^2 =\n    6*zq/f+zs*zq/f^2+3*zs*p^2/(2*f^3)",
+      "scope": "Déterminant des coefficients cinétiques fournis, sans dérivation microscopique."
+    },
+    {
+      "name": "induced_scalar_ppn_obstruction",
+      "exact_statement": "theorem induced_scalar_ppn_obstruction (f zs : ℝ) (hf : 0 < f) (hz : 0 < zs) :\n    -4*(f/zs+(1/6:ℝ))/(1+2*(f/zs+(1/6:ℝ))) ≤ -(1/2:ℝ)",
+      "scope": "Inégalité sur une expression rationnelle fournie pour f>0 et zeta_s>0."
+    }
+  ]
+}

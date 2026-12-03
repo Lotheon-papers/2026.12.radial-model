@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'RadialModel.radial_flow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.relative_hubble_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.acceleration_and_decreasing_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.common_dilation_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.spectroscopic_redshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.conformal_lensing_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.scalar_tensor_gamma_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.scalar_force_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.no_flat_NEC_bounce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.raychaudhuri_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.induced_kinetic_determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RadialModel.induced_scalar_ppn_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

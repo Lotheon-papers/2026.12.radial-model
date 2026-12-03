@@ -1,0 +1,137 @@
+{
+  "status": "Restricted obstruction to deriving the assumed q kinetic term from the proposed Gaussian heavy sector",
+  "flat_operator_q_independence": true,
+  "flat_operators": [
+    "momentum2 + rho**2",
+    "momentum2 + 2*rho**2",
+    "momentum2 + 3*rho**2"
+  ],
+  "loop_order": "Exact Gaussian matter determinant; not quantum gravity or a complete microscopic theory",
+  "q_only_enters_through": "xi_i(q)*R",
+  "flat_two_derivative_Z_q_from_this_determinant": 0,
+  "Z_rho_value_not_derived": true,
+  "Einstein_kinetic_determinant": "6*zeta_q/f + zeta_q*zeta_s/f**2 + 3*p**2*zeta_s/(2*f**3)",
+  "diagonal_L_q": "zeta_q/f + 3*p**2*zeta_s/(2*f**2*(6*f + zeta_s))",
+  "no_Z_q_L_q_near_minimum_coefficient": "6*epsilon**2*zeta_s/((epsilon + 1)**2*(6*epsilon + zeta_s + 6))",
+  "no_Z_q_beta_squared_on_punctured_branch": "(6*f + zeta_s)/(6*zeta_s)",
+  "no_Z_q_beta_squared_lower_bound": 0.16666666666666666,
+  "no_Z_q_gamma_minus_one_upper_bound_if_massless_unscreened": -0.5,
+  "at_minimum_no_Z_q": "Rank one quadratic kinetic matrix; Gaussian propagating-q approximation is not available",
+  "common_mass_factor_flat_kinetic_rank_at_most": 1,
+  "numerical_cases": [
+    {
+      "q": 0.1,
+      "cases": [
+        {
+          "zeta_q": 0.0,
+          "eigenvalues": [
+            6.454408005917471e-05,
+            6.910340986364442
+          ],
+          "L_q": 6.454805582841166e-05,
+          "beta_effective": 1.125019997848362,
+          "gamma_minus_one_if_massless_unscreened": -1.4336427517512635
+        },
+        {
+          "zeta_q": 1.0,
+          "eigenvalues": [
+            0.9099153512192997,
+            6.910405530444502
+          ],
+          "L_q": 0.909979899275128,
+          "beta_effective": 0.009475146329268002,
+          "gamma_minus_one_if_massless_unscreened": -0.0003590491221342145
+        }
+      ]
+    },
+    {
+      "q": 0.01,
+      "cases": [
+        {
+          "zeta_q": 0.0,
+          "eigenvalues": [
+            6.523872052929082e-07,
+            6.90910347907287
+          ],
+          "L_q": 6.523876118576788e-07,
+          "beta_effective": 1.12545842526501,
+          "gamma_minus_one_if_massless_unscreened": -1.433959060252423
+        },
+        {
+          "zeta_q": 1.0,
+          "eigenvalues": [
+            0.9090991733533678,
+            6.909104131460076
+          ],
+          "L_q": 0.9090998257409795,
+          "beta_effective": 0.0009534030177708747,
+          "gamma_minus_one_if_massless_unscreened": -3.635902647272397e-06
+        }
+      ]
+    },
+    {
+      "q": 0.001,
+      "cases": [
+        {
+          "zeta_q": 0.0,
+          "eigenvalues": [
+            6.524568863852985e-09,
+            6.909091034797667
+          ],
+          "L_q": 6.524568904518523e-09,
+          "beta_effective": 1.1254628233161235,
+          "gamma_minus_one_if_massless_unscreened": -1.4339622321110803
+        },
+        {
+          "zeta_q": 1.0,
+          "eigenvalues": [
+            0.9090909917355171,
+            6.909091041322236
+          ],
+          "L_q": 0.909090998260086,
+          "beta_effective": 9.534619935216512e-05,
+          "gamma_minus_one_if_massless_unscreened": -3.6363590262455894e-08
+        }
+      ]
+    },
+    {
+      "q": 0.0,
+      "cases": [
+        {
+          "zeta_q": 0.0,
+          "eigenvalues": [
+            0.0,
+            6.909090909090909
+          ],
+          "L_q": 0.0,
+          "beta_effective": null,
+          "gamma_minus_one_if_massless_unscreened": null
+        },
+        {
+          "zeta_q": 1.0,
+          "eigenvalues": [
+            0.9090909090909091,
+            6.909090909090909
+          ],
+          "L_q": 0.9090909090909091,
+          "beta_effective": -0.0,
+          "gamma_minus_one_if_massless_unscreened": -0.0
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "Fixed metric during matter integration",
+    "q-independent measure and boundary conditions",
+    "No independent q kinetic counterterm",
+    "For PPN corollary: positive Z_rho, positive F, massless unscreened scalar away from the endpoint"
+  ],
+  "not_excluded": [
+    "Independent physical q interactions or kinetic input",
+    "Gravity loops and other quantum completions",
+    "Massive or screened regimes after a new derivation",
+    "A separately defined constrained GR endpoint branch"
+  ],
+  "effect_on_previous_predictions": "They remain conditional on the explicit positive Z_q postulate; they are not predictions of this determinant alone",
+  "full_goal_achieved": false
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "Local even one-loop heavy-sector action to two derivatives; fixed proper-time cutoff, smooth massive backgrounds, no boundary, external metric",
+  "gamma_controls": {
+    "trace_E_squared_absolute_error": 1.7763568394002505e-15,
+    "mixed_trace_absolute_error": 3.608224830031759e-16
+  },
+  "one_Dirac_K_dm_squared": "[E1(x)-(2/3)exp(-x)]/(8*pi^2)",
+  "one_real_scalar_K_dm_squared": "exp(-x)/(48*pi^2)",
+  "one_Dirac_K_dq_squared": "a^2*m^2*E1(x)/(8*pi^2)",
+  "four_real_scalars_plus_one_Dirac_radial_coefficient": "E1(x)/(8*pi^2)",
+  "paired_total_Z_rho_equals_Z_q": true,
+  "mixed_Jordan_kinetic_coefficient": 0,
+  "regulated_one_loop_potential_for_degenerate_complete_groups": 0,
+  "F_infinite_cutoff": "2*kappa*rho^2*f(q)",
+  "F_finite_cutoff": "2*f/(16*pi^2)*sum_i w_i[Lambda^2*exp(-x_i)-g_i^2*rho^2*E1(x_i)]",
+  "positive_F_integral": "2*f*rho^2/(16*pi^2)*integral_from_rho2_over_Lambda2_inf exp(-u)*(1-exp(-u))^2/u^2 du",
+  "Einstein_metric_determinant": "Z**2*rho**2/F**2 + 3*Z*(Fq**2 + Fr**2*rho**2)/(2*F**3)",
+  "positive_Einstein_metric_under_F_Z_positive": true,
+  "maximum_bubble_kinetic_coefficient_absolute_error": 1.206664629327392e-10,
+  "rows": [
+    {
+      "Lambda_over_rho_at_evaluation": 2.0,
+      "Z_rho_equals_Z_q_paired": 0.080673250246439,
+      "F_finite_cutoff_over_rho2_f": 0.0041315406147360385,
+      "F_finite_over_F_infinite_cutoff": 0.623439137555003,
+      "dZ_dlnrho_at_fixed_Lambda": -0.17270002029379472,
+      "zeta_using_F_infinite_cutoff_reference": 12.173391537774384,
+      "zeta_using_same_finite_cutoff_F": 19.526190777043386,
+      "minimum_Einstein_metric_eigenvalue_over_tested_q": 17.751082524584895
+    },
+    {
+      "Lambda_over_rho_at_evaluation": 5.0,
+      "Z_rho_equals_Z_q_paired": 0.29671328440408423,
+      "F_finite_cutoff_over_rho2_f": 0.006140122526102161,
+      "F_finite_over_F_infinite_cutoff": 0.9265291205178546,
+      "dZ_dlnrho_at_fixed_Lambda": -0.27700114512561214,
+      "zeta_using_F_infinite_cutoff_reference": 44.7732919459181,
+      "zeta_using_same_finite_cutoff_F": 48.32367483592255,
+      "minimum_Einstein_metric_eigenvalue_over_tested_q": 43.93061348720232
+    },
+    {
+      "Lambda_over_rho_at_evaluation": 10.0,
+      "Z_rho_equals_Z_q_paired": 0.4970994914713931,
+      "F_finite_cutoff_over_rho2_f": 0.006501621445394307,
+      "F_finite_over_F_infinite_cutoff": 0.981078402610525,
+      "dZ_dlnrho_at_fixed_Lambda": -0.2969614354736046,
+      "zeta_using_F_infinite_cutoff_reference": 75.01106902751721,
+      "zeta_using_same_finite_cutoff_F": 76.45777221058204,
+      "minimum_Einstein_metric_eigenvalue_over_tested_q": 69.50706564598367
+    },
+    {
+      "Lambda_over_rho_at_evaluation": 100.0,
+      "Z_rho_equals_Z_q_paired": 1.193513311438513,
+      "F_finite_cutoff_over_rho2_f": 0.006625748769957172,
+      "F_finite_over_F_infinite_cutoff": 0.9998089051974943,
+      "dZ_dlnrho_at_fixed_Lambda": -0.3038926352165428,
+      "zeta_using_F_infinite_cutoff_reference": 180.09817134308415,
+      "zeta_using_same_finite_cutoff_F": 180.13259374551077,
+      "minimum_Einstein_metric_eigenvalue_over_tested_q": 163.7569034050098
+    }
+  ],
+  "large_cutoff_dZ_dlnrho": -0.3039635509270133,
+  "renormalized_example": "Z_R(rho)=Z_R(rho_ref)-(3/pi^2)*ln(rho/rho_ref), at this one-loop order after common kinetic subtraction",
+  "constant_Z_and_exact_sigma_shift_current_follow_from_this_fixed_cutoff_calculation": false,
+  "old_constant_Z_cosmologies_are_predictions_of_this_action": false,
+  "limitations": [
+    "Regulator and kinetic counterterm matching are physical inputs",
+    "No gravitational loops or UV completion",
+    "xi_i(q)R is still an input; no potential V0 is generated",
+    "Two-derivative positivity is not global nonlinear or UV stability",
+    "No matter-clock identification of q",
+    "No cosmological solution or likelihood of this running-coefficient action"
+  ]
+}

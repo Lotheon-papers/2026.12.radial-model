@@ -1,0 +1,187 @@
+{
+  "status": "linear stability and transfer-function calculation, not an observational likelihood",
+  "scope": "one dust fluid + perfect radiation; no baryon-photon coupling, neutrino hierarchy or recombination",
+  "initial_amplitude": 1e-08,
+  "initial_conditions": "radiation-era approximate adiabatic mode; both Einstein constraints enforced exactly; no independent scalar isocurvature mode",
+  "number_of_modes": 9,
+  "symbolic_controls": {
+    "Einstein_00_constraint_transport": "C_00_prime=-(3+2h)*C_00",
+    "background_equations_are_assumptions_of_identity": true,
+    "observational_claim": false
+  },
+  "analytic_controls": {
+    "EdS_density_relative_error": 3.68594044175552e-14,
+    "EdS_constant_potential_relative_error": 2.886579864025407e-14,
+    "radiation_exact_potential_absolute_error_per_initial_amplitude": 2.611128986397406e-11,
+    "EdS_constraint": {
+      "max_constraint_00_relative": 1.0722891113682003e-14,
+      "minimum_scalar_mass_squared_over_HE_squared": 0.0,
+      "minimum_sigma_friction_N": 1.5
+    },
+    "radiation_constraint": {
+      "max_constraint_00_relative": 3.9213516597083213e-10,
+      "minimum_scalar_mass_squared_over_HE_squared": 0.0,
+      "minimum_sigma_friction_N": 1.0
+    }
+  },
+  "candidate_density_response_refinement_relative_change": 8.568701304056958e-11,
+  "spectator_sigma": {
+    "long_wavelength_current_relative_error": 2.0943247136528953e-12,
+    "linear_stress_tensor_on_zero_charge_background": 0,
+    "second_order_stress_tensor_not_zero": true
+  },
+  "modes": [
+    {
+      "q_initial": 0.0,
+      "k_over_HJ0": 3.0,
+      "delta_comoving_J_today": -1.4012256970818303e-07,
+      "growth_rate_J_today": 0.5101128905329843,
+      "growth_response_ratio_to_GR": 1.0,
+      "growth_rate_difference_from_GR": 0.0,
+      "lensing_potential_today": 1.3879890293895398e-08,
+      "checks": {
+        "max_constraint_00_relative": 4.897544248462173e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.904460898546276e-06,
+        "minimum_sigma_friction_N": 1.0000165074348308
+      }
+    },
+    {
+      "q_initial": 0.0,
+      "k_over_HJ0": 30.0,
+      "delta_comoving_J_today": -1.1288559641883577e-05,
+      "growth_rate_J_today": 0.510014863966003,
+      "growth_response_ratio_to_GR": 1.0,
+      "growth_rate_difference_from_GR": 0.0,
+      "lensing_potential_today": 1.1181080044003515e-08,
+      "checks": {
+        "max_constraint_00_relative": 2.6593834927363565e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.904460898546276e-06,
+        "minimum_sigma_friction_N": 1.0000165074348308
+      }
+    },
+    {
+      "q_initial": 0.0,
+      "k_over_HJ0": 300.0,
+      "delta_comoving_J_today": -0.00023757752437414582,
+      "growth_rate_J_today": 0.510014088149867,
+      "growth_response_ratio_to_GR": 1.0,
+      "growth_rate_difference_from_GR": 0.0,
+      "lensing_potential_today": 2.353154979506166e-09,
+      "checks": {
+        "max_constraint_00_relative": 8.449645488860527e-11,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.904460898546276e-06,
+        "minimum_sigma_friction_N": 1.0000165074348308
+      },
+      "quasistatic_number_contrast_relative_error_from_aE_1_over_101": 0.0005668420601721014
+    },
+    {
+      "q_initial": 0.01,
+      "k_over_HJ0": 3.0,
+      "delta_comoving_J_today": -1.4012254891941863e-07,
+      "growth_rate_J_today": 0.5101129359382182,
+      "growth_response_ratio_to_GR": 0.9999998516387156,
+      "growth_rate_difference_from_GR": 4.540523390605955e-08,
+      "lensing_potential_today": 1.387988894481613e-08,
+      "checks": {
+        "max_constraint_00_relative": 4.940809596194718e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.902689378736489e-06,
+        "minimum_sigma_friction_N": 1.000016507507278
+      }
+    },
+    {
+      "q_initial": 0.01,
+      "k_over_HJ0": 30.0,
+      "delta_comoving_J_today": -1.1288564500211245e-05,
+      "growth_rate_J_today": 0.5100149258746691,
+      "growth_response_ratio_to_GR": 1.0000004303762235,
+      "growth_rate_difference_from_GR": 6.190866608246637e-08,
+      "lensing_potential_today": 1.1181085495207556e-08,
+      "checks": {
+        "max_constraint_00_relative": 2.7185267109271877e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.902689378736489e-06,
+        "minimum_sigma_friction_N": 1.000016507507278
+      }
+    },
+    {
+      "q_initial": 0.01,
+      "k_over_HJ0": 300.0,
+      "delta_comoving_J_today": -0.00023757857193645803,
+      "growth_rate_J_today": 0.5100141502303195,
+      "growth_response_ratio_to_GR": 1.00000440934939,
+      "growth_rate_difference_from_GR": 6.208045244537885e-08,
+      "lensing_potential_today": 2.3531654900882556e-09,
+      "checks": {
+        "max_constraint_00_relative": 7.962254332355515e-11,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.902689378736489e-06,
+        "minimum_sigma_friction_N": 1.000016507507278
+      },
+      "quasistatic_number_contrast_relative_error_from_aE_1_over_101": 0.0005668418101130168
+    },
+    {
+      "q_initial": 0.1,
+      "k_over_HJ0": 3.0,
+      "delta_comoving_J_today": -1.4012048055777864e-07,
+      "growth_rate_J_today": 0.510117467562043,
+      "growth_response_ratio_to_GR": 0.9999850905503036,
+      "growth_rate_difference_from_GR": 4.577029058761006e-06,
+      "lensing_potential_today": 1.3879754950104645e-08,
+      "checks": {
+        "max_constraint_00_relative": 5.143640094919696e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.72769136684194e-06,
+        "minimum_sigma_friction_N": 1.0000165146574604
+      }
+    },
+    {
+      "q_initial": 0.1,
+      "k_over_HJ0": 30.0,
+      "delta_comoving_J_today": -1.1289046437682394e-05,
+      "growth_rate_J_today": 0.5100211050248733,
+      "growth_response_ratio_to_GR": 1.0000431229327975,
+      "growth_rate_difference_from_GR": 6.241058870259941e-06,
+      "lensing_potential_today": 1.1181626648879408e-08,
+      "checks": {
+        "max_constraint_00_relative": 2.665836267050693e-10,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.72769136684194e-06,
+        "minimum_sigma_friction_N": 1.0000165146574604
+      }
+    },
+    {
+      "q_initial": 0.1,
+      "k_over_HJ0": 300.0,
+      "delta_comoving_J_today": -0.0002376820432995945,
+      "growth_rate_J_today": 0.5100203465359775,
+      "growth_response_ratio_to_GR": 1.0004399360828597,
+      "growth_rate_difference_from_GR": 6.258386110458147e-06,
+      "lensing_potential_today": 2.3542038044129105e-09,
+      "checks": {
+        "max_constraint_00_relative": 8.426310427448481e-11,
+        "minimum_scalar_mass_squared_over_HE_squared": 9.72769136684194e-06,
+        "minimum_sigma_friction_N": 1.0000165146574604
+      },
+      "quasistatic_number_contrast_relative_error_from_aE_1_over_101": 0.0005668173491479855
+    }
+  ],
+  "GW_propagation": [
+    {
+      "redshift_J": 1.0,
+      "dL_GW_over_dL_EM_propagation_only": 1.0000000369128057
+    },
+    {
+      "redshift_J": 10.0,
+      "dL_GW_over_dL_EM_propagation_only": 1.000000263592499
+    },
+    {
+      "redshift_J": 1000.0,
+      "dL_GW_over_dL_EM_propagation_only": 1.0000025962064525
+    }
+  ],
+  "observations_tested_here": [],
+  "missing": [
+    "realistic species and thermal history",
+    "primordial perturbation generation",
+    "CMB and large-scale-structure likelihoods",
+    "nonlinear structure and compact-body tests",
+    "microscopic derivation and UV control of the effective action"
+  ],
+  "full_goal_achieved": false
+}

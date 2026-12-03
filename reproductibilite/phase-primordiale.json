@@ -1,0 +1,314 @@
+{
+  "status": "conditional primordial extension; no full emergent universe or observational validation",
+  "new_postulates": [
+    "Material canonical inflaton with plateau potential",
+    "Gamma_J(I) smooth, nonnegative, zero above threshold; phenomenological fluid transfer",
+    "Homogeneous isotropic initial data and zero sigma scaling charge",
+    "No primordial conserved matter or radiation bath at the regular open vertex"
+  ],
+  "symbolic": {
+    "total_continuity": "rho_dot+3H(rho+p)=0",
+    "Friedmann_constraint_transport": "d[p^2+k-A^2*rho/3]/dtau=0",
+    "Gamma_is_phenomenological_not_a_quantum_production_calculation": true
+  },
+  "branches": [
+    {
+      "k": 1,
+      "i_initial": 5.6,
+      "q_initial": 0.01,
+      "gamma0_over_m": 0.01,
+      "decay_threshold": 0.3,
+      "tau_inflation_end": 145.10451233148888,
+      "efolds_from_abs_Omega_k_0_01_to_first_inflation_end": 66.37217621897898,
+      "log10_abs_Omega_k_at_inflation_end": -59.03228393407905,
+      "tau_radiation_completion": 2219.5325388816973,
+      "final_inflaton_to_radiation": 9.999999990299129e-09,
+      "final_radiation_fraction_of_E_energy": 0.9999999900000001,
+      "final_log10_abs_q": -16.81814698407605,
+      "final_C": 1.0,
+      "initial_to_final_material_ruler_factor": 1.0000045453340223,
+      "radiation_temperature_equivalent_over_sqrt_mM": 0.00860010079512053,
+      "origin_R_E_over_m2": 2.9383737863555512,
+      "origin_R_J_over_m2": 2.9383310494119934,
+      "origin_Kretschmann_E_over_m4": 1.4390067513902431,
+      "conditional_late_curvature": {
+        "sign": -1,
+        "log10_abs_Omega_k_today": -7.052907217747272,
+        "assumptions": {
+          "m_over_M": 1e-05,
+          "H0_over_M": 5.9e-61,
+          "T0_over_M": 9.65e-32,
+          "g_rad_and_entropy_reheat": 100.0,
+          "g_entropy_now": 4.0,
+          "entropy_conserved_after_reheat": true,
+          "thermalization_is_assumed_for_temperature": true
+        },
+        "is_a_full_late_cosmology_fit": false
+      },
+      "conditional_slow_roll_screen": {
+        "N_pivot_to_end": 55.16402529493385,
+        "k_pivot_over_H0_declared": 220.0,
+        "epsilon1": 0.0002263837594242,
+        "epsilon2": 0.034998301314514924,
+        "ns_first_order_Hubble": 0.9645489311666366,
+        "ns_first_order_potential": 0.9641337965019542,
+        "tensor_scalar_ratio_first_order": 0.0036221401507872,
+        "scalar_amplitude_first_order": 1.362786333412486e-09,
+        "q_at_pivot": 9.102769542940618e-06,
+        "beta_at_pivot": 8.679150217268748e-07,
+        "abs_Omega_k_at_pivot": 1.8291419943666257e-12,
+        "Gamma_at_pivot": 0.0,
+        "k_physical_at_initial_surface_over_M": 3.658787722929371,
+        "assumptions": [
+          "Near-single-field adiabatic state",
+          "Vacuum prescription not derived",
+          "Leading slow-roll approximation",
+          "Thermal calibration declared above"
+        ],
+        "is_a_primordial_spectrum_or_CMB_likelihood": false
+      },
+      "controls": {
+        "max_constraint_metric_normalized": 8.487231520618637e-11,
+        "max_continuity_local_normalized": 2.857051061856594e-16,
+        "minimum_radiation_density": 0.0,
+        "maximum_dlnC_dtau": 0.0,
+        "minimum_dlnC_dtau": -1.7848406423724055e-06,
+        "samples": 18369,
+        "nfev": 230765
+      },
+      "local_material_bounce": {
+        "HJ_at_bounce": 0.0,
+        "minimum_material_scale_factor_times_m": 2.0208732561202014,
+        "HJ_dot_over_m2": 0.24485958533891655,
+        "HJ_past_tau_minus_1": -0.22663638453322488,
+        "HJ_future_tau_plus_1": 0.22663638453322477,
+        "complete_contracting_past_constructed": false,
+        "spatial_slice_is_S3_not_a_single_event": true
+      }
+    },
+    {
+      "k": -1,
+      "i_initial": 5.6,
+      "q_initial": 0.01,
+      "gamma0_over_m": 0.01,
+      "decay_threshold": 0.3,
+      "tau_inflation_end": 147.50113069896412,
+      "efolds_from_abs_Omega_k_0_01_to_first_inflation_end": 67.56828346918951,
+      "log10_abs_Omega_k_at_inflation_end": -60.06236442104697,
+      "tau_radiation_completion": 2221.929154710872,
+      "final_inflaton_to_radiation": 9.999999986315541e-09,
+      "final_radiation_fraction_of_E_energy": 0.9999999900000001,
+      "final_log10_abs_q": -16.738879012338508,
+      "final_C": 1.0,
+      "initial_to_final_material_ruler_factor": 1.0000045453340223,
+      "radiation_temperature_equivalent_over_sqrt_mM": 0.008600100800461865,
+      "origin_R_E_over_m2": 2.9383737863555512,
+      "origin_R_J_over_m2": 2.9383310494119934,
+      "origin_Kretschmann_E_over_m4": 1.4390067513902431,
+      "conditional_late_curvature": {
+        "sign": 1,
+        "log10_abs_Omega_k_today": -8.082987704715213,
+        "assumptions": {
+          "m_over_M": 1e-05,
+          "H0_over_M": 5.9e-61,
+          "T0_over_M": 9.65e-32,
+          "g_rad_and_entropy_reheat": 100.0,
+          "g_entropy_now": 4.0,
+          "entropy_conserved_after_reheat": true,
+          "thermalization_is_assumed_for_temperature": true
+        },
+        "is_a_full_late_cosmology_fit": false
+      },
+      "conditional_slow_roll_screen": {
+        "N_pivot_to_end": 55.164025294938774,
+        "k_pivot_over_H0_declared": 220.0,
+        "epsilon1": 0.00022638376517007038,
+        "epsilon2": 0.034998267040616204,
+        "ns_first_order_Hubble": 0.9645489654290436,
+        "ns_first_order_potential": 0.964133796501954,
+        "tensor_scalar_ratio_first_order": 0.003622140242721126,
+        "scalar_amplitude_first_order": 1.3627862988369337e-09,
+        "q_at_pivot": 1.092550498281722e-05,
+        "beta_at_pivot": 1.041706026895562e-06,
+        "abs_Omega_k_at_pivot": 1.7067382971458745e-13,
+        "Gamma_at_pivot": 0.0,
+        "k_physical_at_initial_surface_over_M": 2420552.792959729,
+        "assumptions": [
+          "Near-single-field adiabatic state",
+          "Vacuum prescription not derived",
+          "Leading slow-roll approximation",
+          "Thermal calibration declared above"
+        ],
+        "is_a_primordial_spectrum_or_CMB_likelihood": false
+      },
+      "controls": {
+        "max_constraint_metric_normalized": 8.239865821130208e-11,
+        "max_continuity_local_normalized": 2.5207387483627435e-16,
+        "minimum_radiation_density": 0.0,
+        "maximum_dlnC_dtau": -5.0276941671464705e-40,
+        "minimum_dlnC_dtau": -9.308492006094826e-07,
+        "samples": 18390,
+        "nfev": 231092
+      },
+      "regular_vertex": {
+        "series": "A=tau+rho0*tau^3/18+O(tau^5); scalars even in tau; radiation zero locally",
+        "initial_H_is_coordinate_divergent_but_curvature_finite": true,
+        "nucleation_or_white_hole_geometry_constructed": false
+      }
+    },
+    {
+      "k": 1,
+      "i_initial": 5.8,
+      "q_initial": 0.01,
+      "gamma0_over_m": 0.01,
+      "decay_threshold": 0.3,
+      "tau_inflation_end": 170.96398266722676,
+      "efolds_from_abs_Omega_k_0_01_to_first_inflation_end": 79.1788338113878,
+      "log10_abs_Omega_k_at_inflation_end": -70.15452296502504,
+      "tau_radiation_completion": 2245.392008399181,
+      "final_inflaton_to_radiation": 9.999999989499692e-09,
+      "final_radiation_fraction_of_E_energy": 0.9999999900000001,
+      "final_log10_abs_q": -19.461636606373695,
+      "final_C": 1.0,
+      "initial_to_final_material_ruler_factor": 1.0000045453340223,
+      "radiation_temperature_equivalent_over_sqrt_mM": 0.008600100796838598,
+      "origin_R_E_over_m2": 2.9476258069682246,
+      "origin_R_J_over_m2": 2.9475829354593897,
+      "origin_Kretschmann_E_over_m4": 1.4480829829841797,
+      "conditional_late_curvature": {
+        "sign": -1,
+        "log10_abs_Omega_k_today": -18.175146248693302,
+        "assumptions": {
+          "m_over_M": 1e-05,
+          "H0_over_M": 5.9e-61,
+          "T0_over_M": 9.65e-32,
+          "g_rad_and_entropy_reheat": 100.0,
+          "g_entropy_now": 4.0,
+          "entropy_conserved_after_reheat": true,
+          "thermalization_is_assumed_for_temperature": true
+        },
+        "is_a_full_late_cosmology_fit": false
+      },
+      "conditional_slow_roll_screen": {
+        "N_pivot_to_end": 55.16402529492575,
+        "k_pivot_over_H0_declared": 220.0,
+        "epsilon1": 0.00022638375274514354,
+        "epsilon2": 0.03499832192467426,
+        "ns_first_order_Hubble": 0.9645489105698355,
+        "ns_first_order_potential": 0.9641337965019531,
+        "tensor_scalar_ratio_first_order": 0.0036221400439222966,
+        "scalar_amplitude_first_order": 1.3627863735972058e-09,
+        "q_at_pivot": 2.0686352717380652e-08,
+        "beta_at_pivot": 1.9723663423961347e-09,
+        "abs_Omega_k_at_pivot": 1.380410931001217e-23,
+        "Gamma_at_pivot": 0.0,
+        "k_physical_at_initial_surface_over_M": 1333949.4835513923,
+        "assumptions": [
+          "Near-single-field adiabatic state",
+          "Vacuum prescription not derived",
+          "Leading slow-roll approximation",
+          "Thermal calibration declared above"
+        ],
+        "is_a_primordial_spectrum_or_CMB_likelihood": false
+      },
+      "controls": {
+        "max_constraint_metric_normalized": 8.229103705310189e-11,
+        "max_continuity_local_normalized": 2.312908464371042e-16,
+        "minimum_radiation_density": 0.0,
+        "maximum_dlnC_dtau": 0.0,
+        "minimum_dlnC_dtau": -1.788625231757749e-06,
+        "samples": 18634,
+        "nfev": 234716
+      },
+      "local_material_bounce": {
+        "HJ_at_bounce": 0.0,
+        "minimum_material_scale_factor_times_m": 2.0176992006260357,
+        "HJ_dot_over_m2": 0.24563057163796603,
+        "HJ_past_tau_minus_1": -0.22730308632926888,
+        "HJ_future_tau_plus_1": 0.227303086329269,
+        "complete_contracting_past_constructed": false,
+        "spatial_slice_is_S3_not_a_single_event": true
+      }
+    },
+    {
+      "k": -1,
+      "i_initial": 5.8,
+      "q_initial": 0.01,
+      "gamma0_over_m": 0.01,
+      "decay_threshold": 0.3,
+      "tau_inflation_end": 173.35898764624784,
+      "efolds_from_abs_Omega_k_0_01_to_first_inflation_end": 80.37595870890786,
+      "log10_abs_Omega_k_at_inflation_end": -71.18553279005681,
+      "tau_radiation_completion": 2247.787011889027,
+      "final_inflaton_to_radiation": 9.999999986209212e-09,
+      "final_radiation_fraction_of_E_energy": 0.9999999900000001,
+      "final_log10_abs_q": -19.38261391122752,
+      "final_C": 1.0,
+      "initial_to_final_material_ruler_factor": 1.0000045453340223,
+      "radiation_temperature_equivalent_over_sqrt_mM": 0.008600100799979365,
+      "origin_R_E_over_m2": 2.9476258069682246,
+      "origin_R_J_over_m2": 2.9475829354593897,
+      "origin_Kretschmann_E_over_m4": 1.4480829829841797,
+      "conditional_late_curvature": {
+        "sign": 1,
+        "log10_abs_Omega_k_today": -19.2061560737251,
+        "assumptions": {
+          "m_over_M": 1e-05,
+          "H0_over_M": 5.9e-61,
+          "T0_over_M": 9.65e-32,
+          "g_rad_and_entropy_reheat": 100.0,
+          "g_entropy_now": 4.0,
+          "entropy_conserved_after_reheat": true,
+          "thermalization_is_assumed_for_temperature": true
+        },
+        "is_a_full_late_cosmology_fit": false
+      },
+      "conditional_slow_roll_screen": {
+        "N_pivot_to_end": 55.164025294925715,
+        "k_pivot_over_H0_declared": 220.0,
+        "epsilon1": 0.00022638375274516346,
+        "epsilon2": 0.03499832192458153,
+        "ns_first_order_Hubble": 0.9645489105699282,
+        "ns_first_order_potential": 0.9641337965019531,
+        "tensor_scalar_ratio_first_order": 0.0036221400439226154,
+        "scalar_amplitude_first_order": 1.362786373597087e-09,
+        "q_at_pivot": 2.481456238183052e-08,
+        "beta_at_pivot": 2.36597568995764e-09,
+        "abs_Omega_k_at_pivot": 1.2852824120004917e-24,
+        "Gamma_at_pivot": 0.0,
+        "k_physical_at_initial_surface_over_M": 882061250508.3479,
+        "assumptions": [
+          "Near-single-field adiabatic state",
+          "Vacuum prescription not derived",
+          "Leading slow-roll approximation",
+          "Thermal calibration declared above"
+        ],
+        "is_a_primordial_spectrum_or_CMB_likelihood": false
+      },
+      "controls": {
+        "max_constraint_metric_normalized": 8.414236873399054e-11,
+        "max_continuity_local_normalized": 2.838352580323161e-16,
+        "minimum_radiation_density": 0.0,
+        "maximum_dlnC_dtau": -2.5935764494903852e-45,
+        "minimum_dlnC_dtau": -9.323803511086423e-07,
+        "samples": 18654,
+        "nfev": 235028
+      },
+      "regular_vertex": {
+        "series": "A=tau+rho0*tau^3/18+O(tau^5); scalars even in tau; radiation zero locally",
+        "initial_H_is_coordinate_divergent_but_curvature_finite": true,
+        "nucleation_or_white_hole_geometry_constructed": false
+      }
+    }
+  ],
+  "closed_refinement_change_in_log_a_end": 2.7000623958883807e-13,
+  "open_start_refinement_change_in_log_a_end": 3.552713678800501e-13,
+  "missing": [
+    "Quantum creation state or global pre-bounce completion",
+    "Perturbations of the new two-field/dissipative curved model",
+    "Microscopic decay, thermalization and real species abundances",
+    "UV matching of the induced sector after adding the inflaton",
+    "Full late-time and primordial observational likelihoods"
+  ],
+  "full_goal_achieved": false
+}

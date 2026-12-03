@@ -1,0 +1,145 @@
+{
+  "status": "Conditional induced positive local q kinetic term from a NEW chiral mass interaction, not full microscopic closure",
+  "new_interaction": "m_i*bar(psi)*exp(i*a_i*gamma5*q)*psi, physical |m_i|=g_i*rho",
+  "one_Dirac_local_formula": "Zq_dimensional=a_i^2*m_i^2*E1(m_i^2/Lambda^2)/(8*pi^2)",
+  "Euclidean_convention": "W_even=-1/2 Tr ln(D_dagger D); local action +Zq_dimensional*(partial q)^2/2",
+  "heat_kernel_trace": "tr(E_gradient^2)=4*a_i^2*m_i^2*(partial q)^2",
+  "bubble_check": "Pi(p)=2*a_i^2*m_i^2*p^2*I2(p); constant-q tadpole and bubble cancel",
+  "gamma_controls": {
+    "mass_phase_unitary": true,
+    "trace_E_squared_absolute_error": 1.7763568394002505e-15,
+    "bubble_trace_absolute_error": 0.0
+  },
+  "maximum_proper_time_quadrature_E1_error": 6.217248937900877e-15,
+  "paired_charges": [
+    1,
+    -1
+  ],
+  "sum_charges_for_local_parity_odd_anomaly": 0,
+  "sum_squared_charges_for_even_kinetic": 2,
+  "all_complete_groups_duplicated_to_preserve_threshold_sum_rules": true,
+  "rows": [
+    {
+      "Lambda_over_rho": 2.0,
+      "constituents": [
+        {
+          "mass_squared_over_rho2": 1.0,
+          "E1": 1.0442826344437381,
+          "Zq_one_Dirac": 0.013225994072372285,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999987570417818
+        },
+        {
+          "mass_squared_over_rho2": 2.0,
+          "E1": 0.5597735947761608,
+          "Zq_one_Dirac": 0.01417923079861174,
+          "finite_momentum_to_zero_momentum_ratio": 0.999998194121827
+        },
+        {
+          "mass_squared_over_rho2": 3.0,
+          "E1": 0.3403408129112301,
+          "Zq_one_Dirac": 0.012931400252235475,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999976868004649
+        }
+      ],
+      "induced_Zq_paired": 0.080673250246439,
+      "F_over_rho2_at_f_1": 0.006627015158110013,
+      "conditional_zeta_q": 12.173391537774384,
+      "Lq_at_q_0_epsilon_0_1": 11.066719579794894
+    },
+    {
+      "Lambda_over_rho": 5.0,
+      "constituents": [
+        {
+          "mass_squared_over_rho2": 1.0,
+          "E1": 2.68126368902528,
+          "Zq_one_Dirac": 0.03395860132865781,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999994027763577
+        },
+        {
+          "mass_squared_over_rho2": 2.0,
+          "E1": 2.0269410025857417,
+          "Zq_one_Dirac": 0.051343015388793545,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999992409618333
+        },
+        {
+          "mass_squared_over_rho2": 3.0,
+          "E1": 1.659541752089383,
+          "Zq_one_Dirac": 0.06305502548459076,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999991092727433
+        }
+      ],
+      "induced_Zq_paired": 0.29671328440408423,
+      "F_over_rho2_at_f_1": 0.006627015158110013,
+      "conditional_zeta_q": 44.7732919459181,
+      "Lq_at_q_0_epsilon_0_1": 40.702992678107364
+    },
+    {
+      "Lambda_over_rho": 10.0,
+      "constituents": [
+        {
+          "mass_squared_over_rho2": 1.0,
+          "E1": 4.037929576538113,
+          "Zq_one_Dirac": 0.05114097551990567,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999995913545897
+        },
+        {
+          "mass_squared_over_rho2": 2.0,
+          "E1": 3.3547077833097094,
+          "Zq_one_Dirac": 0.08497574084477574,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999995130238177
+        },
+        {
+          "mass_squared_over_rho2": 3.0,
+          "E1": 2.959118724021281,
+          "Zq_one_Dirac": 0.11243302937101517,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999994534157945
+        }
+      ],
+      "induced_Zq_paired": 0.49709949147139315,
+      "F_over_rho2_at_f_1": 0.006627015158110013,
+      "conditional_zeta_q": 75.01106902751722,
+      "Lq_at_q_0_epsilon_0_1": 68.19188093410656
+    },
+    {
+      "Lambda_over_rho": 100.0,
+      "constituents": [
+        {
+          "mass_squared_over_rho2": 1.0,
+          "E1": 8.633224704574705,
+          "Zq_one_Dirac": 0.10934106821472261,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999998069668753
+        },
+        {
+          "mass_squared_over_rho2": 2.0,
+          "E1": 7.94017751651515,
+          "Zq_one_Dirac": 0.20112704607589826,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999997901392383
+        },
+        {
+          "mass_squared_over_rho2": 3.0,
+          "E1": 7.53481239590804,
+          "Zq_one_Dirac": 0.2862885414286356,
+          "finite_momentum_to_zero_momentum_ratio": 0.9999997788710605
+        }
+      ],
+      "induced_Zq_paired": 1.193513311438513,
+      "F_over_rho2_at_f_1": 0.006627015158110013,
+      "conditional_zeta_q": 180.09817134308415,
+      "Lq_at_q_0_epsilon_0_1": 163.72561031189466
+    }
+  ],
+  "fixed_Lambda_derivative": "d Zq_dimensional / d ln Lambda = a_i^2*m_i^2*exp(-m_i^2/Lambda^2)/(4*pi^2)",
+  "Zq_requires_renormalization_as_Lambda_goes_to_infinity": true,
+  "rho_is_constant_in_this_local_calculation": true,
+  "Lambda_over_rho_rows_are_local_ratios_not_a_dynamical_regulator_prescription": true,
+  "not_derived": [
+    "Renormalized kinetic coefficient independent of UV matching",
+    "Renormalized rho-q action and cosmological matching",
+    "The xi_i(q)R interactions and Einstein potential",
+    "Matter-clock interpretation of the chiral angle",
+    "Full anomaly, gravity-loop and UV completion",
+    "Cosmological background and perturbations of this extended microscopic action"
+  ],
+  "old_benchmarks_cannot_be_imported_as_predictions_of_this_extension": true,
+  "full_goal_achieved": false
+}

@@ -1,0 +1,48 @@
+{
+  "convention": "W_E=-ln Z; W_E,EH=-M_ind^2*R/2; FFZ 1996 eq.2.11; Visser table 1",
+  "matter_spectrum": "3 groups, each 4 real scalars + 1 Dirac; group masses degenerate",
+  "group_masses_squared_in_units_mu2": [
+    "1",
+    "2",
+    "3"
+  ],
+  "scalar_nonminimal_couplings": [
+    "0",
+    "3/4",
+    "0"
+  ],
+  "group_str_k1": [
+    "1",
+    "-2",
+    "1"
+  ],
+  "supertraces": {
+    "str_I": "0",
+    "str_m2": "0",
+    "str_m4": "0",
+    "str_k1": "0",
+    "str_k1_m2": "0",
+    "str_k2": "1/4",
+    "str_k4": "19/24"
+  },
+  "weighted_log": "-4*log(2) + 3*log(3)",
+  "inverse_G_induced": "C^2 * mu^2 * log(27/16)/(2*pi)",
+  "reduced_M_induced_squared": "C^2 * mu^2 * log(27/16)/(16*pi^2)",
+  "proper_time_integral_positive": 0.5232481437645479,
+  "proper_time_integral_error": 0.0,
+  "M2_coefficient": 0.0033135075790550065,
+  "mu_over_M_reduced_at_C1": 17.37224781132683,
+  "common_scale_changes_dimensionless_Gm2": false,
+  "one_loop_vacuum_energy_for_exact_degenerate_groups": 0,
+  "all_curvature_couplings_finite_without_counterterms": false,
+  "limitations": [
+    "Nonzero str_k2 and str_k4 require curvature-squared renormalization",
+    "Exact boson/fermion mass degeneracy and xi choices have no symmetry proof here",
+    "No control of higher loops or quantum metric strong coupling",
+    "mu exceeds the resulting reduced Planck scale for one copy",
+    "No acceleration from the cancelled vacuum term: V0 still unexplained",
+    "Derivative terms for space/time varying C have not been computed",
+    "C is treated as constant in the threshold calculation, or adiabatically at leading derivative order",
+    "This is not yet a microscopic derivation of the tested scalar-tensor action"
+  ]
+}

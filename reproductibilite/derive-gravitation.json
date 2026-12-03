@@ -1,0 +1,53 @@
+{
+  "status": "Local weak-field long-range unscreened reference comparison, not a lunar ephemeris likelihood",
+  "Gcav": "G_star*C^2*(1+2*beta_eff^2)",
+  "full_log_derivative_per_HJ": "[2B+4 beta beta_N/(1+2 beta^2)]/(1+B)",
+  "H0_calibration_km_s_Mpc": 68.43,
+  "H0_per_Julian_year": 6.998419345407692e-11,
+  "LLR_reference": {
+    "year": 2021,
+    "mean_per_year": -5e-15,
+    "reported_error_per_year": 9.6e-15,
+    "url": "https://doi.org/10.3390/universe7020034",
+    "not_a_claim_to_use_every_latest_constraint": true
+  },
+  "benchmarks": [
+    {
+      "q_initial": 0.0,
+      "full_dlnGcav_per_HJ": 0.0,
+      "naive_2dlnC_per_HJ": 0.0,
+      "coupling_derivative_term_per_HJ": 0.0,
+      "full_drift_per_year": 0.0,
+      "finite_difference_absolute_error_per_HJ": 0.0,
+      "LLR_2021_reference_residual_in_sigma": 0.5208333333333334,
+      "within_central_2sigma_LLR_reference": true
+    },
+    {
+      "q_initial": 0.01,
+      "full_dlnGcav_per_HJ": -7.491013592055578e-08,
+      "naive_2dlnC_per_HJ": -6.24251827903963e-08,
+      "coupling_derivative_term_per_HJ": -1.2484953130159469e-08,
+      "full_drift_per_year": -5.2425254439353715e-18,
+      "finite_difference_absolute_error_per_HJ": 2.8451200858431713e-13,
+      "LLR_2021_reference_residual_in_sigma": 0.5202872369329234,
+      "within_central_2sigma_LLR_reference": true
+    },
+    {
+      "q_initial": 0.1,
+      "full_dlnGcav_per_HJ": -7.551883509161122e-06,
+      "naive_2dlnC_per_HJ": -6.293943365893285e-06,
+      "coupling_derivative_term_per_HJ": -1.2579401432678368e-06,
+      "full_drift_per_year": -5.285124764477852e-16,
+      "finite_difference_absolute_error_per_HJ": 4.9679944504738265e-12,
+      "LLR_2021_reference_residual_in_sigma": 0.4657799503700224,
+      "within_central_2sigma_LLR_reference": true
+    }
+  ],
+  "limitations": [
+    "Weak self-gravity and no screening assumed",
+    "Cosmological scalar boundary value used locally",
+    "No joint orbital fit, sensitivities or nuisance covariance",
+    "Late benchmark not matched to primordial extension"
+  ],
+  "full_goal_achieved": false
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03",
+  "source_languages": [
+    "fr",
+    "en"
+  ],
+  "sources_sha256": {
+    "fr": "49f25e8ce6b95836f19d33d26b95aa3501fbf368771ab07fffd6aac22dd416e7",
+    "en": "64fca7e2b8eb8b5627e3bc52e10fe040468a651ca6859aeb9ae2c5e756cfa1d4"
+  },
+  "numbered_sections_and_subsections": 50,
+  "matching_math_display_blocks": 107,
+  "matching_equation_labels": 97,
+  "matching_numerical_tables": 13,
+  "all_source_numeric_tokens_equal_in_order": true,
+  "citation_sequences_equal": true,
+  "bibliographic_entries": 34,
+  "shared_Lean_sources": true,
+  "no_semicolons_in_articles_readmes_and_printed_Lean_material": true,
+  "word_hyphenation_disabled": true,
+  "obsolete_section_and_unused_reference_removed": true,
+  "only_article_tex_and_pdf_in_language_directories": true,
+  "scope": "Mechanical bilingual and typesetting consistency, not a proof of translation or physics"
+}

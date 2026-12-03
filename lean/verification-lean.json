@@ -1,0 +1,9 @@
+{
+  "version": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "exit_code": 0,
+  "source_sha256": "7cc5d3fc61412b04c49e8bc40f88678da8ee75a5fdcf98ae9a42c1445f22208c",
+  "dependencies_sha256": "481ceb38d36ee06cfa1b2eaace3ff9e707e3be136051087a332f59afe52f53f8",
+  "journal_sha256": "04beb1951614fc7777e83a320da7d330cbfb3817cc47364eba0ab54579ba0073",
+  "checked_file": "lean/Preuve.lean",
+  "scope": "12 algebraic statements, not complete physics or observational validation"
+}

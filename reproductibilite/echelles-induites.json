@@ -1,0 +1,24 @@
+{
+  "one_scale": {
+    "F": "kappa * Xd^2",
+    "matter_masses": "g_i * Xd",
+    "Einstein_masses": "M*g/sqrt(kappa)",
+    "canonical_kinetic_coefficient": "M**2*(Z + 6*kappa)/(Xd**2*kappa)",
+    "Einstein_scalar_matter_coupling": 0,
+    "inference": "Exact common scaling does not yield the nonzero beta of the benchmark"
+  },
+  "two_scales": {
+    "F": "kappa * (Xd^2 + Xg^2)",
+    "assumptions": [
+      "Xg held fixed by a not-yet-built stabilization sector",
+      "Z constant and positive, not derived here",
+      "Ordinary matter masses scale with Xd; gravitational reference sector differs"
+    ],
+    "canonical_beta_squared": "Xg**4*kappa/(Xd**2*(6*Xd**2*kappa + Z*(Xd**2 + Xg**2)))",
+    "example_Xd_over_Xg": 50,
+    "example_Z_over_kappa": 1,
+    "example_beta": 0.00015118146979483028,
+    "same_theory_as_constant_beta_cosmology": false,
+    "requires_new_background_perturbation_and_observation_calculations": true
+  }
+}

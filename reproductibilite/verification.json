@@ -1,0 +1,36 @@
+{
+  "symbolic": {
+    "radial_metric_norm": "-1",
+    "radial_geodesic_acceleration": [
+      "0",
+      "0"
+    ],
+    "conformal_acceleration_identity": true
+  },
+  "numerical": {
+    "GR_absolute_distance_error": 6.789013795582832e-14,
+    "GR_absolute_inverse_H_error": 2.220446049250313e-16,
+    "Friedmann_relative_residual": 2.2199851269164237e-16,
+    "total_continuity_relative_residual": 1.7228150865048221e-15,
+    "refinement_absolute_distance_change": 1.9984014443252818e-14,
+    "candidate_diagnostics": {
+      "beta": 0.0001,
+      "mu_m": 0.3,
+      "mu_r": 9e-05,
+      "potential_constant_coefficient": 0.6999099999999999,
+      "x0": -8.673304132962013e-05,
+      "q0": -0.5498200146872326,
+      "gamma_minus_one": -3.9999999200000014e-08,
+      "scalar_to_tensor_force": 2e-08,
+      "gdot_over_g_per_year": -1.1957155941106038e-18,
+      "ruler_growth_per_hj": 8.673304208188218e-09,
+      "C_initial": 1.0000001485790013,
+      "C_today": 1.0,
+      "G_initial_over_G_today": 1.0000002971580246,
+      "HJ0_over_Hstar": 0.9999999919535808,
+      "Omega_m_from_F0_HJ0": 0.30000000482785155,
+      "coverage": "background only; no CMB/BBN/structure likelihood"
+    }
+  },
+  "scope": "Internal checks, not global observational validation"
+}

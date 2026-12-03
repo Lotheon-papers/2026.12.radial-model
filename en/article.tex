@@ -1,0 +1,2013 @@
+% Scientific working paper. The French and English versions share data and Lean proofs.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setmonofont{DejaVu Sans Mono}
+\usepackage[english]{babel}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,fvextra,hyperref,tabularx,booktabs}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,
+ pdftitle={Radial model and universal dilation of matter},pdfauthor={Frederic Loth},pdfsubject={Scientific working paper, version 1.0}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\usepackage[none]{hyphenat}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\emergencystretch}{5em}
+\newcommand{\aE}{a_{\mathrm E}}
+\newcommand{\aJ}{a_{\mathrm J}}
+\newcommand{\HE}{H_{\mathrm E}}
+\newcommand{\HJ}{H_{\mathrm J}}
+\sloppy
+\title{Radial model and universal dilation of matter\\\large Consistency conditions, obstacles and covariant effective constructions}
+\author{Frederic Loth\\\small Independent researcher}
+\date{Working paper — version 1.0\\1 December 2026}
+\begin{document}
+\maketitle
+\section*{ABSTRACT}
+\addcontentsline{toc}{section}{ABSTRACT}
+An exact radial representation of spatially flat FLRW geometry permits recession faster than \(c\) without local superluminal propagation. We specify the conditions under which an isotropic spherical dust flow reduces to FLRW, then formulate universal dilation relative to material standards and gravitational geometry. A metric exclusively conformal to Minkowski spacetime fails the light-deflection test. Two effective scalar–tensor actions provide separate benchmarks: a check of the thirteen DESI DR2 BAO measurements from 2025, using their full covariance, is compatible with weak couplings without distinguishing them from the general-relativistic limit, a larger coupling that passes the BAO check is excluded by Cassini.
+
+We calculate linear perturbations in a dust–perfect-radiation truncation and the damping of homogeneous Bianchi I anisotropies. The compactness of comoving spheres decreases during decelerating phases, so it does not realize a continually deepening potential well. A postulated primordial extension produces a local closed bounce or a regular open vertex, inflation and conservative energy transfer to radiation. Coupled quantum modes during its inflationary segment yield \(n_{s}\) near 0.9650 for the tested branch, their reference marginal comparison remains in tension with the quoted ACT combination and does not constitute a likelihood for this action.
+
+A degenerate heavy spectrum yields a positive one-loop induced Einstein coefficient. An additional chiral mass phase generates a positive local kinetic term. At two-derivative order, with a varying mass scale and a fixed proper-time cutoff, the radial and angular coefficients are equal in the chosen groups, with no mixed term, their scale dependence and renormalization prevent immediate matching to the constant-coefficient cosmological benchmark. Derivations, fourteen checking programs and twelve algebraic Lean proofs are supplied with their assumptions. Complete gravitational emergence, selection of the origin and a common observational assessment of the entire history remain open.
+
+\clearpage
+\tableofcontents
+\clearpage
+\section*{1. PHYSICAL QUESTION AND SCOPE}
+\addcontentsline{toc}{section}{1. PHYSICAL QUESTION AND SCOPE}
+We examine the following physical program:
+
+P1. The origin could be a white fountain or a bounce.
+
+P2. Spacetime would unfold radially from an origin also located in the past.
+
+P3. This unfolding could exceed the speed of light.
+
+P4. Matter would follow radial geodesics, accounting for the observed expansion.
+
+P5. An asymptotic outer boundary could contribute to acceleration, neither its existence nor an attractive role is mandatory.
+
+P6. A global gravitational well would evolve with radial travel and time and could explain isotropy.
+
+P7. Matter would dilate universally, gravity would emerge from this dilation and its relationship to temporality and mass.
+
+Here P7 denotes universal dilation whose ratios to gravitational geometry are the only observable quantities. A measurable increase in the size of objects relative to local atomic standards is therefore not required.
+
+A complete physical construction would require operational postulates, closed and conservative dynamics, a local regime compatible with tests, stable perturbations within the claimed domain, an explicitly delimited observational assessment, a discussion of origins and boundaries, and a single document containing the relevant proofs and reproduction materials. Agreement with BAO alone, or a rewriting of GR, does not meet all these requirements.
+
+\section*{2. CONVENTIONS AND LEVELS OF EVIDENCE}
+\addcontentsline{toc}{section}{2. CONVENTIONS AND LEVELS OF EVIDENCE}
+The signature is \((-,+,+,+)\). We use \(c=\hbar=1\) in action equations, \(c\) is restored for velocities. Dots and primes denote the derivatives specified in each section. \(M\) is the reduced Planck mass in the Einstein frame, \(G_{*}=1/(8 \pi M^{2})\). The cosmological acceleration coefficient is denoted \(A_{\mathrm{cos}}=\ddot{a}/a\), it never denotes an area.
+
+We distinguish kinematic constructions, postulated equations, conditional deductions, numerical checks and observational validation. The Lean proofs in the appendix do not formalize variation of the action, a complete Lorentzian geometry or an observational likelihood. The following registry is extracted from the names in the file actually checked.
+
+Exact registry of the twelve Lean statements:
+
+1. \texttt{radial\_flow\_norm}: Norm identity, \(c=1\), without a complete formalized geometry.
+
+2. \texttt{relative\_hubble\_velocity}: Invariance of relative velocity under a change of origin, not an equation of motion.
+
+3. \texttt{acceleration\_and\_decreasing\_H}: Equivalence of inequalities under the supplied identity \(\dot H=A-H^{2}\).
+
+4. \texttt{common\_dilation\_ratio}: Ratio of two quantities multiplied by a common nonzero factor.
+
+5. \texttt{spectroscopic\_redshift}: Algebraic factorization of ratios, without an optical derivation.
+
+6. \texttt{conformal\_lensing\_potential}: Algebraic cancellation \(\phi+(-\phi)\), without a complete light-path calculation.
+
+7. \texttt{scalar\_tensor\_gamma\_identity}: Rational PPN identity in the stated convention.
+
+8. \texttt{scalar\_force\_bound}: Bound on \(2 \beta^{2}\) deduced from a supplied PPN inequality, without deriving the force law.
+
+9. \texttt{no\_flat\_NEC\_bounce}: No positive \(\dot H\) under the supplied NEC and flat Einstein equation, not the Jordan bound (B1).
+
+10. \texttt{raychaudhuri\_interface}: Consequence for \(R_{\mu\nu}u^{\mu} u^{\nu}\) of two supplied algebraic equations, unrelated to the modes (P11).
+
+11. \texttt{induced\_kinetic\_determinant}: Determinant of supplied kinetic coefficients, without a microscopic derivation.
+
+12. \texttt{induced\_scalar\_ppn\_obstruction}: Inequality for a supplied rational expression with \(f>0\) and \(\zeta_{s}>0\).
+
+Complete geodesic motion, the LTB-to-FLRW reduction, Bianchi I evolution, the compactness identity, propagation of \(C_{00}\) and the spectator-mode current are not formalized by these Lean statements. Their derivations and symbolic or numerical checks have a separate scope. The registry supplied with this revision also contains the exact theorem types and assumptions extracted from the compiled file. A correct name is insufficient to justify a broader physical interpretation of its proposition.
+
+Numerical realizations must be distinguished by their actions and initial data. Benchmark (14) postulates Einstein gravity and a constant coupling. Closure (35) studies a toy induced coefficient and a varying coupling, with its own late-time conditions. Extension (P1)–(P3) adds an inflaton and phenomenological radiation production, it calculates two primordial branches. The modes in 11.8 are then calculated in the spatially flat limit of one branch, after curvature dilution and before transfer is activated. Checks of one realization are not automatically declared valid for another. This paper does not yet provide a common likelihood for the entire history of a single universe.
+
+A bounce hypersurface of nonzero size is admitted as the origin of the expanding branch studied here. Convergence of all geodesics to a single event is therefore not required. This choice permits the closed branch, it does not supply its initial data, their physical selection or a complete contracting history. The distinction from the open vertex remains relevant.
+
+Kinematics alone fixes neither redshift nor topology, a de Sitter metric or an acceleration law. These require explicit dynamics and observers.
+
+\section*{3. RADIAL UNFOLDING WITHOUT A PREFERRED SPATIAL CENTER}
+\addcontentsline{toc}{section}{3. RADIAL UNFOLDING WITHOUT A PREFERRED SPATIAL CENTER}
+\subsection*{3.1 Exact construction}
+\addcontentsline{toc}{subsection}{3.1 Exact construction}
+As a background realization, start from the spatially flat FLRW metric:
+
+
+% display-0
+\begin{align*}
+ds^2=-c^2\,dt^2+a(t)^2\bigl(d\chi^2+\chi^2\,d\Omega^2\bigr). \tag{1}
+\end{align*}
+
+Comoving observers with constant \(\chi\) are geodesic. Set \(R=a(t)\chi\) and \(H=\dot{a}/a\). The exact coordinate transformation gives:
+
+
+% display-1
+\begin{align*}
+ds^2=-\bigl(c^2-H^2R^2\bigr)dt^2-2HR\,dt\,dR+dR^2+R^2\,d\Omega^2. \tag{2}
+\end{align*}
+
+The flow is \(u^{\mu}=(1,HR,0,0)\), with norm \(-c^{2}\) for every \(R\), even when \(HR>c\). Direct calculation of the Christoffel symbols in the \((t,R)\) sector gives \(u^\nu\nabla_\nu u^\mu=0\) for any sufficiently regular \(H(t)\). This calculation is reproduced with SymPy in the supplementary materials, the norm is also checked in Lean.
+
+The quantity \(dR/dt=HR\) is a coordinate/recession velocity, not a local velocity through an observer's light cone. In the same chart, radial light rays obey \(dR/dt=HR\pm c\). The position \(R=c/H\) is not a curvature singularity: the determinant of the \((t,R)\) block is \(-c^{2}\). This construction makes P3 precise, but does not infer a superluminal speed merely from an origin lying in the past. See Davis and Lineweaver [1].
+
+\subsection*{3.2 Interpretation and limitation}
+\addcontentsline{toc}{subsection}{3.2 Interpretation and limitation}
+The representation is radial about any comoving observer chosen as origin. Relative velocities \(\Delta_{v}=H \Delta_{x}\) do not detect a spatial center. This does not demonstrate a unique past event from which all trajectories originate.
+
+An initial FLRW boundary \(a=0\), when present, is generally a spacelike singular limit rather than a regular event identified with one point of the manifold. A bounce \(a_{\mathrm{min}}>0\) is a transition hypersurface, not the literal contraction of all space into a single point. An origin at one physical event would require a different construction, it is not required in the program adopted here.
+
+\section*{4. ISOTROPY: A COVARIANT CONDITION IN THE DUST REGIME}
+\addcontentsline{toc}{section}{4. ISOTROPY: A COVARIANT CONDITION IN THE DUST REGIME}
+A spherical representation is insufficient to ensure local isotropy of the flow for every observer. In the Lemaître–Tolman–Bondi dust\(+\Lambda\) regime, write:
+
+
+% display-2
+\begin{align*}
+ds^2=-dt^2+\frac{R'(t,\chi)^2}{1+2E(\chi)}\,d\chi^2+R(t,\chi)^2\,d\Omega^2. \tag{3}
+\end{align*}
+
+Here a prime denotes \(\partial_{\chi}\). In a regular domain without shell crossings and with nonzero \(R\) and \(R'\):
+
+
+% display-3
+\begin{align*}
+H_\parallel&=\frac{\dot R'}{R'}, & H_\perp&=\frac{\dot R}{R},\\
+\partial_\chi H_\perp&=\frac{R'}{R}\bigl(H_\parallel-H_\perp\bigr). \tag{4}
+\end{align*}
+
+Isotropy at every radius and time therefore imposes \(H_{\perp}=H(t)\), then \(R=a(t)f(\chi)\). For a nonstatic branch, the LTB equation
+
+
+% display-4
+\begin{align*}
+\dot R^2=\frac{2\mathcal M(\chi)}{R}+2E(\chi)+\frac{\Lambda R^2}{3}. \tag{5}
+\end{align*}
+
+implies constant \(\mathcal M/f^{3}\) and \(E/f^{2}\). This follows by comparing \((5)/f^{2}\) at two times with different a. After changing the radial coordinate to \(f(\chi)\), the background is FLRW. The center of the representation does not become an observable material center.
+
+This result is conditional on the dust regime, equations (3)–(5), the absence of shell crossings and isotropy imposed everywhere. It does not show that an isotropic observation from a single point is sufficient to impose FLRW. It addresses neither perturbative stability nor the radiation phase with pressure. The physical mechanism selecting these initial conditions remains missing: P6 does not yet explain isotropy.
+
+\section*{5. CURVATURE, POTENTIAL AND THE DEPTH OF THE “WELL”}
+\addcontentsline{toc}{section}{5. CURVATURE, POTENTIAL AND THE DEPTH OF THE “WELL”}
+A difference in geodesic acceleration is not a proper force acting on each geodesic. In a comoving orthonormal basis with \(c=1\), the isotropic background obeys:
+
+
+% display-5
+\begin{align*}
+R_{i0j0}&=-A_{\mathrm{cos}}\delta_{ij}, &\ddot\xi&=A_{\mathrm{cos}}\xi,\\
+A_{\mathrm{cos}}&=\dot H+H^2, &q_{\mathrm{dec}}&=-\frac{A_{\mathrm{cos}}}{H^2}. \tag{6}
+\end{align*}
+
+These relations do not fix the sign of \(A_{\mathrm{cos}}\). For \(H>0\), accelerated expansion and decreasing \(H\) are compatible if \(0<A_{\mathrm{cos}}<H^{2}\).
+
+In a local Fermi approximation, at distances small compared with curvature scales, the corresponding tidal potential may be written:
+
+
+% display-6
+\begin{align*}
+\Phi_F(t,X)=-\frac{A_{\mathrm{cos}}(t)}{2}\lvert X\rvert^2. \tag{7}
+\end{align*}
+
+Equation (7) must be distinguished from an absolute global Newtonian potential. In chart \((2), g_{tt}\) contains \(H^{2}\), not \(A_{\mathrm{cos}}\), and the cross term \(g_{tR}\) is essential. A slowing of comoving clocks cannot be read directly from \(g_{tt}\) in this chart.
+
+For example, in the flat GR dust+radiation\(+\Lambda\) background:
+
+
+% display-7
+\begin{align*}
+A_{\mathrm{cos}}&=H_0^2\left(\Omega_\Lambda-\frac{\Omega_m}{2a^3}-\frac{\Omega_r}{a^4}\right),\\
+R_{\mathrm{scalar}}&=\frac{3H_0^2\Omega_m}{a^3}+12H_0^2\Omega_\Lambda. \tag{8}
+\end{align*}
+
+The Ricci scalar then decreases with time, while during acceleration the magnitude of (7), evaluated at an increasing comoving separation, may grow. “Increasing curvature,” “a deeper potential” and “increasing distance” are not equivalent statements. Extrapolating (7) to arbitrarily large distances would be unjustified.
+
+P6 must therefore specify an invariant quantity or an operational measurement. The verbal description alone does not close the dynamics or imply (4).
+
+\subsection*{5.1 A testable geometric definition of the well}
+\addcontentsline{toc}{subsection}{5.1 A testable geometric definition of the well}
+In spherical symmetry, the areal radius \(R\) is defined by the area \(4\pi R^2\). The quantity
+
+
+% display-8
+\begin{align*}
+U=1-g^{ab}(\partial_aR)(\partial_bR). \tag{G1}
+\end{align*}
+
+is a scalar associated with a given sphere. In Einstein general relativity with constant \(G\), it is the Misner–Sharp compactness \(U=2G M_{\mathrm{MS}}/(c^{2} R)\) [22]. We use \(U\) as a geometric quantity, identifying it with an integrated mass in the scalar–tensor material frame would require an additional convention. \(U\) is not an absolute Newtonian potential. Spherical symmetry is required, and this definition is not imported unchanged into an anisotropic Bianchi geometry.
+
+For a comoving sphere in the spatially flat material FLRW background, \(R=a_{\mathrm J} \chi\), one obtains exactly:
+
+
+% display-9
+\begin{align*}
+U&=\left(\frac{\HJ R}{c}\right)^2=\left(\frac{\chi\dot\aJ}{c}\right)^2,\\
+\frac{d\ln U}{d\ln\aJ}&=-2q_{\mathrm{dec}},\qquad\HJ>0. \tag{G2}
+\end{align*}
+
+Thus \(U\) decreases throughout any decelerating phase and increases during acceleration. Normalizing \(\chi\) differently does not alter this conclusion. A continuous increase in \(U\) throughout a history containing deceleration is impossible: this precise interpretation of P6 is ruled out for the calculated backgrounds. This is not a theorem forbidding every other operational definition of the well.
+
+
+% table-10
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize $q_{g,i}=0.01$.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$z_{\mathrm J}$ & $q_{\mathrm{dec}}$ & $U\ (U_0=1)$ & $d\ln U/d\ln\aJ$ \\
+\midrule
+$1\times10^{6}$ & $0.998354645$ & $90298120.11$ & $-1.99670929$ \\
+$1100$ & $0.625040678$ & $436.2549722$ & $-1.25008136$ \\
+$10$ & $0.499005695$ & $3.285278869$ & $-0.998011391$ \\
+$1$ & $0.158127904$ & $0.7703388415$ & $-0.316255808$ \\
+$0.5$ & $-0.117743993$ & $0.7582585349$ & $0.235487985$ \\
+$0$ & $-0.554104603$ & $1$ & $1.10820921$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Minimum at \(z_{\mathrm J}=0.678073938, U_{\mathrm{min}}=0.7484503324\). This redshift is a prediction of the declared reference background, not an independent measurement.
+
+The sphere in the table is chosen to have \(U=1\) today. Its large past values of \(U\) do not constitute a weak-field approximation. At \(U=1\), the normal to constant\(-R\) hypersurfaces is null and one null expansion vanishes. For the finite \(H_{\mathrm J}\) and derivatives in the domain considered, this marginal sphere is regular. At \(U>1\) on the expanding FLRW branch, both families of future-directed null rays have increasing areal radius, this sign does not identify a black-hole interior. An apparent horizon defined this way is not automatically an event horizon or an attractive outer surface.
+
+This example also shows why the sphere being followed must be specified. At fixed physical \(R, U\) varies as \(H_{\mathrm J}^{2}\), at fixed \(\chi\), it varies as \(\dot{a_{\mathrm J}}^{2}\). These questions follow different observers. Changing the choice cannot establish a universal physical deepening without making that change explicit.
+
+\subsection*{5.2 Evolution of an initially anisotropic homogeneous geometry}
+\addcontentsline{toc}{subsection}{5.2 Evolution of an initially anisotropic homogeneous geometry}
+To test dynamical selection of isotropy, retain the effective action of section 13.4 and allow an Einstein-frame Bianchi I metric:
+
+
+% display-11
+\begin{align*}
+ds_{\mathrm E}^2&=-dt_{\mathrm E}^2+\aE^2\sum_i e^{2b_i}\,dx_i^2,\\
+\sum_i b_i&=0,\qquad\sigma_i=\dot b_i,\qquad
+\sigma_{\mathrm E}^2=\frac12\sum_i\sigma_i^2. \tag{G3}
+\end{align*}
+
+The scalar fields are homogeneous and the comoving fluids have no anisotropic stress in this approximation. The difference of the spatial equations then gives
+
+
+% display-12
+\begin{align*}
+\dot\sigma_i+3\HE\sigma_i=0,\qquad\sigma_{\mathrm E}^2\propto\aE^{-6}.
+\end{align*}
+
+The canonical scalar has isotropic pressure, its universal fluid coupling creates no additional homogeneous shear source. Geometric isotropy is not imposed initially.
+
+In the normalization already used, write \(s_{\Sigma}=s_{0} \exp(-6N), \Omega_{\Sigma}=s_{\Sigma}/E^{2}\) and \(\Omega_{\mathrm{kin}}=L_{q} v^{2}/6\). The closure becomes:
+
+
+% display-13
+\begin{align*}
+E^2&=\frac{m+r+v_0+s_\Sigma}{1-L_qv^2/6},\\
+h&=-\frac{3m+4r}{2E^2}-\frac{L_qv^2}{2}-\frac{3s_\Sigma}{E^2}. \tag{G4}
+\end{align*}
+
+Equation (41) for \(q_{g}\) remains valid with this modified \(h\). The constraint \(\Omega_m+\Omega_r+\Omega_{\mathrm{kin}}+\Omega_V+\Omega_\Sigma=1\) implies the exact identity:
+
+
+% display-14
+\begin{align*}
+\Omega_\Sigma'=-\bigl(3\Omega_m+2\Omega_r+6\Omega_V\bigr)\Omega_\Sigma\leq0. \tag{G5}
+\end{align*}
+
+This is checked symbolically and numerically. Relative shear decreases when components softer than scalar kinetic energy are present. In the radiation- and matter-dominated limits it decays as \(a_{\mathrm E}^{-2}\) and \(a_{\mathrm E}^{-3}\), respectively. During a phase dominated by shear or scalar kinetic energy, this reduction can be very weak.
+
+The constant positive Einstein potential gives \(H_{\mathrm E}\geq \sqrt{V_0/(3M^{2})}\) on the expanding branch. After a time \(t_{i}\):
+
+
+% display-15
+\begin{align*}
+\sigma_{\mathrm E}^2(t)\leq\sigma_{\mathrm E}^2(t_i)
+\exp\left[-6\sqrt{\frac{V_0}{3M^2}}\bigl(t_{\mathrm E}-t_{\mathrm E,i}\bigr)\right]. \tag{G6}
+\end{align*}
+
+This Bianchi I proof is an explicit instance of the homogeneous isotropization mechanism associated with a positive cosmological constant [23]. It demonstrates neither erasure of all inhomogeneities, entry into primordial inflation, nor a unique radial origin. The late-time potential remains postulated.
+
+In the material frame, \(\sigma_{\mathrm{J}}^{2}=\sigma_{\mathrm{E}}^{2}/C^{2}\) and
+
+
+% display-16
+\begin{align*}
+\Omega_{\Sigma,\mathrm J}=\frac{\Omega_\Sigma}{(1+B_N)^2}. \tag{G7}
+\end{align*}
+
+Instantaneous decay of the latter fraction also requires control of \(B_{N}'\). Identity (G5) is therefore stated in its Einstein frame. The integrated redshift anisotropy calculated below is, however, identical in both homogeneous frames because \(\sigma_{\mathrm{J}} dt_{\mathrm J}=\sigma_{\mathrm{E}} dt_{\mathrm E}\) direction by direction.
+
+For small anisotropy, (G2) can be compared with the zeroth-order isotropic background: \(U\) decreases during radiation domination while relative shear is already damped. Reducing anisotropy therefore does not require \(U\) to deepen. Here it follows from dilution laws and energy content. This separates two propositions within P6 rather than treating their causal link as established.
+
+\subsection*{5.3 Directional redshift and limitations of late-time arguments}
+\addcontentsline{toc}{subsection}{5.3 Directional redshift and limitations of late-time arguments}
+A small shear fraction today is insufficient to validate the entire earlier history. We integrate (G4), including shear backreaction on the background, with \(b_{i}=(2b,-b,-b)\) and \(d=\dot b_0/H_{*}\). Then \(\sigma_{\mathrm{E}}^{2}=3\dot{b}^{2}\) and \(s_{\Sigma}=d^{2} \exp(-6N)\). The potential, \(\epsilon=0.1\) and \(Z/\kappa=1\) remain those of the preceding calculation. Both signs of \(d\) are examined, the initial geometry may be strongly anisotropic.
+
+For test photons emitted isotropically at the same temperature \(T_{*}\) on a homogeneous hypersurface, the three covariant spatial momenta are conserved. If \(n_{i}\) is the observed direction, the exact redshift in this metric is:
+
+
+% display-17
+\begin{align*}
+1+z(n)=\frac{a_{\mathrm J,0}}{a_{\mathrm J,*}}
+\sqrt{\sum_i n_i^2\exp\bigl[2(b_{i,0}-b_{i,*})\bigr]}.
+\end{align*}
+
+For the symmetry axis \(\mu=n_{1}\) and \(\Delta b=b_{0}-b_{*}\), one obtains:
+
+
+% display-18
+\begin{align*}
+\frac{T_{\mathrm{obs}}(\mu)}{T_*a_{\mathrm J,*}/a_{\mathrm J,0}}
+=\left[\mu^2e^{4\Delta b}+(1-\mu^2)e^{-2\Delta b}\right]^{-1/2}. \tag{G8}
+\end{align*}
+
+At weak shear, the temperature contrast is \(-(3\mu^{2}-1)\Delta b\), with sky root-mean-square value \(2|\Delta b|/\sqrt{5}\). The code also evaluates the exact expression, removes the monopole and compares \(\Delta b\) with an independent shear quadrature.
+
+The emission hypersurface is identified by \(a_{\mathrm J,0}/a_{\mathrm J,*}=1101\). This is a calculation marker, without a recombination calculation. Actual freely streaming radiation carries anisotropic stress that could backreact on the geometry, this backreaction is absent from the test-photon experiment. No observed temperature or polarization map is fitted. Bianchi data analyses use precisely this information and other perturbation modes [24], their bounds are not transferred without recalculation.
+
+
+% table-19
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Initial, present and future shear fractions. RMS test-photon anisotropy.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$d$ & $\Omega_{\Sigma,i}$ & $\Omega_{\Sigma,0}$ & $\Omega_\Sigma\ (\aE=e^3)$ & $\mathrm{RMS}$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0$ \\
+$1\times10^{-14}$ & $1.11107442\times10^{-8}$ & $9.99999995\times10^{-29}$ & $2.16703386\times10^{-36}$ & $3.65518458\times10^{-10}$ \\
+$1\times10^{-12}$ & $0.000111095099$ & $9.99999995\times10^{-25}$ & $2.16703386\times10^{-32}$ & $3.6551846\times10^{-8}$ \\
+$1\times10^{-10}$ & $0.526307558$ & $9.99999995\times10^{-21}$ & $2.16703386\times10^{-28}$ & $3.65518671\times10^{-6}$ \\
+$-1\times10^{-10}$ & $0.526307558$ & $9.99999995\times10^{-21}$ & $2.16703386\times10^{-28}$ & $3.65518244\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Illustrative RMS budget\(=1\times10^{-5}\): \(d=2.735835583\times10^{-10}\), initial \(\Omega_{\Sigma}=0.892659703\). Initial \(\Omega_{\Sigma}\) budget\(=0.01\) at \(a_{\mathrm E}=1\times10^{-8}\): \(d=9.534783289\times10^{-12}\). These budgets are neither Planck limits nor nucleosynthesis constraints. Maximum relative total-continuity residual across the five geometries: \(1.54\times10^{-15}\). Absolute \(b\) difference in the anisotropic GR limit, ODE versus independent quadrature: \(1.08\times10^{-14}\). Absolute field difference in the zero-shear limit: \(3.05\times10^{-16}\).
+
+The displayed budgets are illustrative chosen criteria, with no confidence-level interpretation. Weak test-photon anisotropy can coexist with an initial shear fraction near unity at the start of integration. An earlier isotropic radiation history therefore cannot be assumed merely from a small late-time signal. A nucleosynthesis constraint would require evolution back to the relevant epoch with the appropriate species and thermal history.
+
+\subsection*{5.4 Implications for the isotropy objective}
+\addcontentsline{toc}{subsection}{5.4 Implications for the isotropy objective}
+We now have an evolution that reduces homogeneous geometric anisotropy without requiring it to vanish initially. This goes beyond simply choosing an FLRW metric. However, an assumption of already isotropic emission, a correct thermal history and control of inhomogeneities remain necessary. The calculation does not derive these conditions from deeper global curvature or from radiality alone.
+
+P6 therefore remains partly open: identifying the well with a continually increasing comoving \(U\) is incompatible with our decelerating phase, the resulting isotropization dynamics belongs to a distinct mechanism limited to the stated assumptions. These limitations must not be suppressed to call the model complete.
+
+\section*{6. UNIVERSAL DILATION, MASS AND TEMPORALITY}
+\addcontentsline{toc}{section}{6. UNIVERSAL DILATION, MASS AND TEMPORALITY}
+Introduce two metrics related by a positive factor:
+
+
+% display-20
+\begin{align*}
+g^{\mathrm J}_{\mu\nu}=C(\phi)^2g^{\mathrm E}_{\mu\nu},\qquad
+C=\exp\left(\frac{\beta\phi}{M}\right). \tag{9}
+\end{align*}
+
+Matter couples universally to \(g_{\mathrm J}\). Material standards are constant in this frame, called the Jordan frame, the Einstein frame is useful for writing a canonical kinetic term.
+
+For a particle of constant material mass \(m_{\mathrm J}\):
+
+
+% display-21
+\begin{align*}
+S_p&=-m_{\mathrm J}\int ds_{\mathrm J}=-\int m_{\mathrm E}(\phi)\,ds_{\mathrm E},\\
+m_{\mathrm E}&=C m_{\mathrm J},\qquad\ell_{\mathrm{at,E}}\propto C^{-1}. \tag{10}
+\end{align*}
+
+The swelling factor in Einstein units may therefore be defined as \(s=C^{-1}\). \(\beta\) is a constant universal coupling in this benchmark, this does not mean that \(ds/dt\) or \(d\ln(s)/dt\) is constant.
+
+Changing the frame of a given model creates no observable effect. Quantities to compare are dimensionless, for example \(\ell_{\mathrm{object}}/\ell_{\mathrm{at}}, G_{\mathrm{cav}} m_{\mathrm J}^{2}/(\hbar c),\) a spectroscopic redshift or an area ratio to the Planck area. This follows Dicke's formulation and the work of Catena et al. [2,3].
+
+The measured redshift is:
+
+
+% display-22
+\begin{align*}
+1+z=\frac{a_{\mathrm J,o}}{a_{\mathrm J,e}}
+=\frac{C_o a_{\mathrm E,o}}{C_e a_{\mathrm E,e}}. \tag{11}
+\end{align*}
+
+An Einstein-frame description must include the evolution of atomic frequencies. Subsequently adding another swelling factor to the Jordan redshift would count the same effect twice.
+
+“Temporality due to mass” has a precise meaning for a matter phase: \(d\theta=-m c^{2} d \tau/\hbar\). Mass multiplies the action and phase. However, for a given trajectory in a universal metric, \(d \tau\) is independent of test-body mass. In \(S_{p}\), the constant factor \(m_{\mathrm J}\) cancels from the geodesic equations. A law assigning different geometric proper times to different masses following the same trajectory would require new physics and an equivalence-principle test [4]. The Compton phase alone does not derive a gravitational equation.
+
+\section*{7. OBSTRUCTION TO GRAVITY FROM A CONFORMAL SCALAR ALONE}
+\addcontentsline{toc}{section}{7. OBSTRUCTION TO GRAVITY FROM A CONFORMAL SCALAR ALONE}
+Suppose all gravity from an isolated source with asymptotically Minkowskian conditions is described by \(g_{\mathrm J}=C(x)^{2} \eta\). For null \(k\):
+
+
+% display-23
+\begin{align*}
+\Gamma^\mu{}_{ab}k^ak^b=2\bigl(k^a\partial_a\ln C\bigr)k^\mu. \tag{12}
+\end{align*}
+
+The term is parallel to \(k\) and can be removed by reparametrization. The unparametrized light trajectories are therefore those of Minkowski spacetime. A conformal factor alone does not reproduce observed solar light deflection.
+
+At first order, \(g_{\mathrm J}=(1+2\delta \ln C)\eta\) gives, with \(ds^{2}=-(1+2\Phi)dt^{2}+(1-2\Psi)dx^{2}\):
+
+
+% display-24
+\begin{align*}
+\Phi=\delta\ln C,\qquad\Psi=-\delta\ln C,\qquad\Phi+\Psi=0. \tag{13}
+\end{align*}
+
+The potential responsible for local deflection vanishes. This conclusion is restricted to the conformal ansatz on a flat background for local gravity, it does not claim that every conformal spacetime or every beam-focusing effect is absent. An FLRW metric can, in particular, exhibit Ricci focusing.
+
+This restriction is confronted with deflection and time-delay measurements, notably Cassini [5]. Failure of this ansatz does not refute every possible conception of gravity emerging from dilation, it requires the completion to possess additional geometric structure and account for the observed tensor sector as well.
+
+\section*{8. COVARIANT ACTION OF THE BENCHMARK}
+\addcontentsline{toc}{section}{8. COVARIANT ACTION OF THE BENCHMARK}
+To obtain checkable equations, explicitly define:
+
+
+% display-25
+\begin{align*}
+S&=\int d^4x\sqrt{-g_{\mathrm E}}\left[\frac{M^2R_{\mathrm E}}2
+-\frac{(\partial\phi)^2}2-V_0\right]\\
+&\quad+S_m\bigl[C(\phi)^2g_{\mathrm E},\psi_m\bigr],\qquad V_0>0. \tag{14}
+\end{align*}
+
+This is a standard scalar–tensor theory, related to coupled-quintessence constructions [6]. The constant potential is a control choice fixed before the BAO fit. It is not obtained by reconstructing \(H(z)\). Its height, the densities and \(\beta\) are declared parameters, the smallness of \(V_0\) is unexplained.
+
+The term \(M^{2} R_{\mathrm E}/2\) postulates tensor gravity. Consequently, (14) cannot demonstrate its emergence from \(s\). Likewise, acceleration in this benchmark arises mainly from \(V_0\), not from a pull exerted by an outer surface.
+
+The Einstein metric is not restricted to be conformal to Minkowski spacetime, (13) therefore does not apply to its full gravitational solution. The tensor has the Einstein kinetic term with the correct sign, and the scalar has positive kinetic energy. With \(C>0\), the frame transformation is regular throughout the integrated domain. Tensor and light characteristics coincide \((c_{T}=c)\), which is relevant to GW170817/GRB170817\(A\) [7]. This is not a complete test of additional polarizations or binary systems.
+
+The calculation contains universally coupled dust, including the cold component required by the reference background, and perfect radiation. Massive neutrinos, atomic recombination physics and nuclear processes are not simulated. The model does not claim to eliminate dark matter.
+
+\section*{9. BACKGROUND EQUATIONS AND CONSERVATION}
+\addcontentsline{toc}{section}{9. BACKGROUND EQUATIONS AND CONSERVATION}
+In the Einstein frame, with \(k=0, \alpha=\beta/M\), and \(\rho_{m}\) and \(\rho_{r}\) its densities:
+
+
+% display-26
+\begin{align*}
+3M^2\HE^2&=\rho_m+\rho_r+\frac{\dot\phi^2}{2}+V_0, \tag{15}\\
+\dot H_{\mathrm E}&=-\frac{\rho_m+4\rho_r/3+\dot\phi^2}{2M^2}, \tag{16}\\
+\ddot\phi+3\HE\dot\phi&=-\alpha\rho_m, \tag{17}\\
+\dot\rho_m+3\HE\rho_m&=\alpha\dot\phi\rho_m, \tag{18}\\
+\dot\rho_r+4\HE\rho_r&=0. \tag{19}
+\end{align*}
+
+The exchange terms in (17)–(18) cancel in total continuity. Using a varying mass in (10) together with Einstein-frame dust diluted exactly as \(a_{\mathrm E}^{-3}\) would violate this conservation.
+
+The exact physical transformation is:
+
+
+% display-27
+\begin{align*}
+dt_{\mathrm J}&=C\,dt_{\mathrm E},\qquad\aJ=C\aE,\\
+\HJ&=\frac{\HE+\alpha\dot\phi}{C}. \tag{20}
+\end{align*}
+
+If \(b=d\ln C/dt_{\mathrm E}\), then:
+
+
+% display-28
+\begin{align*}
+A_{\mathrm J}=\frac{A_{\mathrm E}+\dot b+\HE b}{C^2}. \tag{21}
+\end{align*}
+
+Identity (21) is checked symbolically in the program. Acceleration is not frame invariant, the frame of the standards must be specified.
+
+For \(N=\ln a_{\mathrm E}, y=\phi/M, x=dy/dN\) and a scale \(H_{*}\):
+
+
+% display-29
+\begin{align*}
+m&=\mu_m e^{-3N+\beta y},\qquad r=\mu_r e^{-4N},\qquad
+v_0=\frac{V_0}{3M^2H_*^2},\\
+E^2&=\left(\frac{\HE}{H_*}\right)^2=\frac{m+r+v_0}{1-x^2/6}, \tag{22}\\
+h&=\frac{\HE'}{\HE}=-\frac{3m+4r}{2E^2}-\frac{x^2}{2},\\
+y'&=x,\qquad x'=-(3+h)x-\frac{3\beta m}{E^2}. \tag{23}
+\end{align*}
+
+Here prime\(=d/dN\), distinct from the radial prime in (3).
+
+Initial conditions are \(a_{\mathrm E,i}=10^{-8}\) and \(x_{i}=0\). Shooting on \(y_{i}\) imposes \(y(0)=0\), hence \(C_{0}=1\). We fix \(\mu_{r}=9\times 10^{-5}\) and \(v_0=1-\mu_{m}-\mu_{r}\). For nonzero \(\beta\), these \(\mu\) are not exactly the \(\Omega\) parameters inferred from \(H_{\mathrm J0}\):
+
+
+% display-30
+\begin{align*}
+\Omega_{m,\mathrm J}(F_0)=\frac{\mu_m}{(H_{\mathrm J0}/H_*)^2},\qquad F_0=M^2. \tag{24}
+\end{align*}
+
+A definition using \(G_{\mathrm{cav}}\) adds its calibration factor. The program preserves these distinctions. The value \(H_{\mathrm J0}=67.4\) \(\mathrm{km\,s^{-1}\,Mpc^{-1}}\), used only to convert \(\dot{G}/G\) to yr\(^{-1}\), is not a measurement inferred from the BAO in this test.
+
+\section*{10. LOCAL GRAVITY AND THE LIMIT ON THE SCALAR EFFECT}
+\addcontentsline{toc}{section}{10. LOCAL GRAVITY AND THE LIMIT ON THE SCALAR EFFECT}
+In the weak-field, unscreened, long-range scalar regime of (14):
+
+
+% display-31
+\begin{align*}
+G_{\mathrm{cav}}&=G_*C_0^2(1+2\beta^2),\\
+\gamma_{\mathrm{PPN}}-1&=-\frac{4\beta^2}{1+2\beta^2},\qquad
+\frac{F_{\mathrm{scalar}}}{F_{\mathrm{tensor}}}=2\beta^2. \tag{25}
+\end{align*}
+
+Normalization matters. In the Jordan frame:
+
+
+% display-32
+\begin{align*}
+S_{\mathrm J}&=\int\sqrt{-g_{\mathrm J}}\left[\frac{M^2C^{-2}R_{\mathrm J}}2
+-\frac{(1-6\beta^2)C^{-2}(\partial\phi)^2}{2}-V_0C^{-4}\right]\\
+&\quad+S_m[g_{\mathrm J}]. \tag{26}
+\end{align*}
+
+With \(\Psi=C^{-2}\), the constant Brans–Dicke parameter is \(\omega=1/(4 \beta^{2})-3/2\), (25) follows from \(\gamma=(\omega+1)/(\omega+2)\). General formulas and the role of the scalar range are discussed by Hohmann et al. [8]. The local approximation neglects cosmological-curvature corrections of order \(H^{2}r^{2}\), negligible at solar-system scales.
+
+Cassini measures \(\gamma-1=(2.1\pm 2.3)\times 10^{-5}\) [5]. Using the central Gaussian interval of \(\pm 2\) standard deviations and the negative prediction (25), impose:
+
+
+% display-33
+\begin{align*}
+\frac{4\beta^2}{1+2\beta^2}&\leq2.5\times10^{-5},\\
+\lvert\beta\rvert&\lesssim0.00250002,\qquad
+\frac{F_{\mathrm{scalar}}}{F_{\mathrm{tensor}}}\lesssim1.25002\times10^{-5}. \tag{27}
+\end{align*}
+
+This bound does not address a massive scalar, screening or nonuniversal charges absent from (14). It shows that, in THIS benchmark, local attraction cannot be dominated by the dilation scalar alone. It does not prove a universal impossibility of emergent gravity.
+
+For constant \(\beta\) and the same local/cosmological background, \(\dot{G_{\mathrm{cav}}}/G_{\mathrm{cav}}=2 d\ln C/dt_{\mathrm J}\). The program reports this drift, environmental effects and complete ephemeris inference are not calculated. Universal metric coupling ensures the weak equivalence principle for classical test bodies, it does not completely validate quantum corrections or gravitational self-energy.
+
+\section*{11. ORIGIN, BOUNCE AND HORIZONS}
+\addcontentsline{toc}{section}{11. ORIGIN, BOUNCE AND HORIZONS}
+A white fountain requires a causal geometry and matching conditions, an image of radial ejection is not such a construction. A bounce requires, at minimum, a regular metric, \(a_{\mathrm{min}}>0, H=0\) and \(\dot{H}>0\), followed by controlled perturbations and a viable thermal history.
+
+In spatially flat FLRW with Einstein gravity and content satisfying \(\rho+p\geq 0, \dot{H}=-(\rho+p)/(2M^{2})\leq 0\) forbids such a bounce. This conditional result is checked algebraically in Lean. It does not automatically apply to a nonminimally coupled Jordan frame or a spatially closed geometry. Our numerical branch has no bounce within its domain, no property before \(a_{\mathrm E}=10^{-8}\) is demonstrated.
+
+For \(k=+1\), an Einstein-frame bounce can instead satisfy:
+
+
+% display-34
+\begin{align*}
+\dot H=\frac{V-\dot\phi^2-\rho_m/2-\rho_r}{3M^2}. \tag{28}
+\end{align*}
+
+A sufficiently high potential locally permits a regular bounce. However, \(a V_0\) corresponding only to late acceleration cannot by itself produce a hot nucleosynthesis phase through this mechanism: bounce inequalities limit the densities. A primordial completion must address the potential, transition and reheating. Quantum bounce models also have their own perturbation assumptions and ambiguities [9]. None can be imported as a result of the present calculation.
+
+A possible event horizon has distance \(R_{\mathrm{eh}}(t)=\aJ(t)\int_t^\infty\frac{c\,dt_{\mathrm J}^\prime}{\aJ(t_{\mathrm J}^\prime)}\). Its existence depends on the entire future evolution. A regular de Sitter horizon is neither a curvature singularity nor an attractive material surface. A model with approximately constant \(H\) may have such a horizon, this does not derive the dynamics from it. P5 remains a possible aspect of completion, not a fictitious source added to the equations.
+
+\subsection*{11.1 A stronger bounce obstruction in the action under study}
+\addcontentsline{toc}{subsection}{11.1 A stronger bounce obstruction in the action under study}
+Effective closure (35) permits a check that also concerns the material frame. Since \(f\geq 1, |f_{q}|\leq \epsilon\) and \(L_{q}\geq \zeta/f\), its coupling satisfies, for every regular \(q_{g}\):
+
+
+% display-35
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{f_q^2}{4f^2L_q}\leq\frac{\epsilon^2}{4\zeta}.
+\end{align*}
+
+The positive content of the flat constraint, with or without Bianchi I shear, imposes \(x^{2}<6\) on the canonical scalar. Thus:
+
+
+% display-36
+\begin{align*}
+\lvert B_N\rvert=\lvert\beta_{\mathrm{eff}}x\rvert
+<\epsilon\sqrt{\frac{3}{2\zeta}}. \tag{B1}
+\end{align*}
+
+For \(\epsilon=0.1\) and \(\zeta=1\), this bound is approximately 0.12247449, strictly below unity. Thus \(1+B_{N}\) remains positive, and \(H_{\mathrm J}=H_{\mathrm E}(1+B_{N})/C\) has the sign of \(H_{\mathrm E}\). The constant positive Einstein potential excludes \(H_{\mathrm E}=0\) in the flat constraint. Hence a homogeneous expanding branch cannot undergo a regular material-frame bounce in this action with these parameters, even with different initial conditions. The code checks the global coupling bound, the sign argument rests on the inequalities given here.
+
+This conditional exclusion concerns the homogeneous flat bounce in the classical two-derivative sector. It does not extend to a spatially closed phase, a different primordial action or an inhomogeneous white-fountain region. These require their own constructions. The initial time of our integrations is not a regular event at the origin of the Universe. P1/P2 are therefore not realized by simply extrapolating the action already tested.
+
+\subsection*{11.2 Declared primordial extension of the action}
+\addcontentsline{toc}{subsection}{11.2 Declared primordial extension of the action}
+To construct a primordial phase rather than extend the late-time potential beyond its role, add a material inflaton I. Its action is defined in the same material frame as the other species:
+
+
+% display-37
+\begin{align*}
+S_I&=-\int\sqrt{-g_{\mathrm J}}\left[\frac{(\partial I)^2}{2}+W(I)\right],\\
+W(I)&=\frac34 m^2F_I^2\left[1-\exp\left(-\sqrt{\frac23}\frac{I}{F_I}\right)\right]^2. \tag{P1}
+\end{align*}
+
+\(F_{I}\) is a constant material scale. The numerical choice \(F_{I}=M\) fixes a ratio at the minimum of \(C\), it does not make the material Planck mass constant when \(C\) varies. The potential has the usual Starobinsky plateau form, also used in curvature-bounce studies [25]. We do not postulate a new fundamental \(R^{2}\) gravitational action here. The height \(m\) and initial conditions are new declared parameters, without fitting a primordial spectrum in this work.
+
+Universal coupling is preserved: in the Einstein frame the inflaton has kinetic coefficient \(C^{2}\) and potential \(C^{4} W\). All its fixed material scales transform with the same \(C\). We use \(C(q_{g})=\sqrt{f(0)/f(q_{g})}\), normalized at the coupling minimum, and retain \(\epsilon=0.1, \zeta=1\) and \(J_{\sigma}=0\). The inflaton is not derived from swelling. Adding it extends the effective action of (35), it is not a consequence of the earlier BAO calculations.
+
+Radiative content must also be produced. We add a phenomenological transfer with \(\Gamma_{\mathrm{J}}(I)\geq 0\), fixed before integration:
+
+
+% display-38
+\begin{align*}
+\frac{\Gamma_{\mathrm J}}m=
+\begin{cases}
+0,&I/M\geq0.3,\\
+0.01\exp\left[-\left(\dfrac{0.05}{0.3-I/M}\right)^2\right],&I/M<0.3.
+\end{cases} \tag{P2}
+\end{align*}
+
+The function and its derivatives vanish at the threshold on the inactive side. It is exactly zero in a neighborhood of the primordial conditions studied. This permits a regular origin without a pre-existing radiation bath and avoids applying decay friction on the inflationary plateau. The threshold and rate are effective postulates, no microscopic calculation is attributed to them.
+
+A relativistic fluid with pressure \(\rho_{r}/3\) describes the transferred energy. Its temperature can be inferred only by subsequently assuming thermalization. Quantum production, preheating and thermalization mechanisms may modify this approximation [26]. None of these processes is simulated by the choice (P2) alone.
+
+\subsection*{11.3 Primordial equations and conservation}
+\addcontentsline{toc}{subsection}{11.3 Primordial equations and conservation}
+In this section dots denote \(d/dt_{\mathrm E}, q=q_{g}, L=L_{q}\) and \(b=d\ln C/dq\). Set
+
+
+% display-39
+\begin{align*}
+K_q&=\frac{M^2L\dot q^2}{2},\qquad K_I=\frac{C^2\dot I^2}{2},\qquad V_I=C^4W,\\
+\rho&=V_0+K_q+K_I+V_I+\rho_r,\\
+p&=-V_0+K_q+K_I-V_I+\frac{\rho_r}{3}.
+\end{align*}
+
+For an FLRW geometry with curvature \(k=+1\) or -1:
+
+
+% display-40
+\begin{align*}
+\HE^2+\frac{k}{\aE^2}&=\frac{\rho}{3M^2},\\
+\frac{\ddot\aE}{\aE}&=\frac{V_0+V_I-M^2L\dot q^2-C^2\dot I^2-\rho_r}{3M^2},\\
+\ddot q+3\HE\dot q+\frac{L_{q,q}}{2L}\dot q^2
+&=-\frac{b[-C^2\dot I^2+4V_I]}{M^2L},\\
+\ddot I+(3\HE+2b\dot q+C\Gamma_{\mathrm J})\dot I+C^2W_I&=0,\\
+\dot\rho_r+4\HE\rho_r&=C^3\Gamma_{\mathrm J}\dot I^2. \tag{P3}
+\end{align*}
+
+The factors \(C\) in the decay rate and \(C^{3}\) in the radiation source follow from \(dt_{\mathrm J}=C dt_{\mathrm E}\) and \(\rho_{r,\mathrm{E}}=C^{4} \rho_{r,\mathrm{J}}\). The transfer has a covariant material-frame interpretation through a dissipative scalar equation involving the fluid four-velocity and an opposite energy-momentum transfer to radiation. In the homogeneous background it reduces exactly to (P3). A quantum theory of transfer fluctuations would also require the material sector and its correlations, it is not specified here.
+
+Writing \(T_{I}=\rho_{I}-3p_{I}=-2K_{I}+4V_{I}\), the energy exchanges are:
+
+
+% display-41
+\begin{align*}
+\dot K_q+6\HE K_q&=-b\dot q\,T_I,\\
+\dot\rho_I+3\HE(\rho_I+p_I)&=b\dot q\,T_I-C^3\Gamma_{\mathrm J}\dot I^2.
+\end{align*}
+
+Adding the radiation equation gives \(\dot{\rho}+3H_{\mathrm E}(\rho+p)=0\). This identity is checked symbolically. In numerical variables \(\tau=m t_{\mathrm E}, A=m a_{\mathrm E}, P=dA/d\tau\), the program evolves \(A\) and P separately. The constraint \(P^{2}+k-A^{2} \rho/(3m^{2} M^{2})=0\) has exactly zero derivative under these equations, it is monitored without projection at each step.
+
+\subsection*{11.4 Closed branch: local bounce and evolution to radiation}
+\addcontentsline{toc}{subsection}{11.4 Closed branch: local bounce and evolution to radiation}
+For \(k=+1\), choose zero scalar velocities, \(\rho_{r}=0, q=q_{b}\) and \(I=I_{b}\) on the plateau at \(t_{\mathrm E}=0\). Then
+
+
+% display-42
+\begin{align*}
+\rho_b&=V_0+C_b^4W_b,\\
+a_{\mathrm E,b}&=\sqrt{\frac{3M^2}{\rho_b}},\qquad H_{\mathrm E,b}=0,\\
+\dot H_{\mathrm E,b}&=\frac{\rho_b}{3M^2}>0. \tag{P4}
+\end{align*}
+
+This Einstein-frame bounce does not evade (B1): spatial curvature is positive and the primordial potential energy is new. The material metric must still be checked. At the same instant \(\dot{q}=0\), hence \(H_{\mathrm J,b}=0\), and
+
+
+% display-43
+\begin{align*}
+\dot H_{\mathrm J,b}=\frac{1}{C_b^2}
+\left[\frac{\rho_b}{3M^2}-\frac{4\beta_b^2C_b^4W_b}{M^2}\right]. \tag{P5}
+\end{align*}
+
+This quantity is positive in the calculated cases. The program checks material contraction at \(\tau=-1\) and expansion at \(\tau=+1\), with nonnegative densities in this neighborhood. \(H_{\mathrm J}\) has a simple zero. Regularity of the equations around \(a_{\mathrm E,b}>0\) implies persistence of such a zero under small homogeneous changes satisfying the constraint. This checks neither inhomogeneous perturbations nor the entire contracting past.
+
+The spatial sections of this branch are \(S^{3}\) with nonzero size at the bounce. Comoving geodesics therefore do not converge to a single event on this slice. This realization of P1 must be distinguished from the literal “single point” version of P2. The code extends only a regular neighborhood before the bounce and then the full simulated expansion phase, it does not construct a complete contracting history from an asymptotic past.
+
+\subsection*{11.5 Open branch: regular vertex of the congruence}
+\addcontentsline{toc}{subsection}{11.5 Open branch: regular vertex of the congruence}
+For \(k=-1,\) a vertex of the comoving congruence with finite curvatures can instead be imposed. The Friedmann equation requires \(\dot{a_{\mathrm E}}\to 1\) as \(a_{\mathrm E}\to 0\) with finite energy, in units \(c=1\). For finite \(q_b,I_b\) and \(\Gamma_{\mathrm{J}}\) zero near these data, a regular solution begins with:
+
+
+% display-44
+\begin{align*}
+\aE&=t_{\mathrm E}+\frac{\rho_b t_{\mathrm E}^3}{18M^2}+O(t_{\mathrm E}^5),\\
+I&=I_b-\frac{C_b^2W_{I,b}t_{\mathrm E}^2}{8}+O(t_{\mathrm E}^4),\\
+q&=q_b-\frac{b_bC_b^4W_b t_{\mathrm E}^2}{2M^2L_b}+O(t_{\mathrm E}^4),\qquad\rho_r=0. \tag{P6}
+\end{align*}
+
+A nonzero conserved radiation constant must not be added: it would give \(\rho_{r}\) proportional to \(a_{\mathrm E}^{-4}\) and destroy regularity. Radiation is produced later by the source in (P3).
+
+The open metric is \(-dt_{\mathrm E}^{2}+a_{\mathrm E}^{2}[d\chi^{2}+\sinh^{2}(\chi)d\Omega^{2}]\). Introduce locally \(T=t_{\mathrm E} \cosh \chi\) and \(R_{M}=t_{\mathrm E} \sinh \chi\). With \(s=T^{2}-R_{M}^{2}=t_{\mathrm E}^{2}\) and \(F(s)=a_{\mathrm E}^{2}/t_{\mathrm E}^{2}\), one has \(F(s)=1+O(s)\). The metric becomes
+
+
+% display-45
+\begin{align*}
+g_{\mathrm E}=F(s)\eta+\frac{F(s)-1}{s}(T\,dT-R_M\,dR_M)^2. \tag{P7}
+\end{align*}
+
+The coefficients are regular at the vertex for even field series and an odd \(a_{\mathrm E}\) series. The scalars are also regular functions of \(s\). The factor \(C\) is finite, positive and regular, so \(g_{\mathrm J}\) is regular too. Here \(H_{\mathrm E}\sim 1/t_{\mathrm E}\) diverges because of the congruence, without curvature divergence. For example:
+
+
+% display-46
+\begin{align*}
+R_{\mathrm E}(0)=\frac{4\rho_b}{M^2},\qquad
+\mathrm{Riemann}_{\mathrm E}^{\,2}(0)=\frac{8\rho_b^2}{3M^4}. \tag{P8}
+\end{align*}
+
+The material transformation preserves finite invariants, the program also reports \(R_{\mathrm{J}}(0)\).
+
+Each geodesic at fixed \(\chi\) reaches the same vertex as \(t_{\mathrm E}\) tends to zero. The areal radius is \(a_{\mathrm E} \sinh \chi\) and comoving radial separations grow as \(a_{\mathrm E} \chi\), their derivatives may exceed \(c\) without changing local light cones. This limit does not uniformly contract the entire noncompact hyperbolic section to one point: simultaneous limits \(\chi\to \infty, t_{\mathrm E}\to 0\) can reach other points of the bounding null cone. The common origin concerns fixed\(-\chi\) geodesics. The vertex is a focus of the congruence, which does not extend through the event as a single regular velocity field. The metric itself admits a local extension. This construction therefore does not imply that spacetime cannot exist before or outside this domain.
+
+Open continuations appear, in particular, in bubble-inflation models [27,28]. Our potential (P1) has no false-vacuum minimum at finite I and constructs no nucleation instanton. Regular data are imposed, their physical selection, a parent region and a possible white fountain remain to be constructed. This branch establishes a classical possibility of a regular vertex with subsequent evolution, not demonstrated quantum creation of the Universe.
+
+\subsection*{11.6 Primordial results actually integrated}
+\addcontentsline{toc}{subsection}{11.6 Primordial results actually integrated}
+Experiments use \(q_{b}=0.01, I_{b}/M=5.6\) or 5.8, the same coupling parameters and transfer function (P2), for both signs of \(k\). The simulation stops when \(\rho_{I}/\rho_{r}=10^{-8}\). This marks near-extinction of the homogeneous field, the equivalent temperature then is not the conventional temperature at the onset of radiation domination.
+
+To avoid counting the initial Milne-like unfolding alone as inflation, we report \(a_{\mathrm E} e-\)folds between \(|\Omega_{k,\mathrm{E}}|=0.01\) and the first end of acceleration. In the closed branch this convention also avoids taking a logarithm of \(H_{\mathrm E}\), which vanishes at the bounce. Start and end are located by events in the dynamical system.
+
+
+% table-47
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize $N_{0.01}$: e-folds after $|\Omega_{k,\mathrm E}|=0.01$. Curvature at inflation end and conditional present curvature.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$k$ & $I_b/M$ & $N_{0.01}$ & $\log_{10}|\Omega_{k,\mathrm E,end}|$ & $\log_{10}|q_{g,\mathrm{final}}|$ & $\log_{10}|\Omega_{k,0}|$ \\
+\midrule
+$+1$ & $5.60$ & $66.372176219$ & $-59.032283934$ & $-16.818146984$ & $-7.052907218$ \\
+$-1$ & $5.60$ & $67.568283469$ & $-60.062364421$ & $-16.738879012$ & $-8.082987705$ \\
+$+1$ & $5.80$ & $79.178833811$ & $-70.154522965$ & $-19.461636606$ & $-18.175146249$ \\
+$-1$ & $5.80$ & $80.375958709$ & $-71.185532790$ & $-19.382613911$ & $-19.206156074$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+The sign of \(\Omega_{k,0}\) is \(-k\). Thermal calibrations are declared in (P9).
+
+
+% table-48
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize First-order Hubble estimates. Number of e-folds from pivot to end.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$k$ & $I_b/M$ & $N_{\mathrm{pivot,end}}$ & $n_s$ & $r$ & $A_s$ \\
+\midrule
+$+1$ & $5.60$ & $55.164025295$ & $0.964548931$ & $0.00362214015$ & $1.36278633\times10^{-9}$ \\
+$-1$ & $5.60$ & $55.164025295$ & $0.964548965$ & $0.00362214024$ & $1.3627863\times10^{-9}$ \\
+$+1$ & $5.80$ & $55.164025295$ & $0.964548911$ & $0.00362214004$ & $1.36278637\times10^{-9}$ \\
+$-1$ & $5.80$ & $55.164025295$ & $0.964548911$ & $0.00362214004$ & $1.36278637\times10^{-9}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+The second table is a conditional approximately single-field estimate, not a calculated primordial spectrum. Maximum normalized Friedmann residual: \(8.49\times10^{-11}\). Maximum local relative total-continuity residual: \(2.86\times10^{-16}\). Change in \(\ln a_{\mathrm E}\) at the end of inflation under closed-branch refinement: \(2.7\times10^{-13}\). Change in \(\ln a_{\mathrm E}\) when the open-branch starting time is divided by ten: \(3.55\times10^{-13}\). Material-ruler factor relative to \(M\), from origin to end: 1.0000045453340. All four radiation densities remain nonnegative on the checked grids.
+
+The displayed late-curvature estimate is conditional on adiabatic thermal continuation after this experiment. It uses declared, unfitted calibrations: \(m/M=10^{-5}, H_0/M=5.9\times 10^{-61}, T_0/M=9.65\times 10^{-32}, g_{r}=g_{s,R}=100\) and \(g_{s,0}=4\). With \(A_R=ma_{\mathrm E,R}\) and a thermalized bath at time \(R\),
+
+
+% display-49
+\begin{align*}
+\frac{T_R}{M}&=\sqrt{\frac mM}
+\left[\frac{30\rho_{r,R}}{\pi^2g_r m^2M^2}\right]^{1/4}\frac1{C_R},\\
+\Omega_{k,0}&=-\frac{k m^2}{C_R^2A_R^2H_0^2}
+\left(\frac{T_0}{T_R}\right)^2\left(\frac{g_{s,0}}{g_{s,R}}\right)^{2/3}. \tag{P9}
+\end{align*}
+
+Species production, abundances, entropy and continuation to late observations are not integrated. These values are therefore neither a fit of \(\Omega_{k,0}\) to data nor validation of nucleosynthesis. They demonstrate the ability of these branches to dilute curvature under the stated assumptions.
+
+The field \(q_{g}\) is strongly attracted toward its minimum during this inflation. Its exit value is not the value postulated at the start of the late-time benchmark in 13.7. Its BAO and PPN results therefore cannot be presented as a joint analysis of the primordial branch. A late-time limit close to GR is a possibility requiring matching, with the correct densities and species. The reported dilation factors concern material rulers relative to \(M\), not growth relative to other local atomic rulers.
+
+\subsection*{11.7 Pivot scale and conditional primordial estimate}
+\addcontentsline{toc}{subsection}{11.7 Pivot scale and conditional primordial estimate}
+The total duration of inflation must not be confused with the duration between exit of an observable scale and the end. With the same thermal continuation as (P9), declare \(k_{\mathrm{pivot}}/(a_{\mathrm J,0}H_0)=220\). For sections normalized to \(k=+1\) or -1, the dimensionless comoving frequency is therefore \(\nu=220/\sqrt{|\Omega_{k,0}|}\). The code finds the first Einstein-frame exit \(\nu=a_{\mathrm E} H_{\mathrm E}=P\) during inflation. At these frequencies, far above the curvature scale, the distinction between \(\nu\) and exact spatial eigenvalues is negligible for this estimate. All four cases give \(N_{\mathrm{pivot,end}}\) near 55.164 despite their different total durations.
+
+At this crossing, \(\beta\) is below \(1.1\times 10^{-6}, |\Omega_{k,\mathrm{E}}|\) below \(2\times 10^{-12}\) and \(\Gamma_{\mathrm{J}}=0\). Under the additional assumption of an adiabatic state close to the usual vacuum, without significant subsequent isocurvature transfer, we evaluate the leading approximately single-field formulas [29]:
+
+
+% display-50
+\begin{align*}
+\epsilon_1&=-\frac{\dot H_{\mathrm E}}{\HE^2},\qquad
+\epsilon_2=\frac{\dot\epsilon_1}{\HE\epsilon_1},\\
+n_s&\simeq1-2\epsilon_1-\epsilon_2,\qquad r\simeq16\epsilon_1,\\
+A_s&\simeq\frac{\HE^2}{8\pi^2M^2\epsilon_1}. \tag{P10}
+\end{align*}
+
+Derivatives are evaluated using (P3), without finite differences. Applying these single-field formulas does not solve the coupled modes of our theory. The program also retains an estimate from potential derivatives in the \(C=1\) limit, its \(n_{s}\) near 0.964134 differs by about 0.000415 from the Hubble estimate 0.964549. This difference recalls the approximation order without bounding every multifield or reheating correction. The choice \(m/M=10^{-5}\) was not calibrated to an observed primordial amplitude.
+
+An exploratory comparison must account for newer data. The ACT DR6 analysis combined with Planck, lensing and DESI DR1 reports \(n_{s}=0.974\pm 0.003\) in its \(\Lambda\mathrm{CDM}\) model [30]. Our estimate differs from its central value by about 3.2 times that marginal uncertainty. This indicative ratio is neither a likelihood for action (P1)–(P3) nor a universal exclusion of every plateau model, it signals tension requiring treatment. We therefore do not adopt this potential and these calibrations as a completion already compatible with all observations. Merely adding \(e-\)folds before pivot exit does not fix this result, as all four trajectories illustrate. Any changes to the potential or thermal history must be declared and tested.
+
+The quantum state at the origin also remains open. For the declared pivot, the closed case \(I_{b}/M=5.6\) already has an initial physical frequency of order \(3.66M\), it exceeds \(10^{6} M\) for \(I_{b}/M=5.8\). In the open branch the frequency of a fixed comoving mode diverges toward the vertex. An infrared effective-theory vacuum therefore cannot implicitly be propagated from the vertex or bounce. An adiabatic prescription on a later slice with \(H_{\mathrm E}\) well below \(k_{\mathrm{phys}}\) and \(k_{\mathrm{phys}}\) well below the cutoff must be justified, or replaced by an ultraviolet treatment. None of these prescriptions is derived here.
+
+\subsection*{11.8 Coupled-mode calculation during inflation}
+\addcontentsline{toc}{subsection}{11.8 Coupled-mode calculation during inflation}
+Estimate (P10) is supplemented by integrating linear quantum modes of the two active fields and tensor modes to the first end of inflation. This is the Einstein-frame spectrum at that time, without transfer through reheating or a CMB likelihood. We study \(k=+1, I_{b}/M=5.8\). The curved background is matched to a spatially flat background nine \(e-\)folds before pivot exit, when \(|\Omega_{k,\mathrm{E}}|\) is about \(9\times 10^{-16}\). Field values and their \(\ln a_{\mathrm E}\) derivatives are retained, \(H_{\mathrm E}\) is recalculated from the flat constraint. The remaining duration changes by about \(2.7\times 10^{-13} e-\)fold. The mode equations used remain flat equations: small background curvature at matching is not an error theorem for all curved-space states. Modes near the curvature scale and the bounce epoch are not treated by this approximation.
+
+Set \(\phi^A=(q_g,I/M)\), \(G_{AB}=\operatorname{diag}(L,C^{2}), U=(V_0+C^{4}W)/M^{2}\) and \(v^A=d\phi^A/dN\), with \(N=\ln(a_{\mathrm E}/a_{\mathrm E,pivot})\). Covariant derivatives and the Riemann tensor refer to this field metric. The variables \(Q^A\) are field fluctuations on the spatially flat slice after eliminating metric constraints. The canonical quadratic action [31] gives
+
+
+% display-51
+\begin{align*}
+D_N^2Q^A+(3-\epsilon_H)D_NQ^A
+&+\left[\left(\frac{k_{\mathrm{mode}}}{\aE\HE}\right)^2\delta^A_B
++\frac{\mathcal M^A{}_B}{\HE^2}\right]Q^B=0,\\
+\mathcal M^A{}_B&=G^{AC}\nabla_C\nabla_B U
+-R^A{}_{DEB}\dot\phi^D\dot\phi^E\\
+&\quad-\frac1{\aE^3}D_t\left[\frac{\aE^3}{\HE}\dot\phi^A\dot\phi_B\right]. \tag{P11}
+\end{align*}
+
+Here \(\epsilon_{H}=G_{AB} v^A v^B/2\) and dots denote Einstein time. The convention is \(R^A_{BCD}=\partial_{C} \Gamma^A_{DB}-\partial_{D} \Gamma^A_{CB}+\Gamma^A_{CE} \Gamma^E_{DB}-\Gamma^A_{DE}\) \(\Gamma^E_{CB}\). The final metric term is essential: this is not a calculation of two test fields on an independent geometry.
+
+For our two-dimensional metric, set \(\alpha=L_{q}/(2L)\). The nonzero connections are \(\Gamma^q_{qq}=\alpha, \Gamma^q_{II}=-b C^{2}/L\) and \(\Gamma^I_{qI}=\Gamma^I_{Iq}=b\), where I here denotes the coordinate \(I/M\). The Gaussian field-space curvature is
+
+
+% display-52
+\begin{align*}
+K_{\mathrm{field}}=-\frac{b_q+b^2-\alpha b}{L}. \tag{P12}
+\end{align*}
+
+The Riemann term in \(\mathcal M/\HE^2\) becomes \(K_{\mathrm{field}}(v^{2} \delta^A_{B}-v^A v_{B})\). At \(q_{g}=0, K_{\mathrm{field}}=-\epsilon/\zeta\). This sign alone must not be taken to imply instability of the entropy mode: the potential Hessian also contributes. For \(v^q=0\) and inflaton kinetic energy alone,
+
+
+% display-53
+\begin{align*}
+\frac{\mathcal M_{\mathrm{entropy}}}{\HE^2}
+=\frac\epsilon\zeta(12-6\epsilon_H). \tag{P13}
+\end{align*}
+
+This limit is checked against the implemented matrix. In the main case its entropy projection remains positive on the grid through the end of inflation.
+
+Each frequency is initialized on its own slice \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})=200\) with two independent oscillators in an orthonormal basis of \(G\). The prescription is the leading finite-time adiabatic vacuum, \(Q\) proportional to \(G^{-1/2}/(M a_{\mathrm E} \sqrt{2k_{\mathrm{mode}}})\) and \(D_{N} Q=(-1-i k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E}))Q\) at that instant. The basis is initially parallel transported to interpret this covariant derivative. This prescription is an additional state choice, not derived from the bounce. The initial physical frequency is about \(0.000988M\), starting at 400 gives about \(0.00198M\). An effective theory with a cutoff above these scales remains an assumption because the induced sector's ultraviolet domain is not established.
+
+The code evolves a matrix of two complex solutions for \(Q\) and \(D_{N} Q\). It then projects
+
+
+% display-54
+\begin{align*}
+\mathcal R_{\mathrm E}=\frac{v_AQ^A}{v^2},\qquad
+S=\frac{e_{s,A}Q^A}{\sqrt{v^2}}. \tag{P14}
+\end{align*}
+
+where \(e_{s}\) is a unit vector perpendicular to the motion. Powers are summed over the two independent oscillators and normalized by \(k_{\mathrm{mode}}^{3}/(2\pi^{2})\). \(S\) is a field-entropy variable, its power is not a dark-matter isocurvature fraction measured in the CMB. Two tensor polarizations are normalized by the effective Einstein action with constant coefficient \(M^{2}\).
+
+Choosing a vanishing homogeneous current alone cannot remove the \(\sigma\) mode of (35) as a quantum fluctuation. It remains a first-order spectator because its background velocity and the potential derivatives along \(\sigma\) vanish. It obeys
+
+
+% display-55
+\begin{align*}
+\delta\sigma''+\bigl[3-\epsilon_H+(\ln A_\sigma)'\bigr]\delta\sigma'
+&+\left(\frac{k_{\mathrm{mode}}}{\aE\HE}\right)^2\delta\sigma=0,\\
+A_\sigma&=A_s=6+\frac\zeta{f(q_g)}. \tag{P15}
+\end{align*}
+
+Its variance per logarithmic interval is also calculated. This coordinate variance is not a CMB observable, its second-order energy and quantum backreaction are not included. Positive kinetic terms alone do not establish an ultraviolet completion.
+
+
+% table-56
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Spectra and tensor ratio at inflation end.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\ln(k_{\mathrm{mode}}/k_{\mathrm{pivot}})$ & $P_{\mathcal R,\mathrm E}$ & $r$ & $P_S$ & $P_{\delta\sigma}$ \\
+\midrule
+$-0.05$ & $1.4008124192\times10^{-9}$ & $0.00352341632266$ & $3.37393305727\times10^{-36}$ & $8.92962150837\times10^{-14}$ \\
+$0$ & $1.39836420385\times10^{-9}$ & $0.00352950440093$ & $3.53812193398\times10^{-36}$ & $8.92941755388\times10^{-14}$ \\
+$0.05$ & $1.39591811477\times10^{-9}$ & $0.00353560830843$ & $3.71030079901\times10^{-36}$ & $8.92921324492\times10^{-14}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\(n_{s}\) from logarithmic differentiation: 0.964999778339. \(n_{s}\) with initial \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})=400\): 0.964999725219. \(n_{s}\) with derivative step halved: 0.964999784921. Relative pivot-amplitude change under ODE refinement: \(1.11\times10^{-9}\). Relative pivot-amplitude change when starting at 400: \(9.39\times10^{-6}\). Maximum relative Wronskian error for \(k_{\mathrm{mode}}/(a_{\mathrm E} H_{\mathrm E})>0.2\): \(1.5\times10^{-9}\). Relative error of the exact adiabatic mode \(Q=v\) at zero frequency: \(6.28\times10^{-15}\). Maximum relative \(P_{\mathcal R}\) change between \(N=12\) and the end of inflation: \(5.49\times10^{-11}\). These values concern the declared spatially flat limit and initial state, before reheating.
+
+The central logarithmic derivative uses \(\ln(k_{\mathrm{mode}}/k_{\mathrm{pivot}})=\pm 0.05\), the step is also halved. The initial vacuum is compared on slices 200 and 400, and the integration is refined. These variations check the declared procedures without exploring every admissible quantum state. An exact Hankel solution in inflation with \(\epsilon_{H}=0.02\) independently checks asymptotic-vacuum normalization: the finite-frequency state differs from that exact state by about \(2.36\times 10^{-5}\) in power. Another check uses the exact zero-frequency adiabatic solution \(Q^A=v^A\) on a trajectory starting at \(q_{g}=0.2\): curvature \(\mathcal R_{\mathrm E}=1\) must remain constant. This tests geometric and metric terms beyond the nearly decoupled regime of the main case.
+
+The calculated index is about 0.9650 and remains in tension with the ACT marginal combination quoted in 11.7. Corrections to the leading formulas are visible, but the tested coupling mechanism does not provide the required shift. Entropy perturbations on these large scales decay strongly before the end, \(\mathcal R_{\mathrm E}\) stays constant between \(N=12\) and the end within the reported numerical errors. This calculates neither subsequent dissipative transfer, abundances, full conversion to material observables nor the spectrum on scales near the bounce. The branch and calibrations therefore do not become an observationally validated completion after this calculation.
+
+\subsection*{11.9 Status of this extension relative to the objective}
+\addcontentsline{toc}{subsection}{11.9 Status of this extension relative to the objective}
+We constructed conservative trajectories from a local closed bounce or a regular open vertex to inflation and then a phase dominated by transferred radiation. These realizations were absent from the late-time constant-potential sector alone. They rest on explicit additional assumptions and are not merged into a single geometry: \(k=+1\) and \(k=-1\) are distinct branches.
+
+Several requirements remain essential. Selection of data on the bounce surface must be justified, curved bounce perturbations and transfer fluctuations treated, actual production and thermalization calculated, and the post-reheating spectrum and subsequent thermal history confronted with data. Calculation 11.8 replaces the leading estimate for the inflationary segment tested, it does not perform these additional steps. The cited bounce studies do not supply these results for our nonminimally coupled action.
+
+Adding the inflaton and decay sector also changes the quantum content. The one-loop cancellations of the toy spectrum in 13.1 do not demonstrate those of the enlarged complete spectrum. Ultraviolet matching remains a requirement of P7, not implicitly resolved by the primordial calculation. Inflation can produce increasing compactness and decreasing anisotropy, but the subsequent radiation phase does not restore continuously increasing comoving compactness throughout the history. The previously identified difficulty for P6 remains.
+
+\section*{12. RESTRICTED OBSERVATIONAL CHECK AND RESULTS}
+\addcontentsline{toc}{section}{12. RESTRICTED OBSERVATIONAL CHECK AND RESULTS}
+\subsection*{12.1 Data and method}
+\addcontentsline{toc}{subsection}{12.1 Data and method}
+We use the 13 DESI DR2 BAO measurements published in 2025 [10], from the official files distributed for Cobaya: the \texttt{ALL\_GCcomb} vector and \(13\times13\) covariance. Exact bytes and hashes are supplied in the data materials. The repository is pinned to commit bb0c1c9009dc76d1391300e169e8df38fd1096db.
+
+For flat physical distances:
+
+
+% display-57
+\begin{align*}
+D_H&=\frac c{\HJ(z)},\qquad D_M=c\int_0^z\frac{dz'}{\HJ(z')},\\
+D_V&=\bigl[zD_M^2D_H\bigr]^{1/3}. \tag{29}
+\end{align*}
+
+We leave \(Q=c/(H_{\mathrm J0} r_{d})\) free. This avoids claiming to predict the sound horizon without treating recombination. Observables have the form \(Q f(z)\). Exact profiling gives:
+
+
+% display-58
+\begin{align*}
+Q_{\mathrm{best}}&=\frac{f^T\mathrm{Cov}^{-1}d}{f^T\mathrm{Cov}^{-1}f},\\
+\chi^2&=(Q_{\mathrm{best}}f-d)^T\mathrm{Cov}^{-1}(Q_{\mathrm{best}}f-d). \tag{30}
+\end{align*}
+
+The \(\beta=0\) reference fits \(\mu_{m}\) and \(Q\), with \(13-2=11\) nominal degrees of freedom. Nonzero\(-\beta\) points are evaluated at the same \(\mu_{m}\), reprofiling only \(Q\): they are not separate global fits of each theory.
+
+\subsection*{12.2 Results actually calculated}
+\addcontentsline{toc}{subsection}{12.2 Results actually calculated}
+GR reference: \(\mu_{m}=0.2971436371, Q=29.5219840828\), \(\chi^2=10.283725232\) for 11 nominal degrees of freedom. Reference Gaussian exceedance probability: \(p=0.505061\), this is not the probability that the model is true.
+
+
+% table-59
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize BAO with reference $\mu_m$. Scalar-to-tensor force ratio.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\beta$ & $\chi^2_{\mathrm{BAO}}$ & $\gamma_{\mathrm{PPN}}-1$ & $F_{\mathrm{scalar}}/F_{\mathrm{tensor}}$ \\
+\midrule
+$0$ & $10.283725232$ & $-0$ & $0$ \\
+$0.0001$ & $10.283726184$ & $-3.9999999\times10^{-8}$ & $2\times10^{-8}$ \\
+$0.001$ & $10.283820467$ & $-3.999992\times10^{-6}$ & $2\times10^{-6}$ \\
+$0.002$ & $10.284106293$ & $-1.5999872\times10^{-5}$ & $8\times10^{-6}$ \\
+$0.01$ & $10.293349830$ & $-0.00039992002$ & $0.0002$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Restricted alternatives rejected by this check: Empty Milne: \(\chi^2=568.553018, 12\) nominal degrees of freedom. Pure spatially flat de Sitter: \(\chi^2=14606.344810, 12\) nominal degrees of freedom.
+
+GR-limit check: maximum absolute error in \(H_{\mathrm J0}*D_{M}/c\) of \(6.79\times10^{-14}\) at the tested points. Maximum relative total-continuity residual of \(1.72\times10^{-15}\) on the evaluation grid. Distance change under refinement of \(2\times10^{-14}\) at the tested points. Arithmetic residuals alone do not bound the model's physical error.
+
+The \(\beta=0.01\) point is not retained as an admissible realization: it illustrates a counterexample to using BAO alone. It differs from Cassini by about 18.3 standard deviations in the reference Gaussian comparison. Weaker-coupling points are not declared globally validated. An improvement or degradation in \(\chi^2\) below unity is not a discovery of dilation.
+
+\subsection*{12.3 Observational status as of 1 December 2026}
+\addcontentsline{toc}{subsection}{12.3 Observational status as of 1 December 2026}
+The check above uses the 2025 BAO publication and is not an analysis of all data available at the manuscript date. The new DESI DR2 2026 Ly\(-\alpha\) AP measurements [11] share objects with Ly\(-\alpha\) BAO, adding them as independent measurements would count information twice. They are not added without their joint covariance.
+
+The 2026 DES multiprobe [12] and 2026 DESI bispectrum [13] analyses show indications of dynamical dark energy that depend on the data combination. These motivate testing the constant potential but cannot be directly transferred as a numerical exclusion of (14), which requires its own likelihood and perturbations.
+
+Status of tests:
+
+- Geometric identities, total continuity and GR limit: checked here.
+
+- 2025 BAO with full covariance: numerical check performed.
+
+- PPN parameter \(\gamma\): formula and reference comparison evaluated.
+
+- Tensor speed: a luminal characteristic of the action considered.
+
+- Full CMB, CMB lensing, nucleosynthesis and realistic spectra: not calculated, dust/perfect-radiation linear responses added in 13.9–13.12.
+
+- Supernovae and intrinsic luminosities when \(G\) varies: not calculated.
+
+- Binaries, scalar radiation and strong gravity: not analyzed, \(G_{\mathrm{cav}}\) drift calculated under the local assumptions of 12.5.
+
+- Homogeneous-anisotropy damping: calculated in Bianchi I under stated assumptions, origin and selection of general isotropy not established.
+
+- Primordial phase: background trajectories and quantum modes of the inflationary segment calculated under declared assumptions, creation state, curved bounce modes, reheating transfer and complete matching not established.
+
+- Complete microscopic emergence of the tensor term from swelling: not established.
+
+\subsection*{12.4 Constant potential and effective dark energy in the material frame}
+\addcontentsline{toc}{subsection}{12.4 Constant potential and effective dark energy in the material frame}
+A constant Einstein potential \(V_0\) does not by itself fix \(H_{\mathrm J}\) to its \(\Lambda\mathrm{CDM}\) value: \(q_{g}\) and \(C(q_{g})\) may evolve in action (35). To examine this difference without confusing it with a likelihood, define a reference GR split, \(G_{\mathrm{ref}}=1/(8\pi M^{2}), C_0=1\) and zero spatial curvature:
+
+
+% display-60
+\begin{align*}
+\rho_{\mathrm{DE,eff}}&=3M^2\HJ^2-\rho_{m,\mathrm J}-\rho_{r,\mathrm J},\\
+w_{\mathrm{DE,eff}}&=-1-\frac13\frac{d\ln\rho_{\mathrm{DE,eff}}}{d\ln\aJ}. \tag{D1}
+\end{align*}
+
+The subtracted material densities obey their \(a_{\mathrm J}^{-3}\) and \(a_{\mathrm J}^{-4}\) conservation laws. This definition does not assert constant \(G_{\mathrm{cav}}\), other reference conventions give different splits. It does not modify the action, and \(w_{\mathrm{eff}}\) below -1 does not demonstrate a ghost in it. Derivatives are taken directly from the background equations, using \(d\ln H_{\mathrm J}/d\ln a_{\mathrm J}\) in 13.7.
+
+
+% table-61
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Declared $G_{\mathrm{ref}}$ convention.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{3}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $z_{\mathrm J}$ & $w_{\mathrm{DE,eff}}+1$ \\
+\midrule
+$0$ & $0$ & $0$ \\
+$0$ & $0.5$ & $0$ \\
+$0$ & $1$ & $-2.220446049\times10^{-16}$ \\
+$0$ & $2$ & $-7.993605777\times10^{-15}$ \\
+$0.01$ & $0$ & $-8.016403519\times10^{-8}$ \\
+$0.01$ & $0.5$ & $-1.585840503\times10^{-7}$ \\
+$0.01$ & $1$ & $-2.065001115\times10^{-7}$ \\
+$0.01$ & $2$ & $8.401925644\times10^{-8}$ \\
+$0.1$ & $0$ & $-8.081958907\times10^{-6}$ \\
+$0.1$ & $0.5$ & $-1.598443288\times10^{-5}$ \\
+$0.1$ & $1$ & $-2.080477003\times10^{-5}$ \\
+$0.1$ & $2$ & $8.542825829\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+GR limit: max \(|w+1|=7.99\times10^{-15}\). Maximum absolute change in \(w\) under refinement, weak case: 0. This reconstruction provides neither a likelihood nor the intrinsic \(w\) of the Einstein potential.
+
+The \(q_{g}=0\) limit recovers \(w=-1\), and refinement checks accompany the results. Small deviations in the other two cases explain neither the indications of dynamical dark energy nor a DESI likelihood gain. Their initial conditions belong to the late-time benchmark of 13.7, with no demonstrated matching to primordial branches. Comparison with data must jointly treat distances, species, perturbations, supernovae, nuisance parameters and covariances. A constant potential thus does not forbid all material-frame dynamics, these weak dynamics do not constitute validation.
+
+\subsection*{12.5 Local drift of the Cavendish constant}
+\addcontentsline{toc}{subsection}{12.5 Local drift of the Cavendish constant}
+Local drift reduces to \(2 d\ln C/dt_{\mathrm J}\) only when the scalar coupling is constant. In the long-range, unscreened local regime with weak self-gravity used in 13.7,
+
+
+% display-62
+\begin{align*}
+G_{\mathrm{cav}}&=G_*C^2(1+2\beta_{\mathrm{eff}}^2),\\
+\frac{d\ln G_{\mathrm{cav}}}{dt_{\mathrm J}}&=2\frac{d\ln C}{dt_{\mathrm J}}
++\frac{4\beta_{\mathrm{eff}}\dot\beta_{\mathrm{eff}}}{1+2\beta_{\mathrm{eff}}^2}. \tag{D2}
+\end{align*}
+
+With \(N=\ln a_{\mathrm E}, B=d\ln C/dN\) and \(dt_{\mathrm J}/dN=C/H_{\mathrm E}\), the formula already implemented in the background is
+
+
+% display-63
+\begin{align*}
+\frac1{\HJ}\frac{d\ln G_{\mathrm{cav}}}{dt_{\mathrm J}}
+=\frac{2B+4\beta_{\mathrm{eff}}\beta_{\mathrm{eff},N}/(1+2\beta_{\mathrm{eff}}^2)}{1+B}. \tag{D3}
+\end{align*}
+
+The check also directly differentiates \(C^{2}(1+2\beta_{\mathrm{eff}}^{2})\) with respect to \(\ln a_{\mathrm J}\). Conversion to years uses a declared \(H_{\mathrm J0}=68.43\) \(\mathrm{km\,s^{-1}\,Mpc^{-1}}\) and the Julian year, it is not an additional fit.
+
+
+% table-64
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Full drift compared with the conformal term alone. Last column in yr$^{-1}$, Julian year.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $\dot G_{\mathrm{cav}}/(G_{\mathrm{cav}}H_{\mathrm J0})$ & $2\dot C/(CH_{\mathrm J0})$ & $\dot G_{\mathrm{cav}}/G_{\mathrm{cav}}$ \\
+\midrule
+$0$ & $0$ & $0$ & $0$ \\
+$0.01$ & $-7.491013592\times10^{-8}$ & $-6.242518279\times10^{-8}$ & $-5.242525444\times10^{-18}$ \\
+$0.1$ & $-7.551883509\times10^{-6}$ & $-6.293943366\times10^{-6}$ & $-5.285124764\times10^{-16}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Maximum absolute finite-difference discrepancy in \(\ln a_{\mathrm J}\) relative to (D3), in units of \(H_{\mathrm J0}\): \(4.97\times10^{-12}\). Reference comparison only, no complete LLR likelihood.
+
+As a reference comparison, the LLR analysis by Biskupek, Müller and Torre (2021) reports Gdot\(/G=(-5.0\pm 9.6)\times 10^{-15}/\)yr [34]. Both nonzero benchmarks above lie within the central interval of two published errors. This check is neither a reanalysis of lunar observations, inclusion of every recent bound, nor a joint likelihood for post-Newtonian and orbital parameters. The cosmological scalar value is used as a local condition, body sensitivities, screening and strong gravity would require a dedicated calculation. The late-time conditions of these benchmarks are not matched to the new microscopic interaction of 13.14.
+
+\section*{13. REQUIREMENTS FOR A GENUINE EMERGENT COMPLETION}
+\addcontentsline{toc}{section}{13. REQUIREMENTS FOR A GENUINE EMERGENT COMPLETION}
+A completion faithful to P7 must provide microscopic dynamics of dilation and clocks, explain their sourcing by matter and show how the geometric sector capable of bending light and carrying tensor waves appears. It must calculate its energy-momentum and respect conservation identities. Directly postulating Einstein gravity and renaming its action a “swelling effect” does not perform this step.
+
+One recognized route is Sakharov-type quantum induction of gravity: material fields on a Lorentzian manifold contribute to an effective action containing a constant, an \(R\) term and higher-curvature terms [14]. This mechanism already starts from geometry, it does not construct spacetime from nothing. Coefficients depend on the spectrum, couplings, regularization and renormalization conditions. Setting a bare gravitational term to zero is an additional assumption, not a prediction of swelling alone.
+
+Dimensional analysis exposes another difficulty. If every mass and cutoff scale is multiplied by the same \(C\), an induced coefficient with mass\(^{2}\) dimension can evolve as \(M_{\mathrm{ind}}^{2}\) proportional to \(C^{2}\) while \(m_{\mathrm{matter}}^{2}\) proportional to \(C^{2}\). Then \(m_{\mathrm{matter}}^{2}/M_{\mathrm{ind}}^{2}\) remains constant. Universal dilation of units alone explains no new relative effect. A second physical structure, nontrivial dynamics or calculable scale ratios are needed. The sought effects must therefore be relative and observable.
+
+\subsection*{13.1 Explicit construction of a toy induced sector}
+\addcontentsline{toc}{subsection}{13.1 Explicit construction of a toy induced sector}
+We pursue this route to a calculable control spectrum, separate from cosmological benchmark (14). Take three groups with squared masses \(m_{i}^{2}=C^{2} \mu^{2} x_{i}\), where \(x_{i}=(1,2,3)\). Each contains four real scalars and one Dirac fermion of the same mass. The four scalars in each group share one nonminimal coupling, the three groups have \(\xi_{i}=(0,3/4,0)\).
+
+With the heat-kernel coefficients of [14], including the fermionic sign, the \(R-\)term weights per group are \(w_{i}=4(1/6-\xi_{i})-(-1/3)=(1,-2,1)\). The supplied program checks exactly:
+
+
+% display-65
+\begin{align*}
+\operatorname{str}I&=\operatorname{str}m^2=\operatorname{str}m^4=0,\\
+\sum_iw_i&=0,\qquad\sum_iw_ix_i=0,\\
+\sum_iw_ix_i\ln x_i&=3\ln3-4\ln2=\ln\frac{27}{16}. \tag{31}
+\end{align*}
+
+Explicitly fix \(W_{\mathrm{E}}=-\ln Z\), scalar operator \(-\nabla^{2}+m^{2}+\xi R\) and Euclidean Einstein action \(W_{\mathrm{E},\mathrm{EH}}=-\int \sqrt{g} M_{\mathrm{ind}}^{2} R/2\). The heat-kernel coefficient gives:
+
+
+% display-66
+\begin{align*}
+W_{\mathrm E,R}=-\int\frac{\sqrt g\,R}{32\pi^2}
+\int_0^\infty dt\,t^{-2}\sum_iw_i\exp(-m_i^2t).
+\end{align*}
+
+Cancellations (31) make this integral finite. With \(u=C^{2} \mu^{2} t\), its integrand is \(\exp(-u)[1-\exp(-u)]^{2}/u^{2}>0\) and its integral is \(\ln(27/16)\). Identifying with \(W_{\mathrm{E},\mathrm{EH}}\), consistently with equation (2.11) of [18], gives:
+
+
+% display-67
+\begin{align*}
+\frac1{G_{\mathrm{ind}}}&=\frac{C^2\mu^2\ln(27/16)}{2\pi}>0,\\
+M_{\mathrm{ind}}^2&=\frac{C^2\mu^2\ln(27/16)}{16\pi^2}. \tag{32}
+\end{align*}
+
+The numerical coefficient is approximately 0.003313507579. Independent proper-time quadrature checks its sign and magnitude. Constructing a coefficient must not be confused with constructing a complete quantum theory of gravity. For one spectrum copy, \(\mu/M_{\mathrm{ind}}(C=1)\) is approximately 17.37: the fields invoked remain above the resulting reduced Planck scale, requiring examination of semiclassical validity and strong coupling. Stability of the effective masses \(m^{2}+\xi R\) also requires a declared curvature domain.
+
+The same sum gives nonzero \(\operatorname{str}k_2^{\prime}=1/4\) and \(\operatorname{str}k_4^{\prime}=19/24\). Curvature-squared terms therefore require renormalization, claiming a fully finite theory would be incorrect. Boson/fermion degeneracy and \(\xi\) values are toy-sector postulates without demonstrated radiative protection. The vacuum contribution of exactly degenerate groups cancels at this loop and does not produce the observed positive dark energy.
+
+Finally, (32) gives \(M_{\mathrm{ind}}\) proportional to \(C\) together with \(m_{\mathrm{matter}}\) proportional to \(C\). The ratio \(G_{\mathrm{ind}} m_{\mathrm{matter}}^{2}\) does not vary under this common dilation. This makes the relative-effect obstruction concrete: tensor induction is possible in this formal sector, but changing \(C\) alone is not yet new observable gravity. The threshold calculation does not determine a canonical kinetic term, \(\beta\) cannot be borrowed from benchmark (14). Derivative terms of the enlarged chiral sector are calculated separately in 13.15.
+
+This induced sector is not used as though its effective action had already been identified with the tested cosmological action. Conservation properties and BAO results for the latter do not validate the former. Microscopic closure and cosmology common to both constructions must still be established before declaring P7 complete.
+
+\subsection*{13.2 Exact consequence for matter coupling}
+\addcontentsline{toc}{subsection}{13.2 Exact consequence for matter coupling}
+The preceding threshold calculation treats \(C\) as constant, or the local term at zeroth order in its derivatives. To establish a consequence independent of an as-yet unknown kinetic term, call the material scale \(X_{d}=C \mu\) and set \(F(X_{d})=\kappa X_{d}^{2}, m_{i}=g_{i} X_{d}\). If the control kinetic term is \(-Z(\partial X_{d})^{2}/2\) with constant \(Z\), transformation to \(g_{\mathrm E}=(F/M^{2})g\) gives:
+
+
+% display-68
+\begin{align*}
+m_{i,\mathrm E}&=\frac{Mm_i}{\sqrt F}=\frac{g_iM}{\sqrt\kappa},\\
+\left(\frac{d\varphi}{dX_d}\right)^2
+&=M^2\left[\frac ZF+\frac32\left(\frac{F_X}{F}\right)^2\right]
+=\frac{M^2(Z/\kappa+6)}{X_d^2}. \tag{33}
+\end{align*}
+
+The Einstein-frame mass is independent of \(X_{d}\): \(\beta_{\mathrm{eff}}=M d\ln(m_{i,\mathrm{E}})/d\varphi\) vanishes exactly. This mass identity does not even require constant \(Z\), only a regular canonical change of variable.
+
+Common dilation therefore does not generate the nonzero coupling of the cosmological benchmark. Physical kinetic energy in \(\varphi\) may still contribute to curvature, here it acts as scalar content and must not be confused with a pure change of units. For \(U\) proportional to \(F^{2}\), the Einstein potential is constant. Without this positive potential and with dust/radiation/a canonical scalar, late-time acceleration is not produced. These results prevent declaring the two constructions already matched.
+
+\subsection*{13.3 Formal two-scale option, not adopted as a completed solution}
+\addcontentsline{toc}{subsection}{13.3 Formal two-scale option, not adopted as a completed solution}
+An independent gravitational reference \(X_{g}\) could permit a relative effect. If two control sectors induced \(F=\kappa(X_{d}^{2}+X_{g}^{2}), X_{g}\) were stabilized, and ordinary masses remained \(g_{i} X_{d}\), then for constant \(Z>0\):
+
+
+% display-69
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{X_g^4}{X_d^2[(Z/\kappa)(X_d^2+X_g^2)+6X_d^2]}. \tag{34}
+\end{align*}
+
+For \(X_{d}/X_{g}=50\) and \(Z/\kappa=1, \beta_{\mathrm{eff}}\) is approximately 0.00015118147. The transformation and this value are checked symbolically in \texttt{EchellesInduites.py}.
+
+This is not yet a calculated cosmology. The kinetic term \(Z\) and stabilization of \(X_{g}\) are not derived here, \(\beta_{\mathrm{eff}}\) varies with the field and cannot be replaced by the constant \(\beta\) of (14) while importing its BAO results. The distinction between dilating ordinary matter and the reference sector must also explicitly address the universal character of P7. This option is not adopted as a solution. The next construction treats universality explicitly without artificially fixing a second field.
+
+\subsection*{13.4 A common scale and an independent geometric parameter}
+\addcontentsline{toc}{subsection}{13.4 A common scale and an independent geometric parameter}
+To retain the same scale for every mass, introduce \(\rho>0, m_{i}=g_{i} \rho\), and a dimensionless geometric field \(q_{g}\). The subscript \(g\) distinguishes it from the deceleration parameter and BAO parameter \(Q\). In \texttt{DynamiqueUniverselle.py} the field is simply called \(q\). Declare:
+
+
+% display-70
+\begin{align*}
+f(q_g)&=1+\epsilon\cos^2q_g,\qquad\epsilon>0,\qquad|q_g|<\frac\pi2,\\
+F(\rho,q_g)&=\kappa\rho^2f(q_g),\\
+S_0&=\int\sqrt{-g_0}\left\{\frac{FR_0}{2}
+-\frac Z2\left[(\partial\rho)^2+\rho^2(\partial q_g)^2\right]
+-\lambda\rho^4f(q_g)^2\right\}\\
+&\quad+S_m[g_0,\,m_i=g_i\rho]. \tag{35}
+\end{align*}
+
+\(Z\) and \(\kappa\) are positive. Dimensionless material couplings are assumed constant. Induction below concerns \(F\), \(Z\) and the potential of (35) are effective assumptions, not loop results. The potential's \(f^{2}\) factor gives a constant Einstein potential, it does not predict dark energy. Metric \(g_0\) is not yet the material frame with constant masses.
+
+The spectrum of 13.1 explicitly matches the \(R\) term. Retain the same squared masses \(\rho^{2}(1,2,3)\) and degeneracies in all groups, but choose curvature couplings:
+
+
+% display-71
+\begin{align*}
+\xi_i(q_g)=\frac{1-f(q_g)w_i}{4},\qquad w_i=(1,-2,1).
+\end{align*}
+
+The weight per group becomes \(4(1/6-\xi_{i})+1/3=f(q_{g})w_{i}\). Thus \(\operatorname{str}k_1\) and \(\operatorname{str}(k_1m^2)\) remain zero for every \(q_{g}\), and the local induced coefficient is:
+
+
+% display-72
+\begin{align*}
+\kappa=\frac{\ln(27/16)}{16\pi^2},\qquad F=\kappa\rho^2f(q_g). \tag{36}
+\end{align*}
+
+Vacuum cancellations at this loop persist because bosonic and fermionic masses are equal and independent of \(q_{g}\). This calculation is checked symbolically. It applies the local heat-kernel expansion of [14,18], with the sign fixed in 13.1, where background variations and curvatures are slow compared with the integrated-out masses. Field derivatives and higher-curvature terms have not disappeared: their full coefficients still require calculation and renormalization. A renormalization condition with no bare Einstein term is still required. The \(\xi\) values of the outer groups can be slightly negative when \(f>1\), this is not a ghost kinetic term, but requires \(|\xi R|<<m_{i}^{2}\) in the domain where these fields are integrated out.
+
+The additional content is explicit: a parameter controlling coupling to geometry may vary alongside the common material scale. It is neither a second family of differently evolving masses nor an already derived consequence of P7. Scale-invariant multifield models are an established class [15], merely having these fields is not claimed as a discovery. Here universality \(m_{i}=g_{i} \rho\) is an effective postulate, including binding energies, its preservation under anomalies and quantum corrections is not demonstrated.
+
+\subsection*{13.5 Two-field metric and consistent dynamical reduction}
+\addcontentsline{toc}{subsection}{13.5 Two-field metric and consistent dynamical reduction}
+Set \(g_{\mathrm E}=(F/M^{2})g_0, s=\ln(\rho/\rho_{*}), \zeta=Z/\kappa\) and \(p=f_{q}/f\). \(\rho_{*}\) fixes the conventional origin of \(s\). The Einstein-frame kinetic sector is:
+
+
+% display-73
+\begin{align*}
+-\frac{M^2}{2}&\left[A_s(\partial s)^2+2B_s\,\partial s\cdot\partial q_g
++D_q(\partial q_g)^2\right],\\
+A_s&=6+\frac\zeta f,\qquad B_s=\frac{3f_q}{f},\\
+D_q&=\frac\zeta f+\frac32\left(\frac{f_q}{f}\right)^2. \tag{37}
+\end{align*}
+
+The change of variable
+
+
+% display-74
+\begin{align*}
+\sigma=s+\frac12\ln(6f+\zeta).
+\end{align*}
+
+exactly diagonalizes the metric:
+
+
+% display-75
+\begin{align*}
+-\frac{M^2}{2}&\left[A_s(\partial\sigma)^2+L_q(\partial q_g)^2\right],\\
+L_q&=\frac\zeta f+\frac{3\zeta f_q^2}{2f^2(6f+\zeta)}>0. \tag{38}
+\end{align*}
+
+Identity \(D_{q}-B_{s}^{2}/A_{s}=L_{q}\) is checked symbolically. \(F>0, A_{s}>0\) and \(L_{q}>0\) ensure correctly signed tensor and scalar kinetic terms in this two-derivative action. Their principal characteristics are those of \(g_{\mathrm E}\) and hence of the conformal material metric. This excludes ghosts and a gradient instability in the principal sector considered, it does not control modes of every higher-curvature term or an ultraviolet completion.
+
+Einstein-frame masses are \(m_{i,\mathrm{E}}=g_{i} M/\sqrt{\kappa f}\), independent of \(\sigma\). The Einstein potential is \(\lambda M^{4}/\kappa^{2}\), also independent of \(\sigma\). In a homogeneous background, its exact equation is therefore:
+
+
+% display-76
+\begin{align*}
+\frac{d[\aE^3A_s\dot\sigma]}{dt_{\mathrm E}}=0. \tag{39}
+\end{align*}
+
+We declare the constant charge to vanish. Then \(\dot{\sigma}=0\) consistently reduces BOTH field equations, without fictitious stabilization of a scale. Nonzero charge has energy \(M^{2} J_{\sigma}^{2}/(2 a_{\mathrm E}^{6} A_{s})\), which can dominate toward the past, the present calculation does not explain its initial smallness.
+
+The remaining canonical scalar is locally defined by \(dy/dq_{g}=\sqrt{L_{q}}, \varphi=M y\). After normalization to \(C(q_{g,0})=1\) today:
+
+
+% display-77
+\begin{align*}
+C(q_g)&=\sqrt{\frac{f(q_{g,0})}{f(q_g)}},\qquad g_{\mathrm J}=C^2g_{\mathrm E},\\
+b(q_g)&=\frac{d\ln C}{dq_g}=-\frac{f_q}{2f},\\
+\beta_{\mathrm{eff}}&=\frac b{\sqrt{L_q}},\qquad
+\frac{d\beta_{\mathrm{eff}}}{dy}=\frac{b_q-bL_{q,q}/(2L_q)}{L_q}. \tag{40}
+\end{align*}
+
+Now \(g_{\mathrm J}\) is the material frame with constant masses. All Einstein-frame masses carry the same factor \(C\). For constant \(\sigma, \rho/\rho_{0}=\sqrt{(6f_{0}+\zeta)/(6f+\zeta)}\). As \(q_{g}\) approaches zero, \(f\) increases, masses relative to \(M\) decrease, and material lengths relative to \(1/M\) increase. Ratios between local atomic rulers stay constant. Changing \(f\) does produce a relative effect, a common change in \(\rho\) at constant \(f\) leaves \(m_{i,\mathrm{E}}/M\) unchanged.
+
+\subsection*{13.6 Background equations and attraction toward weak coupling}
+\addcontentsline{toc}{subsection}{13.6 Background equations and attraction toward weak coupling}
+Using \(N=\ln a_{\mathrm E}, m=\mu_{m} \exp(-3N)C, r=\mu_{r} \exp(-4N), v=dq_{g}/dN\) and constant \(v_0\), the closed equations of (35) on the \(J_{\sigma}=0\) branch are:
+
+
+% display-78
+\begin{align*}
+E^2&=\frac{m+r+v_0}{1-L_qv^2/6},\\
+h&=\frac{E'}E=-\frac{3m+4r}{2E^2}-\frac{L_qv^2}{2},\\
+q_g'&=v,\\
+v'&=-(3+h)v-\frac{L_{q,q}}{2L_q}v^2-\frac{3bm}{L_qE^2}. \tag{41}
+\end{align*}
+
+The connection term \(L_{q,q}\) is necessary. The code also evolves canonical variables, which lack this term, and compares solutions. Total continuity includes kinetic energy \(K/(3M^{2} H_{*}^{2})=E^{2} L_{q} v^{2}/6\), material transfer is \(m'+3m=b v m\). The opposite exchange appears in the scalar equation.
+
+Near \(q_{g}=0, C\) has a minimum and \(\beta_{\mathrm{eff}}=0\). The exact canonical derivative there is \(d \beta_{\mathrm{eff}}/dy=\epsilon/\zeta>0\). In the dust-dominated approximation, neglecting potential and scalar energy, the linearized equation is:
+
+
+% display-79
+\begin{align*}
+q_g''+\frac32q_g'+\frac{3\epsilon}{\zeta}q_g=0. \tag{42}
+\end{align*}
+
+For \(\epsilon/\zeta=0.1\), its exponents are -1.26234754 and -0.23765246: both modes decay. Absence of oscillations in this approximation requires \(\epsilon/\zeta\leq 3/16\). This provides a mechanism reducing the coupling rather than an initial condition imposing \(\beta_{\mathrm{eff}}=0\) exactly. It is the type of attraction toward a coupling minimum analyzed in [16], not a new proof of generic attraction in every scalar–tensor theory.
+
+This reduction does not isotropize every initial geometry. During constant-potential domination, matter dilutes and the field may freeze at a nonzero value, (42) no longer applies. Thermal trace sources, content before \(a_{\mathrm E}=10^{-8}\) and inhomogeneous modes have not been solved. A unique origin, the bounce and P6 remain to be established.
+
+\subsection*{13.7 Observables and numerical checks specific to this action}
+\addcontentsline{toc}{subsection}{13.7 Observables and numerical checks specific to this action}
+The geometric redshift and distance formulas in the material frame remain valid with \(C\) from (40). Predictions of the constant\(-\beta\) benchmark are not transferred. Here, writing \(B_{N}=b v\) and \(B_{N}'=b_{q} v^{2}+b v'\):
+
+
+% display-80
+\begin{align*}
+\HJ&=\frac{\HE(1+B_N)}{C},\\
+\frac{d\ln\HJ}{d\ln\aJ}&=\frac{h+B_N'/(1+B_N)-B_N}{1+B_N}. \tag{43}
+\end{align*}
+
+For a long-range field and an unscreened test body with weak self-gravity, the PPN formulas of [17], converted to our canonical field, give:
+
+
+% display-81
+\begin{align*}
+\gamma_{\mathrm{PPN}}-1&=-\frac{4\beta_{\mathrm{eff}}^2}{1+2\beta_{\mathrm{eff}}^2},\\
+\beta_{\mathrm{PPN}}-1&=\frac{2\beta_{\mathrm{eff}}^2(d\beta_{\mathrm{eff}}/dy)}{(1+2\beta_{\mathrm{eff}}^2)^2},\\
+G_{\mathrm{cav}}&=G_*C^2(1+2\beta_{\mathrm{eff}}^2). \tag{44}
+\end{align*}
+
+In the convention of [17], \(\alpha=\sqrt{2} \beta_{\mathrm{eff}}\) and \(d \alpha/d\varphi_{DEF}=2 d \beta_{\mathrm{eff}}/dy\). \(\beta_{\mathrm{PPN}}\) is not the coupling \(\beta_{\mathrm{eff}}\). Variation of the latter contributes to \(G\) drift:
+
+
+% display-82
+\begin{align*}
+\frac{\dot G_{\mathrm{cav}}}{G_{\mathrm{cav}}\HJ}
+=\frac{2B_N+4\beta_{\mathrm{eff}}\beta_{\mathrm{eff}}'/(1+2\beta_{\mathrm{eff}}^2)}{1+B_N}. \tag{45}
+\end{align*}
+
+Using only \(2 \dot{C}/C\) would omit a term here. No historical PPN bound from [17] replaces Cassini, this source supplies formulas and recalls that pulsar tests do not follow from a small weak-field coupling alone.
+
+The check uses \(\epsilon=0.1, \zeta=1, a_{\mathrm E,\mathrm{initial}}=10^{-8}, v_{\mathrm{initial}}=0\) and \(J_{\sigma}=0\). We fix \(\mu_{m}\) and \(\mu_{r}\) to the reference of section 12 and reprofile only \(Q\), positive \(v_0=1-\mu_{m}-\mu_{r}\) remains a declared choice. Numerical shooting imposes \(C_{0}=1\), it does not force \(q_{g,0}\) to zero. The scale \(\rho_{*}\) cancels from the reported observables.
+
+
+% table-83
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Relative ruler growth in the last column.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $q_{g,0}$ & $\beta_{\mathrm{eff},0}$ & $\chi^2_{\mathrm{BAO}}$ & $\gamma_{\mathrm{PPN}}-1$ & $\Delta\ell/\ell$ \\
+\midrule
+$0$ & $0$ & $0$ & $10.283725232$ & $-0$ & $0$ \\
+$0.01$ & $0.00185514633$ & $0.000176880882$ & $10.283728364$ & $-1.25147378\times10^{-7}$ & $4.38889857\times10^{-6}$ \\
+$0.1$ & $0.0186337274$ & $0.00177627079$ & $10.284041203$ & $-1.2620472\times10^{-5}$ & $0.000437552424$ \\
+$0.3$ & $0.0579738358$ & $0.00551598688$ & $10.286779400$ & $-0.000121697039$ & $0.00384021854$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Maximum absolute GR-limit error in distance observables: \(6.42\times10^{-14}\). Maximum absolute change under refinement for \(q_{g,\mathrm{initial}}=0.01\): \(2.66\times10^{-14}\). Maximum relative total-continuity residual across the four cases: \(1.18\times10^{-15}\). Maximum field difference between \(q_{g}\) and canonical evolutions: \(2.78\times10^{-16}\). These computational checks do not constitute global physical validation.
+
+The case \(q_{g,\mathrm{initial}}=0.3\) is excluded from the admissible examples because its \(\gamma_{\mathrm{PPN}}\) lies outside the Cassini reference interval despite its small BAO difference. The two weaker examples pass ONLY these partial checks. Relative ruler growth in the table is calculated from \(a_{\mathrm E}=10^{-8}\), not from a demonstrated origin or BBN epoch. The extrapolated \(G\) value in the results file uses the static local formula, it does not replace a nucleosynthesis calculation.
+
+\subsection*{13.8 What this construction closes and what remains open}
+\addcontentsline{toc}{subsection}{13.8 What this construction closes and what remains open}
+Construction (35) closes a conservative effective system with one material scale, an additional geometric field and a locally induced one-loop tensor coefficient. Kinetic terms are positive in the specified domain, and the background has been integrated with its own distances. A mechanism reducing matter coupling is derived. Relative dilation exists without changing local atomic ratios.
+
+Microscopic gaps remain: why \(q_{g}\) exists, why \(\xi_{i}\) have the proposed form, the complete derivative action after integrating out the spectrum, kinetic renormalization, protection of degeneracies and the controlled ultraviolet domain. The symmetry \(q_{g}\to -q_{g}\) preserves a stationary point at zero in symmetry-respecting corrections, it does not protect the full shape of \(f\) or the relation \(U=\lambda \rho^{4} f^{2}\). The above-Planck-mass problem of 13.1 is not solved by this new parameter.
+
+The Einstein coefficient also exists for constant \(\rho\) and \(q_{g}\): this therefore does not prove that gravity is created by the swelling rate ALONE or by the temporality of each mass. Here matter generates a geometric term through a conditional quantum calculation, a relative effect then depends on an additional degree of freedom. This connection to P7 is explicit and limited. CMB, BBN, supernovae, perturbations and strong gravity still have no likelihood specific to (35). Acceptable BAO and a correct kinetic sign are insufficient to declare the objective achieved.
+
+\subsection*{13.9 Scalar perturbations of the effective closure}
+\addcontentsline{toc}{subsection}{13.9 Scalar perturbations of the effective closure}
+We now calculate perturbations of (35), retaining the two-derivative effective action and the \(J_{\sigma}=0\) background. Numerical content is one universally coupled dust fluid and perfect radiation. This treats neither free-streaming neutrinos, baryon–photon coupling nor recombination. Perfect radiation is a control approximation: comparison with CMB observations requires the actual species and their kinetic hierarchy.
+
+In Einstein-frame conformal Newtonian gauge:
+
+
+% display-84
+\begin{align*}
+ds_{\mathrm E}^2=\aE^2[-(1+2\Psi_{\mathrm E})d\eta^2+(1-2\Phi_{\mathrm E})dx^2].
+\end{align*}
+
+Absence of anisotropic stress in this truncation gives \(\Psi_{\mathrm E}=\Phi_{\mathrm E}=\Phi\). \(\eta\) is the conformal time common to both frames. Fluid and gravitational conventions connect to [19], the coupling must instead be derived from our action. Particle number is conserved while Einstein-frame masses vary. This avoids confusing number contrast with energy contrast.
+
+Define:
+
+
+% display-85
+\begin{align*}
+\delta&=\frac{\delta\varphi}{M},\qquad w=\delta',\qquad x=\frac{\varphi'}M,\\
+D&=\frac{\delta n_{\mathrm E}}{n_{\mathrm E}},\qquad
+R_r=\frac{\delta\rho_{r,\mathrm E}}{\rho_{r,\mathrm E}},\\
+\Theta_m&=\frac{\theta_m}{\mathcal H_{\mathrm E}},\qquad
+\Theta_r=\frac{\theta_r}{\mathcal H_{\mathrm E}},\\
+K&=\frac{k}{\aE\HE},\qquad\Omega_m=\frac m{E^2},\qquad\Omega_r=\frac r{E^2},\\
+\beta&=\beta_{\mathrm{eff}}(y),\qquad\beta_y=\frac{d\beta_{\mathrm{eff}}}{dy}.
+\end{align*}
+
+\(\theta\) is the Fourier-space velocity divergence, \(\mathcal H_{\mathrm E}=a_{\mathrm E} H_{\mathrm E}\) and prime\(=d/dN_{\mathrm{E}}\). The coefficient \(h\) remains \(H_{\mathrm E}'/H_{\mathrm E}\). The Einstein-frame dust energy-density contrast is \(D+\beta \delta\).
+
+Number-current conservation, the equation of motion for a mass \(C m_{\mathrm J}\) and radiation-fluid equations give:
+
+
+% display-86
+\begin{align*}
+D'&=-\Theta_m+3\Phi',\\
+\Theta_m'&=-(2+h+\beta x)\Theta_m+K^2(\Phi+\beta\delta),\\
+R_r'&=-\frac43\Theta_r+4\Phi',\\
+\Theta_r'&=-(1+h)\Theta_r+K^2(R_r/4+\Phi). \tag{46}
+\end{align*}
+
+Friction \(\beta x\) and potential \(\Phi+\beta \delta\) arise from the same material action. Their signs cannot be chosen independently. Constant-coupling expressions and their Newtonian limit are discussed in [20] with different conventions, here \(\beta_{y}\) is retained.
+
+The perturbed scalar equation is:
+
+
+% display-87
+\begin{align*}
+\delta'&=w,\\
+w'&=-(3+h)w-[K^2+3\Omega_m(\beta_y+\beta^2)]\delta\\
+&\quad+4x\Phi'-3\beta\Omega_m(D+2\Phi). \tag{47}
+\end{align*}
+
+The \(\beta^{2}\) term appears because \(\delta(\rho_{m,\mathrm{E}})/\rho_{m,\mathrm{E}}=D+\beta \delta\). Omitting it while using \(D\) as the energy contrast would give a different system. The \(\beta_{y}\) term is also indispensable for variable coupling (40).
+
+The Einstein momentum constraint gives:
+
+
+% display-88
+\begin{align*}
+\Phi'=-\Phi+\frac{3\Omega_m\Theta_m+4\Omega_r\Theta_r}{2K^2}
++\frac{x\delta}{2}. \tag{48}
+\end{align*}
+
+The density constraint, which is not reimposed at every integration step, is:
+
+
+% display-89
+\begin{align*}
+C_{00}&=K^2\Phi+3(\Phi'+\Phi)\\
+&\quad+\frac{3\Omega_m(D+\beta\delta)+3\Omega_rR_r+xw-x^2\Phi}{2}=0. \tag{49}
+\end{align*}
+
+Using the background equations and (46)–(48), the program symbolically calculates:
+
+
+% display-90
+\begin{align*}
+C_{00}'=-(3+2h)C_{00}. \tag{50}
+\end{align*}
+
+Thus a zero constraint remains zero in the continuous system. Numerical verification of (49) then independently checks the integration. The symbolic identity assumes the declared physical equations, it is not a complete Lean formalization of general relativity.
+
+\subsection*{13.10 Density and potential actually measured}
+\addcontentsline{toc}{subsection}{13.10 Density and potential actually measured}
+Perturbations in the two frames are not equal. At the same conformal time and in this gauge's coordinates:
+
+
+% display-91
+\begin{align*}
+\Psi_{\mathrm J}&=\Phi+\beta\delta,\qquad\Phi_{\mathrm J}=\Phi-\beta\delta,\\
+\frac{\delta\rho_{m,\mathrm J}}{\rho_{m,\mathrm J}}&=D-3\beta\delta. \tag{51}
+\end{align*}
+
+These relations follow from \(g_{\mathrm J}=C^{2} g_{\mathrm E}\) and \(\rho_{m,\mathrm{E}}=C^{4} \rho_{m,\mathrm{J}}\). The Weyl potential \(\Phi_{\mathrm J}+\Psi_{\mathrm J}=2\Phi\) retains the tensor contribution of the Einstein solution. Cancellation of the direct conformal contribution therefore does not imply absence of lensing, unlike the conformal-on-Minkowski ansatz alone in section 7.
+
+The material comoving contrast, invariant under small time shifts, and its growth rate are:
+
+
+% display-92
+\begin{align*}
+\Delta_{m,\mathrm J}&=D-3\beta\delta+\frac{3(1+B_N)\Theta_m}{K^2},\\
+f_{m,\mathrm J}&=\frac{d\ln|\Delta_{m,\mathrm J}|}{d\ln\aJ}
+=\frac{\Delta_{m,\mathrm J}'/\Delta_{m,\mathrm J}}{1+B_N},\qquad B_N=\beta x. \tag{52}
+\end{align*}
+
+The code uses derivatives from the equations to evaluate this rate, without differentiating an interpolated density table. This rate is not yet \(f \sigma_{8}\): no normalized primordial spectrum, realistic multispecies transfer or \(\sigma_{8}\) calculation has been performed.
+
+At \(K>>1\), if the oscillating homogeneous scalar mode is negligible and coefficients vary slowly compared with its frequency, a quasistatic approximation gives:
+
+
+% display-93
+\begin{align*}
+\delta&\simeq-\frac{3\beta\Omega_mD}{K^2+3\Omega_m(\beta_y+\beta^2)},\\
+D''&+(2+h+\beta x)D'\\
+&-\frac32\Omega_m\left[1+\frac{2\beta^2K^2}{K^2+3\Omega_m(\beta_y+\beta^2)}\right]D\simeq0. \tag{53}
+\end{align*}
+
+Radiation perturbations and potential derivatives are omitted in this approximation. It recovers local enhancement \(1+2 \beta^{2}\) at large \(K\), on other scales it does not replace (46)–(49). In the check below its error even exceeds the small dilation signal sought. Relativistic results and those from (53) are therefore kept separate.
+
+\subsection*{13.11 Common dilation mode and tensor sector}
+\addcontentsline{toc}{subsection}{13.11 Common dilation mode and tensor sector}
+Background charge \(J_{\sigma}=0\) does not impose \(\delta \sigma=0\). Since the \(\sigma\) background is constant, its fluctuations have no FIRST-order energy-momentum tensor or linear material source. Their quadratic action is:
+
+
+% display-94
+\begin{align*}
+S_{\delta\sigma}^{(2)}=\frac{M^2}{2}\int dt_{\mathrm E}\,d^3x\,\aE^3A_s
+\left[(\delta\dot\sigma)^2-\frac{(\nabla\delta\sigma)^2}{\aE^2}\right].
+\end{align*}
+
+They satisfy:
+
+
+% display-95
+\begin{align*}
+\delta\sigma''+\left[3+h+\frac{A_s'}{A_s}\right]\delta\sigma'
++K^2\delta\sigma=0. \tag{54}
+\end{align*}
+
+A second-order energy term is present. This mode may therefore be set to zero in the linear density calculation without being removed from the theory. At \(k=0, a_{\mathrm E}^{3} A_{s} H_{\mathrm E} \delta\sigma'\) is conserved. We test this with nonzero initial velocity. Quadratic energy has the correct sign because \(A_{s}>0\), the small fluctuations considered exhibit no gradient instability. This does not explain the primordial amplitude of the mode.
+
+For the two tensor polarizations, the effective action is:
+
+
+% display-96
+\begin{align*}
+S_T^{(2)}&=\frac{M^2}{8}\int dt_{\mathrm E}\,d^3x\,\aE^3
+\left[\dot h_{T,ij}^{\,2}-\frac{(\nabla h_{T,ij})^2}{\aE^2}\right],\\
+h_T''&+(3+h)h_T'+K^2h_T=0. \tag{55}
+\end{align*}
+
+In the material frame the kinetic coefficient is \(F_{\mathrm{J}}=M^{2}/C^{2}\) and:
+
+
+% display-97
+\begin{align*}
+\alpha_M=\frac{d\ln F_{\mathrm J}}{d\ln\aJ}=-\frac{2B_N}{1+B_N}.
+\end{align*}
+
+The common conformal time gives exactly
+
+
+% display-98
+\begin{align*}
+(2+\alpha_M)\mathcal H_{\mathrm J}=2\mathcal H_{\mathrm E}.
+\end{align*}
+
+Propagation thus preserves \(c_{T}=1\) in the two-derivative action, with material amplitude sensitive to \(F_{\mathrm{J}}\). For wavelengths short compared with the cosmological scale, the usual propagation relation [21] becomes:
+
+
+% display-99
+\begin{align*}
+\frac{d_L^{\mathrm{GW}}}{d_L^{\mathrm{EM}}}
+=\sqrt{\frac{F_{\mathrm J,0}}{F_{\mathrm J,z}}}
+=\frac{C(z)}{C(0)}=C(z). \tag{56}
+\end{align*}
+
+This is the propagation effect after emission calibration. Signal generation by a binary, its scalar charges and environment are not calculated here. This formula is insufficient to validate a standard-siren or pulsar analysis. Higher-curvature effects remain outside the claimed two-derivative domain.
+
+\subsection*{13.12 Perturbation results and scope of the checks}
+\addcontentsline{toc}{subsection}{13.12 Perturbation results and scope of the checks}
+Initial conditions are placed at \(a_{\mathrm E}=10^{-8}\) on the calculated background. We choose an APPROXIMATE radiation-era adiabatic mode with \(\Phi'=0\). A time shift \(T\) gives \(D=-3T, R_{r}=-4T\), \(\delta=xT\) and \(w=x^\prime T\). Constraint (49) fixes \(T\), (48) fixes a common initial velocity. Both constraints are thus satisfied exactly initially, without claiming every term of the regular adiabatic series has been calculated. No independent scalar isocurvature mode is added in these experiments.
+
+The amplitude \(\Phi_{\mathrm{initial}}=10^{-8}\) serves only to remain linear. It is not a fit to the observed primordial amplitude. Ratios are calculated at the same \(k/H_{\mathrm J0}, \Phi_{\mathrm{initial}}\) and reference parameters, comparing each evolution with \(q_{g,\mathrm{initial}}=0\). Small changes in background, force and frame conversion contribute, the ratio does not isolate a fifth force at fixed background.
+
+
+% table-100
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Matter growth compared with the GR reference.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_{g,i}$ & $k/H_{\mathrm J0}$ & $(\Delta_{m,\mathrm J}/\Delta_{m,\mathrm J,GR}-1)10^6$ & $f_{m,\mathrm J}-f_{m,\mathrm J,GR}$ \\
+\midrule
+$0.01$ & $3$ & $-0.148361284$ & $4.54052339\times10^{-8}$ \\
+$0.01$ & $30$ & $0.430376224$ & $6.19086661\times10^{-8}$ \\
+$0.01$ & $300$ & $4.40934939$ & $6.20804524\times10^{-8}$ \\
+$0.1$ & $3$ & $-14.9094497$ & $4.57702906\times10^{-6}$ \\
+$0.1$ & $30$ & $43.1229328$ & $6.24105887\times10^{-6}$ \\
+$0.1$ & $300$ & $439.936083$ & $6.25838611\times10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Maximum relative 00-constraint residual on the nine-mode grid: \(5.14\times10^{-10}\). Maximum relative density error in the analytic pure-dust limit: \(3.69\times10^{-14}\). Absolute analytic radiation-potential error relative to initial amplitude: \(2.61\times10^{-11}\). Relative \(\Delta_{m,\mathrm{J}}\) change under refinement, weak case \(k/H_{\mathrm J0}=300\): \(8.57\times10^{-11}\). Spectator-current conservation error at \(k=0\): \(2.09\times10^{-12}\). Relative quasistatic discrepancy in \(D\) today, initialized at \(a_{\mathrm E}=1/101\) for the same weak case: 0.00056684181.
+
+Tensor-propagation effect alone, \(q_{g,\mathrm{initial}}=0.01\): \(z_{\mathrm J}=1\): \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000000036913\). \(z_{\mathrm J}=10\): \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000000263592\). \(z_{\mathrm J}=1000\): \(d_L^{\mathrm{GW}}/d_L^{\mathrm{EM}}=1.000002596206\).
+
+The analytic pure-dust solution has constant \(\Phi\) and \(D=-2\Phi-(2/3)K^{2} \Phi\). For pure radiation, \(\Phi/\Phi_{\mathrm{primordial}}=3(\sin u-u \cos u)/u^{3}\) with \(u=k \eta/\sqrt{3}\). These limits are independently tested. For the nine numerical modes, \(3 \Omega_{m}(\beta_{y}+\beta^{2})\) never becomes negative on the grid, and friction (54) remains positive. This provides stability and conservation checks over the calculated domain, not global stability for every initial condition or field value.
+
+The calculation provides no new observational likelihood. Free-streaming neutrinos and the baryon–photon system modify actual transfers at a level requiring their inclusion before comparing a few-parts-per-million signal with data. Neither a response curve close to GR nor a well-conserved Einstein constraint validates the CMB, structure or perturbation origin. These requirements remain open, as do the microscopic justification of (35) and the P6 mechanism.
+
+\subsection*{13.13 What the proposed matter determinant does not generate}
+\addcontentsline{toc}{subsection}{13.13 What the proposed matter determinant does not generate}
+Microscopically deriving (35) requires calculating its microscopic content, rather than inferring the whole action from \(F\) alone. In the heavy spectrum of 13.4, the scalar operator is \(D_{i}=-\nabla^{2}+g_{i}^{2}\rho^{2}+\xi_{i}(q_{g})R\) [32]. Masses and other couplings are independent of \(q_{g}\). At a fixed flat metric, \(R=0\) and \(D_{i}\) is exactly independent of every \(q_{g}\) profile. The Dirac operator is too. With \(a q_{g}-\)independent measure and boundary conditions, the Gaussian matter determinant \(W[g=\eta,\rho,q_{g}]\) is therefore independent of \(q_{g}\) even before derivative expansion. In particular, this determinant alone induces no flat-space coefficient \(Z_{q} \rho^{2}(\partial q_{g})^{2}\).
+
+This result is restricted to the declared sector, a background metric, and no added independent kinetic counterterm. Gravity loops, additional interactions, another measure or curvature-dependent coefficients could modify the theory, they are not calculated here. The \(\rho\) kinetic term is not derived either in this calculation. The result does not mean \(F(q_{g})R\) is absent: its coefficient was calculated. It distinguishes an induced curvature term from a nonzero intrinsic kinetic term at \(R=0\).
+
+To test the most favorable two-derivative consequence, replace \(Z\) in (35) by independent \(Z_{\rho}\) and \(Z_{q}\) and conditionally assume \(Z_{\rho}>0\). Set \(\zeta_{s}=Z_{\rho}/\kappa\) and \(\zeta_{q}=Z_{q}/\kappa\). In coordinates \((s=\ln \rho,q_{g})\), the Einstein metric is
+
+
+% display-101
+\begin{align*}
+G_{ss}&=6+\frac{\zeta_s}{f},\qquad G_{sq}=\frac{3f_q}{f},\\
+G_{qq}&=\frac{\zeta_q}{f}+\frac32\left(\frac{f_q}{f}\right)^2,\\
+\det G&=\frac{6\zeta_q}{f}+\frac{\zeta_s\zeta_q}{f^2}
++\frac{3\zeta_sf_q^2}{2f^3},\\
+L_q&=\frac{\zeta_q}{f}+\frac{3\zeta_sf_q^2}{2f^2(6f+\zeta_s)}. \tag{M1}
+\end{align*}
+
+The last line is the coefficient after diagonalizing the \(s\) sector. Identities are checked symbolically, the determinant is also checked in Lean under the supplied coefficients.
+
+Without the independent \(Z_{q}\) term, for \(f=1+\epsilon \cos^{2}q_{g}\) and \(q_{g}\) near zero,
+
+
+% display-102
+\begin{align*}
+L_q=\frac{6\zeta_s\epsilon^2}{(1+\epsilon)^2[6(1+\epsilon)+\zeta_s]}
+q_g^2+O(q_g^4). \tag{M2}
+\end{align*}
+
+The quadratic matrix therefore has rank one at the minimum, rather than two in the simulated \(\zeta_{q}=1\) model. At that point \(q_{g}\) no longer has the canonical Gaussian propagator used in preceding calculations. Another variable could produce a domain with an endpoint and additional conditions, it does not justify importing the regular analysis of (38).
+
+Away from the minimum and for nonzero \(f_{q}\), the same zero-\(\sigma\)-current reduction gives
+
+
+% display-103
+\begin{align*}
+\beta_{\mathrm{eff}}^2=\frac{[f_q/(2f)]^2}{L_q}
+=\frac f{\zeta_s}+\frac16>\frac16. \tag{M3}
+\end{align*}
+
+Under the long-range, unscreened assumptions and PPN formula of 13.7, this imposes \(\gamma_{\mathrm{PPN}}-1\leq -1/2\), incompatible with Cassini. The algebraic inequality is included in Lean, the physical assumptions and derivation of the PPN formula are not thereby formalized. At the exact minimum, (M3) must not be evaluated by dividing by zero. A separate constrained GR-type branch, a substantial mass or screening after a new derivation are not excluded by this result.
+
+
+% table-104
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize PPN parameter for a massless unscreened scalar.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$q_g$ & $\zeta_q$ & $L_q$ & $\beta_{\mathrm{eff}}$ & $\gamma_{\mathrm{PPN}}-1$ \\
+\midrule
+$0.1$ & $0$ & $6.454805583\times10^{-5}$ & $1.125019998$ & $-1.433642752$ \\
+$0.1$ & $1$ & $0.9099798993$ & $0.009475146329$ & $-0.0003590491221$ \\
+$0.01$ & $0$ & $6.523876119\times10^{-7}$ & $1.125458425$ & $-1.43395906$ \\
+$0.01$ & $1$ & $0.9090998257$ & $0.0009534030178$ & $-3.635902647\times10^{-6}$ \\
+$0.001$ & $0$ & $6.524568905\times10^{-9}$ & $1.125462823$ & $-1.433962232$ \\
+$0.001$ & $1$ & $0.9090909983$ & $9.534619935\times10^{-5}$ & $-3.636359026\times10^{-8}$ \\
+$0$ & $0$ & $0$ & \textit{undefined} & \textit{undefined} \\
+$0$ & $1$ & $0.9090909091$ & $-0$ & $-0$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\(\zeta_{s}=1, \epsilon=0.1\), a point with degenerate kinetic terms is not evaluated using the canonical PPN formula.
+
+Background and perturbation results of the effective closure remain valid calculations of the action with explicitly postulated positive \(Z_{q}\). They are not predictions of this matter determinant alone. The calculation therefore exposes a precise obstruction: simply removing the postulated term does not yield an automatically viable microscopic version of the same model.
+
+Universal multiplication \(m_{i}=g_{i} \rho h(q_{g})\) does not by itself solve the problem. In flat space, masses then depend on a single scale \(X=\rho h(q_{g})\). A derivative term \(K(X)(\partial X)^{2}\) has at most rank one in \((\rho,q_{g})\). Introducing a genuinely independent degree of freedom requires additional microscopic content or physical kinetic terms, with symmetries and renormalization conditions. We declare neither all completions impossible nor P7 solved.
+
+\subsection*{13.14 A chiral interaction producing a positive local kinetic term}
+\addcontentsline{toc}{subsection}{13.14 A chiral interaction producing a positive local kinetic term}
+The obstruction in 13.13 concerns precisely an operator lacking \(q_{g}\) when \(R=0\). We examine a declared extension without altering that result: heavy fermions acquire a chiral mass phase,
+
+
+% display-105
+\begin{align*}
+\mathcal L_{m,i}&=-m_i\bar\psi_i\exp(ia_i\gamma_5q_g)\psi_i,\\
+m_i&=g_i\rho,\qquad a_i=\pm1. \tag{M4}
+\end{align*}
+
+All absolute masses remain \(g_{i} \rho\). This additional interaction is a genuine microscopic postulate. The internal phase is not identified with proper time or a universal Compton phase, any relationship remains to be constructed.
+
+Work locally at constant \(\rho\), flat metric, nonzero masses and variations \(|a_{i} \partial q_{g}|\) small compared with \(m_{i}\). In Euclidean conventions, \(D=\gamma^{\mu} \partial_{\mu}+m \exp(i a \gamma_5 q_{g})\), with Hermitian \(\gamma\) matrices. The positive product is
+
+
+% display-106
+\begin{align*}
+D^\dagger D&=-\partial^2+m^2+E_{\mathrm{gradient}},\\
+E_{\mathrm{gradient}}&=-iam\gamma^\mu\gamma_5\exp(ia\gamma_5q_g)\partial_\mu q_g.
+\end{align*}
+
+The spinor trace is
+
+
+% display-107
+\begin{align*}
+\operatorname{tr}(E_{\mathrm{gradient}}^2)=4a^2m^2(\partial q_g)^2. \tag{M5}
+\end{align*}
+
+For the even part \(W_{\mathrm{even}}=-1/2 \operatorname{Tr} \ln(D^\dagger D)\), the local heat-kernel expansion [32] includes half of \(E_{\mathrm{gradient}}^{2}\). With proper-time cutoff \(t\geq \Lambda^{-2}\) and Euclidean action \(+K_{q}(\partial q_{g})^{2}/2\), its contribution is
+
+
+% display-108
+\begin{align*}
+K_{q,i}&=\frac{a_i^2m_i^2}{8\pi^2}\int_{\Lambda^{-2}}^\infty
+ dt\,\frac{\exp(-m_i^2t)}t\\
+&=\frac{a_i^2m_i^2}{8\pi^2}E_1\left(\frac{m_i^2}{\Lambda^2}\right)>0. \tag{M6}
+\end{align*}
+
+\(E_1(x)=\int_x^\infty e^{-u}\,du/u\). This is the regulated loop contribution, this expression predicts neither a bare kinetic coefficient nor an independent counterterm.
+
+An independent check uses two pseudoscalar insertions in the fermion bubble. The numerator trace is 4[\(k\cdot(k+p)+m^{2}\)], and
+
+
+% display-109
+\begin{align*}
+k\cdot(k+p)+m^2=\frac{(k^2+m^2)+[(k+p)^2+m^2]-p^2}{2}.
+\end{align*}
+
+Cancellation of the zero-momentum contribution by the tadpole preserves invariance of the even part under a constant phase. The remaining kernel is \(\Pi(p)=2a^{2}m^{2}p^{2} I_2(p)\), with \(I_2(0)=E_1(m^{2}/\Lambda^{2})/(16\pi^{2})\), reproducing (M6). \(\gamma\) traces, unitarity of the mass phase, the proper-time integral and the small-\(p^{2}/m^{2}\) limit are tested in \texttt{PhaseChiraleInduite.py}.
+
+To control the local odd part, double each complete heavy group, including scalars, and assign chiral charges \(+1\) and -1 to the fermions in each pair, with identical masses and representations. Charges sum to zero while their squares sum to two: odd local anomaly coefficients linear in this charge cancel between partners, and even kinetic contributions add. This is not a general analysis of every anomaly, interaction or topology. Doubling preserves the preceding threshold cancellations and gives \(F=2\kappa \rho^{2} f(q_{g})\). At constant phase, the even \(R\) coefficient is unchanged by the chiral rotation itself.
+
+For squared masses \(\rho^{2}(1,2,3)\) and the pairs described, locally set \(Z_{q}=K_{q,\mathrm{total}}/\rho^{2}\) and \(\zeta_{q}=Z_{q}/(2\kappa)\). The table gives this loop contribution normalized to \(F\) in the infinite-cutoff limit. At finite cutoff this is a comparison reference, not the ratio of both coefficients evaluated at the same cutoff. The correction is calculated in 13.15. Ratios \(\Lambda/\rho\) are not a dynamical regulator prescription:
+
+
+% table-110
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Local paired contribution and kinetic coefficient at the minimum.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\Lambda/\rho$ & $Z_q$ & $\zeta_q=Z_q/(2\kappa)$ & $L_q\ (\epsilon=0.1)$ \\
+\midrule
+$2$ & $0.08067325025$ & $12.17339154$ & $11.06671958$ \\
+$5$ & $0.2967132844$ & $44.77329195$ & $40.70299268$ \\
+$10$ & $0.4970994915$ & $75.01106903$ & $68.19188093$ \\
+$100$ & $1.193513311$ & $180.0981713$ & $163.7256103$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Maximum absolute difference between proper-time quadrature and \(E_1\): \(6.22\times10^{-15}\). Maximum absolute discrepancy in the \(E_{\mathrm{gradient}}^{2}\) trace: \(1.78\times10^{-15}\). The coefficients are regulated, not unique renormalized values or a newly calculated cosmology.
+
+Assuming a positive radial kinetic term conditionally, the diagonal \(q\) coefficient at the minimum is now positive rather than rank-degenerate as in (M2). This demonstrates that an additional interaction can produce the flat-space term missing from the preceding sector. It does not determine its renormalized value. Indeed, at fixed \(m\),
+
+
+% display-111
+\begin{align*}
+\frac{dK_{q,i}}{d\ln\Lambda}
+=\frac{a_i^2m_i^2}{4\pi^2}\exp\left(-\frac{m_i^2}{\Lambda^2}\right). \tag{M7}
+\end{align*}
+
+and \(K_{q}\) diverges logarithmically as \(\Lambda\) increases. A counterterm or ultraviolet matching is required, the cancellations that made \(F\) finite alone cannot predict a finite kinetic coefficient. Heavy masses remain above the induced Planck scale, a problem not solved by doubling.
+
+This section's calculation is local at constant \(\rho\). Section 13.15 treats \(\rho\) variations. Declaring \(\Lambda(x)=\ell \rho(x)\) to retain constant coefficients would add a physical prescription whose derivatives and anomalies require calculation. Renormalized matching and protection of the \(\sigma\) current are not established for this extension. The \(\xi_{i}(q_{g})\) functions, potential of (35), radiative stability and interactions with actual species also remain to be justified. Background and perturbation benchmarks at \(\zeta_{q}=1\) are not imported as predictions of (M4).
+
+The chiral route thus provides a calculated positive contribution without closing P7, reinterpreting a change of units as gravity or implicitly resolving the spectral tension. An arbitrarily chosen functional measure adding a kinetic term would not by itself have provided such a microscopic explanation.
+
+\subsection*{13.15 Local two-derivative action with a varying mass scale}
+\addcontentsline{toc}{subsection}{13.15 Local two-derivative action with a varying mass scale}
+Now take varying \(\rho(x)>0\) and \(q_{g}(x)\), with the same masses \(m_{i}=g_{i} \rho\) and paired complete groups as in 13.14. Proper-time regulator \(\Lambda\) is CONSTANT. We calculate the even part of the one-loop heavy determinant to two-derivative order on a smooth boundary-free background. Both \(|\partial m|/m^{2}\) and \(|\partial q_{g}|/m\) must be small, momenta small compared with masses, and curvatures small compared with \(m_{i}^{2}\). The metric remains an external field, gravity loops are absent. Nonminimal coefficients \(\xi_{i}(q_{g})\) remain inputs.
+
+For one fermion set \(U=\exp(i a \gamma_5 q_{g})\). Identity \(U^\dagger \gamma^{\mu}=\gamma^{\mu} U\) removes first-order differential operators from \(D^\dagger D\), giving
+
+
+% display-112
+\begin{align*}
+D^\dagger D&=-\partial^2+m^2+E_1,\\
+E_1&=-\gamma^\mu U\partial_\mu m-iam\gamma^\mu\gamma_5U\partial_\mu q_g,\\
+\operatorname{tr}E_1^2&=4[(\partial m)^2+a^2m^2(\partial q_g)^2]. \tag{M8}
+\end{align*}
+
+The mixed trace vanishes. Retaining \(E_{1}^{2}\) alone would nevertheless be insufficient: \(X=m^{2}\) also varies. After integration by parts, the integrated two-derivative heat-kernel expansion contains
+
+
+% display-113
+\begin{align*}
+(4\pi t)^{-2}\int d^4x\,e^{-tX}
+\left[\frac{t^2}{2}\operatorname{tr}(E_1^2)
+-\frac{t^3}{12}\operatorname{tr}((\partial X)^2)\right]. \tag{M9}
+\end{align*}
+
+Boundary terms are excluded. This form follows from an expansion with two insertions around a constant mass, given below, general heat-kernel coefficients are provided in [32].
+
+With \(x=m^{2}/\Lambda^{2}\), the Euclidean action written as \(+K(\partial\mathrm{field})^2/2\) receives
+
+
+% display-114
+\begin{align*}
+K_{m,\mathrm{Dirac}}&=\frac{E_1(x)-(2/3)e^{-x}}{8\pi^2},\\
+K_{m,\mathrm{real\,scalar}}&=\frac{e^{-x}}{48\pi^2},\\
+K_{q,\mathrm{Dirac}}&=\frac{a^2m^2E_1(x)}{8\pi^2}. \tag{M10}
+\end{align*}
+
+The isolated fermion's radial coefficient is not positive for every cutoff: the declared content must be summed. For four degenerate real scalars and one Dirac fermion, finite radial \(\exp(-x)\) terms cancel exactly. For two copies and charges \(|a|=1\), one obtains
+
+
+% display-115
+\begin{align*}
+Z_\rho(\rho,\Lambda)&=Z_q(\rho,\Lambda)=Z(\rho,\Lambda)\\
+&=\frac2{8\pi^2}\sum_{i=1}^3g_i^2E_1\left(\frac{g_i^2\rho^2}{\Lambda^2}\right)>0,\\
+W_{\mathrm E,\mathrm{kin}}&=\int d^4x\,\frac Z2
+\left[(\partial\rho)^2+\rho^2(\partial q_g)^2\right]. \tag{M11}
+\end{align*}
+
+No mixed Jordan kinetic term appears at this order. Degeneracy and the number of scalars are essential to the equality, they are not protected by a symmetry demonstrated here.
+
+An independent check uses \(I_2(p^2)=\frac1{16\pi^2}\int_0^1du\,E_1\!\left(\frac{m^2+u(1-u)p^2}{\Lambda^2}\right)\). The \(p^{2}\) derivatives of radial kernels are \(2I_2(0)+8m^{2} I_2'(0)\) for the Dirac fermion and \(-2m^{2} I_2'(0)\) for one real scalar, with \(I_2'(0)=-\exp(-x)/(96\pi^{2} m^{2})\). These recover (M10). \(\gamma\) traces with independent radial and angular gradients, mixed cancellation and these finite differences are checked in \texttt{ActionChiraleVariable.py}.
+
+The same cutoff must also be applied to the \(R\) coefficient. For \(g_{i}^{2}=(1,2,3), w_{i}=(1,-2,1)\) and \(f=1+\epsilon \cos^{2}q_{g}\), couplings \(\xi_{i}=(1-f w_{i})/4\) give
+
+
+% display-116
+\begin{align*}
+F_\Lambda&=\frac{2f}{16\pi^2}\sum_iw_i
+\left[\Lambda^2e^{-x_i}-g_i^2\rho^2E_1(x_i)\right],\\
+x_i&=\frac{g_i^2\rho^2}{\Lambda^2},\\
+F_\Lambda&=\frac{2f\rho^2}{16\pi^2}
+\int_{\rho^2/\Lambda^2}^\infty du\,\frac{e^{-u}(1-e^{-u})^2}{u^2}>0. \tag{M12}
+\end{align*}
+
+The infinite\(-\Lambda/\rho\) limit recovers \(F_{\mathrm{inf}}=2\kappa \rho^{2} f\). The vacuum potential of exactly degenerate groups cancels at this loop, including at finite cutoff. The positive cosmological potential is therefore not generated. The local Lorentzian two-derivative action has structure \(F_{\Lambda} R/2-Z[(\partial \rho)^{2}+\rho^{2}(\partial q_{g})^{2}]/2\) with the calculated functions, not the constants of (35).
+
+Transformation to \(g_{\mathrm E}=(F_{\Lambda}/M^{2})g\) gives, in units of \(M, G_{AB}=K_{AB}/F_{\Lambda}+(3/2)\partial_{A} \ln F_{\Lambda} \partial_{B} \ln F_{\Lambda}, K_{AB}=\operatorname{diag}(Z,Z\rho^{2})\). Its determinant is
+
+
+% display-117
+\begin{align*}
+\det G=\frac{Z^2\rho^2}{F_\Lambda^2}
++\frac{3Z[(\partial_qF_\Lambda)^2+\rho^2(\partial_\rho F_\Lambda)^2]}{2F_\Lambda^3}>0. \tag{M13}
+\end{align*}
+
+For \(\rho>0, F_{\Lambda}>0\) and \(Z>0\), the metric is positive definite. This excludes ghosts and gradient instabilities in the two-derivative scalar truncation around the smooth backgrounds considered. It demonstrates neither global nonlinear stability nor validity of higher-curvature terms or the ultraviolet domain.
+
+
+% table-118
+\begin{center}
+\begin{minipage}{\linewidth}
+\footnotesize Last column at fixed $\Lambda$.\par\smallskip
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+$\Lambda/\rho$ & $Z_\rho=Z_q$ & $F_\Lambda/F_\infty$ & $Z/[F_\Lambda/(\rho^2f)]$ & $dZ/d\ln\rho$ \\
+\midrule
+$2$ & $0.08067325025$ & $0.6234391376$ & $19.52619078$ & $-0.1727000203$ \\
+$5$ & $0.2967132844$ & $0.9265291205$ & $48.32367484$ & $-0.2770011451$ \\
+$10$ & $0.4970994915$ & $0.9810784026$ & $76.45777221$ & $-0.2969614355$ \\
+$100$ & $1.193513311$ & $0.9998089052$ & $180.1325937$ & $-0.3038926352$ \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+Maximum absolute \(\gamma\)-trace error: \(1.78\times10^{-15}\). Maximum absolute mixed-term error: \(3.61\times10^{-16}\). Absolute coefficient discrepancy from bubble finite differences: \(1.21\times10^{-10}\). These values concern the regulated contribution at fixed cutoff, with no predicted physical renormalization condition.
+
+Dependence on \(\rho\) prevents concluding that the coefficient is constant. At fixed \(\Lambda\),
+
+
+% display-119
+\begin{align*}
+\frac{dZ}{d\ln\rho}=-\frac1{2\pi^2}\sum_i g_i^2e^{-x_i}
+\longrightarrow-\frac3{\pi^2}. \tag{M14}
+\end{align*}
+
+After common kinetic subtraction at this loop, a renormalization condition \(Z_{R}(\rho_{\mathrm{ref}})\) may be fixed. At large cutoff it gives \(Z_{R}(\rho)=Z_{R}(\rho_{\mathrm{ref}})-(3/\pi^{2})\ln(\rho/\rho_{\mathrm{ref}})\), in the perturbative domain with these masses. \(Z_{R}(\rho_{\mathrm{ref}})\) is matching data, not a prediction. Positivity on one interval does not establish positivity at every scale. Interactions and the full renormalization group remain to be studied.
+
+Thus the two-derivative form partially matches (35), but variable coefficients do not automatically possess the \(\sigma-\)translation symmetry and current used for its zero-charge solution. Declaring \(\Lambda\) proportional to \(\rho\) would introduce a different regulator and its contributions, it does not follow from (M8)–(M14). Cosmology and perturbations of this variable-coefficient action are not calculated here. Neither previous \(\zeta=1\) benchmarks nor their local limit are declared predictions of this new sector. Matching to material proper time and deriving \(\xi(q_{g})\), the potential and an ultraviolet completion remain open.
+
+\section*{14. DISCUSSION AND CONCLUSION}
+\addcontentsline{toc}{section}{14. DISCUSSION AND CONCLUSION}
+Radial unfolding is an exact representation of the adopted background, without a preferred spatial center or violation of local causality. An origin on a bounce surface is compatible with the program studied, the constructed closed branch remains local in its contracting past. No white-fountain parent or creation mechanism is derived. The open vertex supplies a distinct geometry without selecting an initial quantum state.
+
+The compactness calculation excludes the interpretation of a continually deepening comoving well throughout a history containing deceleration. Bianchi I shear damping follows from the model equations with positive potential. It is neither a fit to cosmic-microwave-background maps nor a demonstration of selection of general isotropy. The proposed P6 mechanism remains open beyond these restricted results.
+
+Induction of the tensor coefficient and kinetic terms does not yet realize P7 as a whole. The heavy sector with a chiral mass phase gives a calculable local two-derivative action with regular, correctly signed coefficients under declared assumptions. It nevertheless requires renormalization conditions, retains postulated nonminimal interactions and does not generate the positive cosmological potential. Its cutoff scale, variable coefficients and ultraviolet control still require matching. The internal angle is not identified with material temporality. Rewriting in varying units is insufficient to generate a new relative effect.
+
+The late-time, primordial and microscopic realizations have different actions or data. BAO, PPN and \(G\)-drift results are partial checks. The fluid truncation does not treat recombination, free-streaming neutrinos or nucleosynthesis. Comparing \(n_{s}=0.9650\) with \(0.974\pm 0.003\) gives approximately 3.0 rounded marginal errors, this ratio is neither a likelihood for our action nor a common exclusion of all its extensions. The primordial potential and calibration tested are not adopted as a validated completion. A real calculation must include transfers, species, nuisance parameters and covariances.
+
+Priority extensions include matching the renormalized two-field action, a complete contracting history, curved bounce modes, radiative-transfer perturbations, a primordial realization viable at the pivot, and common assessment against CMB, abundances, distances and structure. Supplying only \(n_{s}\) and \(r\) to a standard \(\Lambda\mathrm{CDM}\) calculation does not test this action's exchanges and material frame. Lean identities and numerical checks do not establish these missing results.
+
+This working paper establishes conditional constructions, obstructions and reproducible calculations. It presents neither a confirmed new cosmology nor a complete demonstration of emergent gravity. Explicitly excluded branches are not proposed as admissible physical realizations.
+
+\section*{15. SOFTWARE FRAMEWORK AND AVAILABILITY OF CALCULATIONS}
+\addcontentsline{toc}{section}{15. SOFTWARE FRAMEWORK AND AVAILABILITY OF CALCULATIONS}
+Phylab is the Axiophysis project module for organizing iterative research: hypotheses, numerical experiments, results, objections and reports. It distinguishes proposition statuses and retains their verification materials. The present package separately supplies the Python programs, versioned data and Lean proofs needed to reproduce the declared results, the module's name does not constitute scientific certification.
+
+The French and English manuscripts, including their scientific appendices, are supplied as fr/\texttt{article.tex}, fr/\texttt{article.pdf}, en/\texttt{article.tex} and en/\texttt{article.pdf}. Calculation sources, data and the Lean log are shared in reproductibilite/ and lean/. Versions of Python and its dependencies, Lean and mathlib are pinned in the supplied files. The manifest identifies the delivered bytes. Computational checks must be distinguished from independent scientific review and experimental validation.
+
+\section*{BIBLIOGRAPHY AND PROVENANCE}
+\addcontentsline{toc}{section}{BIBLIOGRAPHY AND PROVENANCE}
+[1] T. M. Davis and C. H. Lineweaver, Expanding Confusion, astro-ph/0310808v2.
+
+\url{https://arxiv.org/abs/astro-ph/0310808v2}\par
+[2] R. Catena, M. Pietroni and L. Scarabello, Local transformations of units in Scalar-Tensor Cosmology, hep-th/0610292.
+
+\url{https://arxiv.org/abs/hep-th/0610292}\par
+[3] The same authors, Einstein and Jordan frames reconciled, astro-ph/0604492v2.
+
+\url{https://arxiv.org/abs/astro-ph/0604492v2}\par
+[4] MICROSCOPE Collaboration, Final results of the test of the Equivalence Principle, PRL 129,121102 (2022), arXiv:2209.15487.
+
+\url{https://arxiv.org/abs/2209.15487}\par
+[5] B. Bertotti, L. Iess and P. Tortora, A test of general relativity using radio links with the Cassini spacecraft, Nature 425,374–376 (2003).
+
+\url{https://doi.org/10.1038/nature01997}\par
+[6] L. Amendola, Coupled Quintessence, astro-ph/9908023.
+
+\url{https://arxiv.org/abs/astro-ph/9908023}\par
+[7] LIGO/Virgo/Fermi/INTEGRAL, Gravitational Waves and Gamma-rays from a Binary Neutron Star Merger, arXiv:1710.05834v2.
+
+\url{https://arxiv.org/abs/1710.05834v2}\par
+[8] M. Hohmann, L. Järv, P. Kuusk and E. Randla, Post-Newtonian parameters gamma and beta of scalar-tensor gravity with a general potential, arXiv:1309.0031v2.
+
+\url{https://arxiv.org/abs/1309.0031v2}\par
+[9] I. Agullo, A. Wang and E. Wilson-Ewing, Loop quantum cosmology: relation between theory and observations, arXiv:2301.10215.
+
+\url{https://arxiv.org/abs/2301.10215}\par
+[10] DESI Collaboration, DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints, arXiv:2503.14738.
+
+\url{https://arxiv.org/abs/2503.14738}\par
+Data: \url{https://github.com/CobayaSampler/bao_data/tree/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2}
+
+[11] DESI Collaboration, DESI DR2 Results IV: Alcock-Paczynski Measurements from the Lyman Alpha Forest and Cosmological Constraints, arXiv:2607.27410v3.
+
+\url{https://arxiv.org/abs/2607.27410v3}\par
+[12] DES Collaboration, Constraints on Dynamical Dark Energy from Multiple Probes in the Full Dark Energy Survey, arXiv:2605.27221v2.
+
+\url{https://arxiv.org/abs/2605.27221v2}\par
+[13] DESI Collaboration, Cosmological constraints from the DESI DR1 Bispectrum Full-Shape and DR2 BAO, arXiv:2606.23936v2.
+
+\url{https://arxiv.org/abs/2606.23936v2}\par
+[14] M. Visser, Sakharov's induced gravity: a modern perspective, gr-qc/0204062.
+
+\url{https://arxiv.org/abs/gr-qc/0204062}\par
+[15] G. K. Karananas and J. Rubio, On the geometrical interpretation of scale-invariant models of inflation, arXiv:1606.08848v1, Phys. Lett. B 761,223–228 (2016). Introduction and frame-transformation sections consulted, their inflationary results are not imported into our model.
+
+\url{https://arxiv.org/abs/1606.08848v1}\par
+[16] T. Damour and K. Nordtvedt, Tensor-scalar cosmological models and their relaxation toward general relativity, Phys. Rev. D 48,3436–3450 (1993). Official abstract consulted, equation (42) is derived here for the declared action.
+
+\url{https://doi.org/10.1103/PhysRevD.48.3436}\par
+[17] T. Damour and G. Esposito-Farèse, Tensor-scalar gravity and binary-pulsar experiments, arXiv:gr-qc/9602056v1, Phys. Rev. D 54,1474 (1996). Introduction, conventions and equations (1.1)–(1.5) consulted, historical observational constraints are not used as current limits.
+
+\url{https://arxiv.org/abs/gr-qc/9602056v1}\par
+[18] V. P. Frolov, D. V. Fursaev and A. I. Zelnikov, Statistical Origin of Black Hole Entropy in Induced Gravity, arXiv:hep-th/9607104v1. Section 2, operators, determinant definition, finiteness conditions and equation (2.11) consulted to fix sign and normalization of the induced coefficient, entropy results are not used.
+
+\url{https://arxiv.org/abs/hep-th/9607104v1}\par
+[19] C.-P. Ma and E. Bertschinger, Cosmological Perturbation Theory in the Synchronous and Conformal Newtonian Gauges, arXiv:astro-ph/9506072v1, Astrophys. J. 455,7 (1995). Sections on constraints, fluids, adiabatic conditions and analytic solutions consulted. This reference's full Boltzmann results are not those of our fluid truncation.
+
+\url{https://arxiv.org/abs/astro-ph/9506072v1}\par
+[20] V. Pettorino and C. Baccigalupi, Coupled and Extended Quintessence: theoretical differences and structure formation, arXiv:0802.1086v2, Phys. Rev. D 77,103003 (2008). Sections IV and V consulted for matching linear equations and the Newtonian limit, our beta varies and couples all dust.
+
+\url{https://arxiv.org/abs/0802.1086v2}\par
+[21] L. Amendola, I. Sawicki, M. Kunz and I. D. Saltas, Direct detection of gravitational waves can measure the time variation of the Planck mass, arXiv:1712.08623v2. Section II consulted for propagation and separation from signal generation. No forecast in this text is used as a current constraint.
+
+\url{https://arxiv.org/abs/1712.08623v2}\par
+[22] S. A. Hayward, Gravitational energy in spherical symmetry, arXiv:gr-qc/9408002v2, Phys. Rev. D 53,1938–1949 (1996). Introduction and section II consulted for areal radius, null expansions and Misner–Sharp mass. U in our material frame is used as a geometric scalar without transferring Einstein-gravity energy theorems to another frame.
+
+\url{https://arxiv.org/abs/gr-qc/9408002v2}\par
+[23] R. M. Wald, Asymptotic behavior of homogeneous cosmological models in the presence of a positive cosmological constant, Phys. Rev. D 28,2118–2120 (1983). Statement and energy conditions consulted in the paper, the Bianchi I proof and frame conversion are given here for our action.
+
+\url{https://doi.org/10.1103/PhysRevD.28.2118}\par
+[24] D. Saadeh, S. M. Feeney, A. Pontzen, H. V. Peiris and J. D. McEwen, How isotropic is the Universe?, arXiv:1605.07178, Phys. Rev. Lett. 117,131302 (2016). Official abstract consulted for the scope of Bianchi tests with temperature and polarization. No numerical bound is imported as a result of our test-photon experiment.
+
+\url{https://arxiv.org/abs/1605.07178}\par
+[25] C. Renevey, A. Barrau and K. Martineau, Detailed analysis of the curvature bounce: background dynamics and imprints in the CMB, arXiv:2206.09632v1, Eur. Phys. J. C 82,775 (2022). Background dynamics, bounce conditions and plateau-potential sections consulted. CMB results and curvature indications discussed there are not transferred to our extension.
+
+\url{https://arxiv.org/abs/2206.09632v1}\par
+[26] L. Kofman, A. Linde and A. A. Starobinsky, Reheating after Inflation, arXiv:hep-th/9405187v2. Introduction and discussion of perturbative transfer, preheating and thermalization consulted. Function (P2) is our effective postulate, not a derivation from this reference.
+
+\url{https://arxiv.org/abs/hep-th/9405187v2}\par
+[27] T. Chiba and M. Yamaguchi, Extended Open Inflation, arXiv:hep-ph/9907402v2. Transition from Euclidean solutions to the open Lorentzian regime and background equations consulted. Our regular conditions follow from (P3) and the constraint, without importing an instanton.
+
+\url{https://arxiv.org/abs/hep-ph/9907402v2}\par
+[28] S. Coleman and F. De Luccia, Gravitational effects on and of vacuum decay, Phys. Rev. D 21,3305–3315 (1980). Abstract and discussion of Lorentzian continuation consulted to distinguish the postulated regular origin from a nucleation calculation. Our calculation supplies neither a creation rate nor a false-vacuum potential.
+
+\url{https://doi.org/10.1103/PhysRevD.21.3305}\par
+[29] E. D. Stewart and D. H. Lyth, A more accurate analytic calculation of the spectrum of cosmological perturbations produced during inflation, arXiv:gr-qc/9302019v1, Phys. Lett. B 302,171–175 (1993). Introduction, definitions and adiabatic conditions of mode equations consulted, only the leading estimate is used here. D. Baumann, TASI Lectures on Inflation, arXiv:0907.5424v2, sections 13.1–13.2 consulted for \(n_s\) and r conventions. No historical observational result is imported.
+
+\url{https://arxiv.org/abs/gr-qc/9302019}\par
+\url{https://arxiv.org/abs/0907.5424v2}\par
+[30] T. Louis et al. (ACT), The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and \(\Lambda\)CDM Parameters, arXiv:2503.14452v2. Official abstract consulted for the marginal \(n_s\) value and precise data combination. The exploratory comparison of 11.7 does not calculate this likelihood for our action, no claim of CMB validation follows.
+
+\url{https://arxiv.org/abs/2503.14452v2}\par
+[31] D. Langlois and S. Renaux-Petel, Perturbations in generalized multi-field inflation, arXiv:0801.1085v2. Sections 2–3, quadratic action and mass matrix, equations (31)–(33), and definition of R consulted. We use the canonical case P=X-U, with our metric G, units and matching conditions, no observational result is transferred.
+
+\url{https://arxiv.org/abs/0801.1085v2}\par
+[32] D. V. Vassilevich, Heat kernel expansion: user's manual, arXiv:hep-th/0306138v3, sections 3.1 and 3.3, scalar and spinor operators, and the \(E^2\) coefficient of (4.28) consulted. Specializations (M1)–(M7) are our deductions for the declared sectors, reading all 120 pages is not claimed.
+
+\url{https://arxiv.org/abs/hep-th/0306138v3}\par
+[33] W.-T. Ni, Theoretical Frameworks for Testing Relativistic Gravity. IV. A Compendium of Metric Theories of Gravity and Their Post-Newtonian Limits, Astrophys. J. 176,769–796 (1972), passages on conformal and Nordström theories consulted for PPN conventions. \(\gamma=-1\) also follows directly from the metric expansion in section 7.
+
+\url{https://adsabs.harvard.edu/pdf/1972ApJ...176..769N}\par
+[34] L. Biskupek, J. Müller and J.-M. Torre, Benefit of New High-Precision LLR Data for the Determination of Relativistic Parameters, Universe 7,34 (2021). Abstract, drift result and comparison table consulted. The value is used as a reference check without reanalyzing observations or claiming a universal bound for our action.
+
+\url{https://doi.org/10.3390/universe7020034}\par
+References fix the conventions and prior results employed. Applications to the actions declared here are derived in the text and appendices. Indications of consulted passages delimit the use of these references.
+
+\section*{REPRODUCIBILITY MATERIALS}
+\addcontentsline{toc}{section}{REPRODUCIBILITY MATERIALS}
+The accompanying package contains exact sources, the BAO vector, covariance, manifests, results and Lean log. Install the versions in \texttt{reproductibilite/requirements-lock.txt} and run python3 \texttt{reproductibilite/VerifierReproduction.py} to reproduce all fourteen scientific programs. No preparatory document is required. Programs examine distinct actions and domains, their success does not merge them into one validated model. For Lean, mathlib dependencies at the pinned revisions must be available, the check performed here used an existing compiled cache in read-only mode. Compilation validates only the twelve supplied statements under their assumptions.
+
+
+\clearpage
+\section*{Appendix A. Exact Lean proof sources}
+\addcontentsline{toc}{section}{Appendix A. Exact Lean proof sources}
+The twelve propositions below are algebraic checks under explicit assumptions.
+Compiling them does not formalize the entire physical theory. Comments in the
+shared Lean source are retained in their original language.
+
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=false]{../lean/Preuve.lean}
+
+\section*{Appendix B. Lean kernel log}
+\addcontentsline{toc}{section}{Appendix B. Lean kernel log}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true,breakanywhere=false]{../lean/journal-lean.txt}
+\section*{Appendix C. Versions and reproduction}
+\addcontentsline{toc}{section}{Appendix C. Versions and reproduction}
+Both papers share the same proofs, programs, BAO data, covariance and numerical
+outputs, supplied in lean/ and reproductibilite/. The SHA-256 manifest identifies
+files, an integrity check does not replace physical validation. Versions and
+commands are provided below.
+
+\VerbatimInput[fontsize=\footnotesize,breaklines=true]{../reproductibilite/requirements-lock.txt}
+\VerbatimInput[fontsize=\footnotesize,breaklines=true]{../lean/lean-toolchain}
+\begin{Verbatim}[fontsize=\footnotesize,breaklines=true,breakanywhere=false]
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r reproductibilite/requirements-lock.txt
+python3 reproductibilite/VerifierReproduction.py
+(cd lean && lake exe cache get && lake build Preuve)
+python3 reproductibilite/VerifierLean.py
+tectonic fr/article.tex
+tectonic en/article.tex
+\end{Verbatim}
+\end{document}

@@ -1,0 +1,270 @@
+{
+  "status": "geometric and homogeneous dynamical checks; not a full observational cosmology",
+  "symbolic": {
+    "comoving_compactness_growth": "dln U/dln a_J=-2*q_deceleration",
+    "shear_fraction_growth": "(Sigma_E^2)_N=-(3 Omega_m+2 Omega_r+6 Omega_V)*Sigma_E^2",
+    "hypotheses": "Flat FLRW for U; Bianchi I and isotropic stresses for shear; positive densities",
+    "universal_monotone_well_explaining_isotropy_proved": false
+  },
+  "independent_controls": {
+    "GR_anisotropic_b_absolute_error": 1.0769163338864018e-14,
+    "GR_anisotropic_time_absolute_error": 5.551115123125783e-16,
+    "zero_shear_limit_field_absolute_error": 3.0487765090292385e-16
+  },
+  "compactness": [
+    {
+      "q_initial": 0.0,
+      "transition_redshift_J": 0.6780739426385167,
+      "minimum_U_on_same_sphere": 0.748450359783122,
+      "continuous_monotone_growth_over_entire_calculated_history": false,
+      "samples": [
+        {
+          "redshift_J": 1000000.0,
+          "q_deceleration": 0.9983546359885787,
+          "U_on_comoving_sphere_with_U_today_1": 90297323.93434839,
+          "dln_U_dln_aJ": -1.9967092719771573
+        },
+        {
+          "redshift_J": 1100.0,
+          "q_deceleration": 0.6250398615954889,
+          "U_on_comoving_sphere_with_U_today_1": 436.2532350431812,
+          "dln_U_dln_aJ": -1.2500797231909777
+        },
+        {
+          "redshift_J": 10.0,
+          "q_deceleration": 0.4990055697842237,
+          "U_on_comoving_sphere_with_U_today_1": 3.2852779947333532,
+          "dln_U_dln_aJ": -0.9980111395684474
+        },
+        {
+          "redshift_J": 1.0,
+          "q_deceleration": 0.15812787324614863,
+          "U_on_comoving_sphere_with_U_today_1": 0.770338864950968,
+          "dln_U_dln_aJ": -0.31625574649229726
+        },
+        {
+          "redshift_J": 0.5,
+          "q_deceleration": -0.11774397604675324,
+          "U_on_comoving_sphere_with_U_today_1": 0.7582585613989966,
+          "dln_U_dln_aJ": 0.23548795209350648
+        },
+        {
+          "redshift_J": 0.0,
+          "q_deceleration": -0.5541045443277416,
+          "U_on_comoving_sphere_with_U_today_1": 1.0,
+          "dln_U_dln_aJ": 1.1082090886554832
+        }
+      ]
+    },
+    {
+      "q_initial": 0.01,
+      "transition_redshift_J": 0.6780739382119494,
+      "minimum_U_on_same_sphere": 0.7484503324457337,
+      "continuous_monotone_growth_over_entire_calculated_history": false,
+      "samples": [
+        {
+          "redshift_J": 1000000.0,
+          "q_deceleration": 0.9983546449402001,
+          "U_on_comoving_sphere_with_U_today_1": 90298120.11089307,
+          "dln_U_dln_aJ": -1.9967092898804002
+        },
+        {
+          "redshift_J": 1100.0,
+          "q_deceleration": 0.6250406783287155,
+          "U_on_comoving_sphere_with_U_today_1": 436.25497220456464,
+          "dln_U_dln_aJ": -1.250081356657431
+        },
+        {
+          "redshift_J": 10.0,
+          "q_deceleration": 0.4990056954077744,
+          "U_on_comoving_sphere_with_U_today_1": 3.2852788686652628,
+          "dln_U_dln_aJ": -0.9980113908155488
+        },
+        {
+          "redshift_J": 1.0,
+          "q_deceleration": 0.15812790419663547,
+          "U_on_comoving_sphere_with_U_today_1": 0.7703388414646093,
+          "dln_U_dln_aJ": -0.31625580839327094
+        },
+        {
+          "redshift_J": 0.5,
+          "q_deceleration": -0.11774399270624103,
+          "U_on_comoving_sphere_with_U_today_1": 0.758258534902275,
+          "dln_U_dln_aJ": 0.23548798541248206
+        },
+        {
+          "redshift_J": 0.0,
+          "q_deceleration": -0.5541046033116019,
+          "U_on_comoving_sphere_with_U_today_1": 0.9999999999999996,
+          "dln_U_dln_aJ": 1.1082092066232039
+        }
+      ]
+    }
+  ],
+  "bianchi_I": [
+    {
+      "d": 0.0,
+      "q_initial": 0.01,
+      "initial_shear_fraction_E": 0.0,
+      "today_shear_fraction_E": 0.0,
+      "future_shear_fraction_E": 0.0,
+      "future_mean_E_scale_factor": 20.085536923187668,
+      "q_today": 0.001855146333152429,
+      "photons_tests": {
+        "mean_emission_redshift_label": 1100.0,
+        "integrated_b": 0.0,
+        "temperature_rms_anisotropy": 0.0,
+        "weak_shear_rms_approximation": 0.0,
+        "b_independent_quadrature_absolute_error": 0.0,
+        "emission_shear_fraction_E": 0.0,
+        "photon_backreaction_included": false,
+        "observational_likelihood": false
+      },
+      "controls": {
+        "total_continuity_relative_residual": 1.1771676387143886e-15,
+        "shear_fraction_evolution_identity_error": 2.220446049250313e-15,
+        "future_exponential_shear_bound_satisfied": true,
+        "future_bound_largest_log_ratio": 0.0,
+        "minimum_one_plus_conformal_H_shift": 0.9999991881675779
+      }
+    },
+    {
+      "d": 1e-14,
+      "q_initial": 0.01,
+      "initial_shear_fraction_E": 1.1110744154167445e-08,
+      "today_shear_fraction_E": 9.999999948102483e-29,
+      "future_shear_fraction_E": 2.1670338644849197e-36,
+      "future_mean_E_scale_factor": 20.085536923187668,
+      "q_today": 0.001855146333152347,
+      "photons_tests": {
+        "mean_emission_redshift_label": 1100.0,
+        "integrated_b": 4.0866205924543296e-10,
+        "temperature_rms_anisotropy": 3.6551845774047293e-10,
+        "weak_shear_rms_approximation": 3.655184577191338e-10,
+        "b_independent_quadrature_absolute_error": 1.548414898274498e-20,
+        "emission_shear_fraction_E": 3.3683162002233856e-19,
+        "photon_backreaction_included": false,
+        "observational_likelihood": false
+      },
+      "controls": {
+        "total_continuity_relative_residual": 1.1771676387143886e-15,
+        "shear_fraction_evolution_identity_error": 2.220446049250313e-15,
+        "future_exponential_shear_bound_satisfied": true,
+        "future_bound_largest_log_ratio": 0.0,
+        "minimum_one_plus_conformal_H_shift": 0.9999991881675779
+      }
+    },
+    {
+      "d": 1e-12,
+      "q_initial": 0.01,
+      "initial_shear_fraction_E": 0.00011109509928377443,
+      "today_shear_fraction_E": 9.999999948102482e-25,
+      "future_shear_fraction_E": 2.1670338644849196e-32,
+      "future_mean_E_scale_factor": 20.085536923187668,
+      "q_today": 0.001855146334512271,
+      "photons_tests": {
+        "mean_emission_redshift_label": 1100.0,
+        "integrated_b": 4.0866205924543416e-08,
+        "temperature_rms_anisotropy": 3.655184598530424e-08,
+        "weak_shear_rms_approximation": 3.655184577191349e-08,
+        "b_independent_quadrature_absolute_error": 3.384584838550574e-18,
+        "emission_shear_fraction_E": 3.368316200223397e-15,
+        "photon_backreaction_included": false,
+        "observational_likelihood": false
+      },
+      "controls": {
+        "total_continuity_relative_residual": 1.3274719781913408e-15,
+        "shear_fraction_evolution_identity_error": 2.220446049250313e-15,
+        "future_exponential_shear_bound_satisfied": true,
+        "future_bound_largest_log_ratio": 0.0,
+        "minimum_one_plus_conformal_H_shift": 0.9999991881675767
+      }
+    },
+    {
+      "d": 1e-10,
+      "q_initial": 0.01,
+      "initial_shear_fraction_E": 0.5263075584406045,
+      "today_shear_fraction_E": 9.99999994810187e-21,
+      "future_shear_fraction_E": 2.16703386448492e-28,
+      "future_mean_E_scale_factor": 20.085536923187668,
+      "q_today": 0.0018551572803093004,
+      "photons_tests": {
+        "mean_emission_redshift_label": 1100.0,
+        "integrated_b": 4.086620592566116e-06,
+        "temperature_rms_anisotropy": 3.6551867112008255e-06,
+        "weak_shear_rms_approximation": 3.655184577291323e-06,
+        "b_independent_quadrature_absolute_error": 8.556642129868217e-17,
+        "emission_shear_fraction_E": 3.368316200314828e-11,
+        "photon_backreaction_included": false,
+        "observational_likelihood": false
+      },
+      "controls": {
+        "total_continuity_relative_residual": 1.5380775859937868e-15,
+        "shear_fraction_evolution_identity_error": 2.220446049250313e-15,
+        "future_exponential_shear_bound_satisfied": true,
+        "future_bound_largest_log_ratio": 0.0,
+        "minimum_one_plus_conformal_H_shift": 0.9999991881580005
+      }
+    },
+    {
+      "d": -1e-10,
+      "q_initial": 0.01,
+      "initial_shear_fraction_E": 0.5263075584406045,
+      "today_shear_fraction_E": 9.99999994810187e-21,
+      "future_shear_fraction_E": 2.16703386448492e-28,
+      "future_mean_E_scale_factor": 20.085536923187668,
+      "q_today": 0.0018551572803093004,
+      "photons_tests": {
+        "mean_emission_redshift_label": 1100.0,
+        "integrated_b": -4.086620592566116e-06,
+        "temperature_rms_anisotropy": 3.6551824433858075e-06,
+        "weak_shear_rms_approximation": 3.655184577291323e-06,
+        "b_independent_quadrature_absolute_error": 8.556642129868217e-17,
+        "emission_shear_fraction_E": 3.368316200314828e-11,
+        "photon_backreaction_included": false,
+        "observational_likelihood": false
+      },
+      "controls": {
+        "total_continuity_relative_residual": 1.5380775859937868e-15,
+        "shear_fraction_evolution_identity_error": 2.220446049250313e-15,
+        "future_exponential_shear_bound_satisfied": true,
+        "future_bound_largest_log_ratio": 0.0,
+        "minimum_one_plus_conformal_H_shift": 0.9999991881580005
+      }
+    }
+  ],
+  "demonstrative_temperature_budget": {
+    "rms": 1e-05,
+    "d": 2.7358355825481614e-10,
+    "initial_shear_fraction_at_that_d": 0.8926597034679459,
+    "not_a_Planck_confidence_limit": true
+  },
+  "demonstrative_initial_shear_budget": {
+    "fraction": 0.01,
+    "a_E": 1e-08,
+    "d": 9.534783289258711e-12,
+    "not_a_BBN_constraint": true
+  },
+  "weak_integrated_shear_refinement_relative_change": 0.0,
+  "no_homogeneous_flat_bounce": {
+    "epsilon": 0.1,
+    "Z_over_kappa": 1.0,
+    "global_abs_beta_upper_bound": 0.05,
+    "numerical_max_abs_beta": 0.048761086103364985,
+    "abs_B_N_strict_upper_bound": 0.1224744871391589,
+    "inference": "H_J has the sign of H_E; positive V fixes that sign on each flat homogeneous branch",
+    "excluded_scope": "Regular homogeneous flat bounce within this two-derivative parameter choice",
+    "not_excluded": [
+      "spatially closed phases",
+      "different early action",
+      "inhomogeneous white-hole completions"
+    ]
+  },
+  "missing": [
+    "dynamical origin of the radiation bath and isotropic emission",
+    "inhomogeneous smoothing and real neutrino anisotropic stress",
+    "CMB temperature/polarization likelihood and stochastic primordial quadrupole",
+    "microscopic and primordial completion of P1/P6/P7"
+  ],
+  "full_goal_achieved": false
+}
